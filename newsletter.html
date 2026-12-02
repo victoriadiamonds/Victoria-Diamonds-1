@@ -1,643 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="atelier-feedback.js?v=20261023ring" defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https://crm.zoho.eu; frame-src https://crm.zoho.eu; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.zoho.eu; upgrade-insecure-requests">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="permissions-policy" content="geolocation=(), microphone=(), camera=()">
-    <title data-i18n="email-subscription-title">Join the Victoria Diamonds Community</title>
-    <meta name="description" content="Join the Victoria Diamonds newsletter for new collections, jewellery stories and private event updates.">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="victoria-diamonds.css?v=20261015seo">
-    <script src="translations.js?v=20261113craft"></script>
-    <script src="victoria-diamonds.js?v=20261023ring"></script>
-
-    <style>
-        /* Page-specific styles for newsletter landing page */
-        .newsletter-page {
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1rem;
-            background: var(--color-warm-white);
-        }
-
-        .newsletter-page .email-subscription-content {
-            max-width: min(900px, calc(100vw - 40px));
-            width: 100%;
-            max-height: min(90vh, 95dvh);
-            overflow-y: auto;
-            overflow-x: hidden;
-            border-radius: 24px;
-            box-shadow: 0 24px 48px rgba(0,0,0,0.15);
-            border: none;
-            animation: modalIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-            transform-origin: center;
-        }
-
-        @media (min-width: 768px) {
-            .newsletter-page .email-subscription-content {
-                padding: 4rem;
-                flex-direction: row;
-                align-items: stretch;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .newsletter-page .email-subscription-content {
-                padding: 3rem;
-            }
-        }
-
-        .newsletter-page .email-subscription-image-column {
-            display: none;
-            overflow: hidden;
-            border-radius: 24px 0 0 24px;
-        }
-
-        @media (min-width: 768px) {
-            .newsletter-page .email-subscription-image-column {
-                display: block;
-                flex: 0 0 50%;
-                max-width: 50%;
-            }
-
-            .newsletter-page .email-subscription-image-column img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
-        }
-
-        .newsletter-page .email-subscription-text-column {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding-left: 0;
-        }
-
-        @media (min-width: 768px) {
-            .newsletter-page .email-subscription-text-column {
-                padding-left: 3rem;
-            }
-        }
-
-        .newsletter-page .email-subscription-content h1 {
-            font-family: var(--font-display);
-            font-size: 2.25rem;
-            font-weight: 300;
-            color: var(--color-charcoal);
-            margin: 0 0 1rem 0;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-        }
-
-        .newsletter-page .email-subscription-eyebrow {
-            font-family: var(--font-body);
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--color-gold);
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-
-        .newsletter-page .email-subscription-content > p {
-            font-family: var(--font-body);
-            font-size: 1.125rem;
-            color: var(--color-charcoal-soft);
-            line-height: 1.8;
-            margin-bottom: 2.5rem;
-        }
-
-        /* Form styling - Override Zoho form styling */
-        .newsletter-page #emailSubscriptionForm {
-            display: flex;
-            flex-direction: column;
-            gap: 1.75rem;
-            width: 100%;
-            max-width: 100%;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_row {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            margin: 0;
-            width: 100%;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_col_lab,
-        .newsletter-page #emailSubscriptionForm .zcwf_col_fld {
-            width: 100% !important;
-            float: none !important;
-            padding: 0 !important;
-            margin: 0 !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_col_lab {
-            font-family: var(--font-body);
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--color-charcoal);
-            margin-bottom: 0.5rem !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_col_lab span {
-            color: var(--color-gold);
-        }
-
-        .newsletter-page #emailSubscriptionForm input[type="text"],
-        .newsletter-page #emailSubscriptionForm input[type="email"] {
-            width: 100% !important;
-            padding: 1rem 1.25rem !important;
-            font-family: var(--font-body);
-            font-size: 1rem;
-            color: var(--color-charcoal);
-            background: var(--color-ivory);
-            border: 1px solid var(--color-taupe-light) !important;
-            border-radius: 8px !important;
-            transition: all 0.3s ease !important;
-            box-sizing: border-box !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm input[type="text"]:focus,
-        .newsletter-page #emailSubscriptionForm input[type="email"]:focus {
-            outline: none;
-            border-color: var(--color-gold) !important;
-            box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.2) !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm input[type="text"]::placeholder,
-        .newsletter-page #emailSubscriptionForm input[type="email"]::placeholder {
-            color: var(--color-charcoal-soft);
-            opacity: 0.5;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_col_fld_slt,
-        .newsletter-page #emailSubscriptionForm .zcwf_col_fld textarea {
-            width: 100% !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_row:last-child {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .newsletter-page #emailSubscriptionForm .formsubmit {
-            width: 100%;
-            padding: 1.125rem 2rem !important;
-            font-family: var(--font-body);
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--color-warm-white) !important;
-            background: var(--color-charcoal) !important;
-            border: 1px solid var(--color-charcoal) !important;
-            border-radius: 999px !important;
-            cursor: pointer;
-            transition: all 0.3s ease !important;
-            margin: 0 !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm .formsubmit:hover {
-            background: transparent !important;
-            color: var(--color-charcoal) !important;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_button[name="reset"] {
-            display: none;
-        }
-
-        .newsletter-page #emailSubscriptionForm .zcwf_title {
-            display: none;
-        }
-
-        .newsletter-page .email-subscription-form-state {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .newsletter-page .email-subscription-success,
-        .newsletter-page .email-subscription-error {
-            display: none;
-        }
-
-        .newsletter-page .email-subscription-success.show,
-        .newsletter-page .email-subscription-error.show {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 3rem;
-        }
-
-        .newsletter-page .email-subscription-success-final {
-            width: 100%;
-            min-height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-            padding: 60px 55px;
-        }
-
-        .newsletter-page .email-subscription-success-final .success-content {
-            width: 100%;
-            max-width: 390px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-            text-align: left;
-        }
-
-        .newsletter-page .email-subscription-success-final .success-eyebrow {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            margin-bottom: 22px;
-            opacity: 0.6;
-        }
-
-        .newsletter-page .email-subscription-success-final h2 {
-            margin: 0 0 22px 0 !important;
-            padding: 0 !important;
-            font-family: 'Cormorant Garamond', serif !important;
-            font-size: clamp(42px, 4vw, 58px) !important;
-            line-height: 0.95 !important;
-            font-weight: 400 !important;
-            letter-spacing: -0.02em !important;
-            color: #1c1c1c !important;
-        }
-
-        .newsletter-page .email-subscription-success-final .success-main-text {
-            margin: 0 0 7px 0 !important;
-            padding: 0 !important;
-            font-family: 'DM Sans', sans-serif !important;
-            font-size: 16px !important;
-            line-height: 1.6 !important;
-            color: #1c1c1c !important;
-        }
-
-        .newsletter-page .email-subscription-success-final .success-sub-text {
-            margin: 0 !important;
-            padding: 0 !important;
-            font-family: 'DM Sans', sans-serif !important;
-            font-size: 14px !important;
-            line-height: 1.6 !important;
-            color: #777 !important;
-        }
-
-        .newsletter-page .success-instagram-link {
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 12px !important;
-            margin-top: 38px !important;
-            padding-top: 20px !important;
-            border-top: 1px solid rgba(28, 28, 28, 0.14) !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            text-decoration: none !important;
-            font-family: 'DM Sans', sans-serif !important;
-            font-size: 13px !important;
-            font-weight: 500 !important;
-            letter-spacing: 0.03em !important;
-            color: #1c1c1c !important;
-            transition: opacity 0.25s ease !important;
-        }
-
-        .newsletter-page .success-instagram-link:hover {
-            opacity: 0.55 !important;
-        }
-
-        .newsletter-page .success-instagram-icon {
-            width: 21px !important;
-            height: 21px !important;
-            flex: 0 0 21px !important;
-            fill: #1c1c1c !important;
-        }
-
-        @media (max-width: 700px) {
-            .newsletter-page .email-subscription-success-final {
-                padding: 45px 32px;
-            }
-
-            .newsletter-page .email-subscription-success-final h2 {
-                font-size: 44px !important;
-            }
-        }
-
-        .newsletter-page .email-subscription-error {
-            color: var(--color-charcoal);
-        }
-
-        .newsletter-page .email-subscription-error p {
-            margin: 0;
-            font-family: var(--font-body);
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        .newsletter-page .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 2rem;
-            font-family: var(--font-body);
-            font-size: 0.875rem;
-            color: var(--color-charcoal-soft);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .newsletter-page .back-link:hover {
-            color: var(--color-gold);
-        }
-
-        .newsletter-page .back-link svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        @keyframes modalIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95) translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-    </style>
-    <link rel="canonical" href="https://victoria-diamonds.com/newsletter.html">
-<link rel="icon" href="images/favicon.ico?v=20261014b" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=20261014b"><link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261014b">
-<link rel="stylesheet" href="page-back.css?v=20261021b">
-<link rel="stylesheet" href="desktop-storefront.css?v=20261023launch">
-<link rel="stylesheet" href="atelier-theme.css?v=20261023launch">
-<link rel="stylesheet" href="atelier-feedback.css?v=20261023ring">
-<link rel="stylesheet" href="mobile-atelier.css?v=20261102navigation">
-<link rel="stylesheet" href="storefront-header.css?v=20261114mobile"><script>document.documentElement.classList.add("vd-header-starting");setTimeout(()=>document.documentElement.classList.remove("vd-header-starting"),3000);</script></head>
-<body>
-<nav class="page-back-bar" aria-label="Previous page"><a class="page-back-link" data-page-back href="view-catalogue.html">← Back</a></nav>
-    <main class="newsletter-page">
-        <div class="email-subscription-content" role="dialog" aria-labelledby="newsletter-title" aria-modal="true">
-            <div class="email-subscription-image-column">
-                <img src="images/victoria-diamonds-01.png" alt="High Note jewellery collection by Victoria Diamonds" class="email-subscription-logo">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self' https://crm.zoho.eu; frame-src https://crm.zoho.eu; object-src 'none'; base-uri 'self'; form-action 'self' https://crm.zoho.eu">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="permissions-policy" content="geolocation=(), microphone=(), camera=()">
+<meta name="description" content="Join the Victoria Diamonds newsletter for new collections, jewellery stories and private event updates.">
+<link rel="canonical" href="https://victoria-diamonds.com/newsletter.html">
+<title data-i18n="email-subscription-title">Join the Victoria Diamonds Community</title>
+<link rel="icon" href="images/favicon.ico?v=20261014b" sizes="any">
+<link rel="icon" href="images/favicon-32.png?v=20261014b" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=20261014b" sizes="180x180">
+<link rel="preload" href="fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vd.css?v=e28648be">
+<link rel="stylesheet" href="atelier-feedback.css">
+<script src="translations.js"></script>
+<script src="atelier-feedback.js" defer></script>
+</head>
+<body class="newsletter-body">
+<!-- vd:header:start -->
+<a class="skip-link" href="#main" data-zh="跳至主要內容">Skip to content</a>
+<div class="vd-util">
+  <div class="container vd-util__row">
+    <p class="vd-util__msg"><span data-zh="倫敦 Hatton Garden 工坊的訂製鑽石珠寶">Bespoke diamond jewellery, made in our Hatton Garden atelier</span></p>
+    <div class="vd-lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh-HK" aria-pressed="false" lang="zh-HK">繁中</button>
+    </div>
+  </div>
+</div>
+<header class="vd-header" id="header">
+  <div class="container vd-header__row">
+    <button type="button" class="vd-burger" aria-expanded="false" aria-controls="vd-drawer" aria-label="Open menu" data-zh-label="開啟選單"><span></span><span></span><span></span></button>
+    <a class="vd-logo" href="index.html" aria-label="Victoria Diamonds"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></a>
+    <nav class="vd-nav" aria-label="Main navigation" data-zh-label="主要導覽">
+      <a class="vd-nav__link" href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-fine"><span data-zh="精緻珠寶">Fine jewellery</span></button>
+        <div class="vd-menu" id="vd-menu-fine">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="按類別選購">Shop by type</p>
+              <a href="view-catalogue.html?type=Ring" data-zh="戒指">Rings</a>
+              <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+              <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+              <a href="view-catalogue.html?type=Pendant" data-zh="吊墜">Pendants</a>
+              <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+              <a class="vd-menu__all" href="view-catalogue.html" data-zh="瀏覽所有作品">Browse all pieces</a>
             </div>
-            <div class="email-subscription-text-column">
-                <span class="email-subscription-eyebrow" data-i18n="email-subscription-eyebrow">Victoria Diamonds</span>
-                <h1 id="newsletter-title" data-i18n="email-subscription-title">JOIN THE VICTORIA DIAMONDS COMMUNITY</h1>
-                <p data-i18n="email-subscription-description">Subscribe to receive exclusive access to new collections, bespoke jewellery stories, private events, and the latest from Victoria Diamonds.</p>
-
-                <div class="email-subscription-form-state">
-                    <form id='emailSubscriptionForm' name='WebToLeads1021550000000671011' action='https://crm.zoho.eu/crm/WebToLeadForm' method='POST' accept-charset='UTF-8' target='zohoSubmitIframe' autocomplete='off'>
-                        <input type='text' style='display:none;' name='xnQsjsdp' value='aff24f4463444aea01a92e57bb228902a032ac4f986c23ea75673595911226f3'>
-                        </input>
-                        <input type='hidden' name='zc_gad' id='zc_gad' value=''>
-                        </input>
-                        <input type='text' style='display:none;' name='xmIwtLD' value='42d93c277456fae61eade224c04151c3e40fe8b46fa7caf006e24ab0ae83068b97fdcd3abb550b2ed3f53db04a06223e'>
-                        </input>
-                        <input type='text' style='display:none;' name='actionType' value='TGVhZHM='>
-                        </input>
-                        <input type='text' style='display:none;' name='returnURL' value='null'>
-                        </input>
-                        <!-- Do not remove this code. -->
-                        <style>
-                            html,body{
-                                margin: 0px;
-                            }
-                            .formsubmit.zcwf_button{
-                                color: white !important;
-                                background: transparent linear-gradient(0deg, #0279FF 0%, #00A3F3 100%);
-                            }
-                            #crmWebToEntityForm.zcwf_lblLeft{
-                                width: 100%;
-                                padding: 25px;
-                                margin: 0 auto;
-                                box-sizing: border-box;
-                            }
-                            #crmWebToEntityForm.zcwf_lblLeft *{
-                                box-sizing: border-box;
-                            }
-                            #crmWebToEntityForm{
-                                text-align: left;
-                            }
-                            #crmWebToEntityForm *{
-                                direction: ltr;
-                            }
-                            .zcwf_lblLeft .zcwf_title{
-                                word-wrap: break-word;
-                                padding: 0px 6px 10px;
-                                font-weight: bold }
-                            .zcwf_lblLeft.cpT_primaryBtn:hover{
-                                background: linear-gradient(#02acff 0,#006be4 100%)no-repeat padding-box !important;
-                                box-shadow: 0 -2px 0 0  #0159b9 inset !important;
-                                border: 0 !important;
-                                color:  #fff !important;
-                                outline: 0 !important;
-                            }
-                            .zcwf_lblLeft .zcwf_col_fld input[ type  = text], input[ type  = password], .zcwf_lblLeft .zcwf_col_fld textarea{
-                                width: 60%;
-                                border: 1px solid  #c0c6cc !important;
-                                resize: vertical;
-                                border-radius: 2px;
-                                float: left;
-                            }
-                            .zcwf_lblLeft .zcwf_col_lab{
-                                width: 30%;
-                                word-break: break-word;
-                                padding: 0px 6px 0px;
-                                margin-right: 10px;
-                                margin-top: 5px;
-                                float: left;
-                                min-height: 1px;
-                            }
-                            .zcwf_lblLeft .zcwf_col_fld{
-                                float: left;
-                                width: 68%;
-                                padding: 0px 6px 0px;
-                                position: relative;
-                                margin-top: 5px;
-                            }
-                            .zcwf_lblLeft .zcwf_privacy{
-                                padding: 6px;
-                            }
-                            .dIB{
-                                display: inline-block;
-                            }
-                            .zcwf_lblLeft .zcwf_col_fld_slt{
-                                width: 60%;
-                                border: 1px solid  #ccc;
-                                background:  #fff;
-                                border-radius: 4px;
-                                font-size: 12px;
-                                float: left;
-                                resize: vertical;
-                                padding: 2px 5px;
-                            }
-                            .zcwf_lblLeft .zcwf_col_help{
-                                float: left;
-                                margin-left: 7px;
-                                font-size: 12px;
-                                max-width: 35%;
-                                word-break: break-word;
-                            }
-                            .zcwf_lblLeft .zcwf_help_icon{
-                                cursor: pointer;
-                                width: 16px;
-                                height: 16px;
-                                display: inline-block;
-                            background:  #fff;
-                            border: 1px solid  #c0c6cc;
-                            color:  #c1c1c1;
-                            text-align: center;
-                            font-size: 11px;
-                            line-height: 16px;
-                            font-weight: bold;
-                            border-radius: 50%;
-                            }
-                            .zcwf_lblLeft .zcwf_row{
-                                margin: 15px 0px;
-                            }
-                            .zcwf_lblLeft .formsubmit{
-                                margin-right: 5px;
-                                cursor: pointer;
-                                color:  #313949;
-                                font-size: 12px;
-                            }
-                            .zcwf_lblLeft .zcwf_privacy_txt{
-                                width: 90%;
-                                color: rgb(0, 0, 0);
-                                font-size: 12px;
-                                font-family: Arial;
-                                display: inline-block;
-                                vertical-align: top;
-                                color:  #313949;
-                                padding-top: 2px;
-                                margin-left: 6px;
-                            }
-                            .zcwf_lblLeft .zcwf_button{
-                                font-size: 12px;
-                                color:  #313949;
-                                border: 1px solid  #c0c6cc;
-                                padding: 3px 9px;
-                                border-radius: 4px;
-                                cursor: pointer;
-                                max-width: 120px;
-                                overflow: hidden;
-                                text-overflow: ellipsis;
-                                white-space: nowrap;
-                            }
-                            .zcwf_lblLeft .zcwf_tooltip_over{
-                                position: relative;
-                            }
-                            .zcwf_lblLeft .zcwf_tooltip_ctn{
-                                position: absolute;
-                                background:  #dedede;
-                                padding: 3px 6px;
-                                top: 3px;
-                                border-radius: 4px;
-                                word-break: break-word;
-                                min-width: 100px;
-                                max-width: 150px;
-                                color:  #313949;
-                                z-index: 100;
-                            }
-                            .zcwf_lblLeft .zcwf_ckbox{
-                                float: left;
-                            }
-                            .zcwf_lblLeft .zcwf_file{
-                                width: 55%;
-                                box-sizing: border-box;
-                                float: left;
-                            }
-                            .cBoth:after{
-                                content: '';
-                                display: block;
-                                clear: both;
-                            }
-                            @media all and  (max-width: 600px){
-                                .zcwf_lblLeft .zcwf_col_lab, .zcwf_lblLeft .zcwf_col_fld{
-                                    width: auto;
-                                    float: none !important;
-                                }
-                                .zcwf_lblLeft .zcwf_col_help{
-                                    width: 40%;
-                                }
-                            }
-                        </style>
-                        <div class = 'zcwf_title' style = 'max-width: 600px;color: black; font-family:Arial;'>Newsletter</div>
-                        <div class = 'zcwf_row'>
-                            <div class = 'zcwf_col_lab' style = 'font-size:12px; font-family: Arial;'>
-                                <label for = 'Email'>Email
-                                    <span style = 'color:red;'>*</span>
-                                </label>
-                            </div>
-                            <div class = 'zcwf_col_fld'>
-                                <input type = 'text' ftype = 'email' autocomplete = 'false' id = 'Email' aria-required = 'true' aria-label = 'Email' name = 'Email' aria-valuemax = '100' crmlabel = '' maxlength = '100'>
-                                        </input>
-                                <div class = 'zcwf_col_help'>
-                                </div>
-                            </div>
-                        </div>
-                        <input type = 'hidden' id = 'Last_Name' name = 'Last Name' value = 'Newsletter Subscriber' aria-required = 'true' aria-label = 'Last Name'>
-                        <input type = 'text' type = 'hidden' style = 'display: none;' name = 'aG9uZXlwb3Q' value = ''/>
-                        <div class = 'zcwf_row'>
-                            <div class = 'zcwf_col_lab'>
-                            </div>
-                            <div class = 'zcwf_col_fld'>
-                                <input type = 'submit' id = 'formsubmit' role = 'button' class = 'formsubmit zcwf_button' value = 'Submit' aria-label = 'Submit' title = 'Submit'>
-                                        <input type = 'reset' class = 'zcwf_button' role = 'button' name = 'reset' value = 'Reset' aria-label = 'Reset' title = 'Reset'>
-                                        </div>
-                            </div>
-                        </div>
-                    </form>
-                    <iframe name="zohoSubmitIframe" id="zohoSubmitIframe" style="display:none;"></iframe>
-                    <div id="wf_splash" style="display:none;">
-                        <div id="wf_splash_info"></div>
-                    </div>
-                </div>
-
-                <div class="email-subscription-success" data-i18n="email-subscription-success">
-                    Thank You for Subscribing!<br><br>
-                    Welcome to the Victoria Diamonds community. We're delighted to have you with us.<br><br>
-                    Follow us on Instagram: <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener">@victoriadiamondsco</a>
-                </div>
-
-                <div class="email-subscription-error" data-i18n="email-subscription-error">
-                    Something went wrong. Please try again later.
-                </div>
-
-                <a href="index.html" class="back-link" aria-label="Back to home">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M15 18l-6-6 6-6"/>
-                    </svg>
-                    <span data-i18n="nav-back">Back to Home</span>
-                </a>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="按風格選購">Shop by style</p>
+              <a href="view-catalogue.html?collection=romance" data-zh="愛與慶典">Love and celebration</a>
+              <a href="view-catalogue.html?collection=everyday" data-zh="日常">Everyday</a>
+              <a href="view-catalogue.html?collection=celebration" data-zh="慶典">Celebration</a>
+              <a href="tennis-collection.html" data-zh="網球珠寶">Tennis jewellery</a>
+              <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
             </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="鑽石">Diamonds</p>
+              <a href="white-diamond-collection.html" data-zh="白鑽">White diamonds</a>
+              <a href="prism-collection.html" data-zh="彩色鑽石">Colour diamonds</a>
+              <a href="igi-certificate.html" data-zh="IGI 證書">IGI certification</a>
+              <a href="journal-diamond-shapes.html" data-zh="鑽石形狀指南">Diamond shape guide</a>
+            </div>
+            <a class="vd-menu__feature" href="daily-sparkle.html">
+              <img src="images/daily-sparkle-collection-hero-studio-960.webp" alt="Yellow-gold solitaire diamond ring from the Daily Sparkle collection" width="960" height="640" loading="lazy" decoding="async">
+              <span class="vd-menu__feature-label" data-zh="日常閃耀系列">Daily Sparkle</span>
+            </a>
+          </div>
         </div>
-    </main>
+      </div>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-collections"><span data-zh="系列">Collections</span></button>
+        <div class="vd-menu" id="vd-menu-collections">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="鑽石珠寶">Diamond jewellery</p>
+              <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+              <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+              <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+              <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+              <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="特色系列">Signature</p>
+              <a href="tennis-collection.html" data-zh="網球珠寶系列">Tennis</a>
+              <a href="mens-collection.html" data-zh="男士系列">Men’s</a>
+              <a href="prism-collection.html" data-zh="彩色鑽石系列">Colour diamond</a>
+              <a href="white-diamond-collection.html" data-zh="白鑽系列">White diamond</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="925 純銀">Sterling silver</p>
+              <a href="silver-collection.html" data-zh="銀飾系列">Silver collection</a>
+              <a href="keepsake-collection.html" data-zh="珍藏系列">Keepsake</a>
+              <a href="pet-lover-collection.html" data-zh="寵物愛好者系列">Pet lover</a>
+              <a href="christmas-collection.html" data-zh="聖誕系列">Christmas</a>
+            </div>
+            <a class="vd-menu__feature" href="aura-collection.html">
+              <img src="images/aura-collection-hero-studio-960.webp" alt="Yellow-gold oval halo diamond ring from the Aura collection" width="960" height="640" loading="lazy" decoding="async">
+              <span class="vd-menu__feature-label" data-zh="光華系列">Aura Collection</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-bespoke"><span data-zh="訂製">Bespoke</span></button>
+        <div class="vd-menu vd-menu--narrow" id="vd-menu-bespoke">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="私人訂製">Made for you</p>
+              <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+              <a href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a>
+              <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book an appointment</a>
+              <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+              <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="關於我們">The atelier</p>
+              <a href="our-story.html" data-zh="我們的故事">Our story</a>
+              <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+              <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+              <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="vd-nav__link" href="journal.html" data-zh="網誌">Journal</a>
+    </nav>
+    <div class="vd-actions">
+      <button type="button" class="vd-icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search" data-zh-label="搜尋">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <a class="vd-book" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+    </div>
+  </div>
+  <select id="langSelect" class="vd-lang-bridge" hidden aria-hidden="true" tabindex="-1"><option value="en">EN</option><option value="zh-HK">繁中</option></select>
+</header>
+<div class="vd-drawer" id="vd-drawer" hidden>
+  <div class="vd-drawer__scrim" data-drawer-close></div>
+  <nav class="vd-drawer__panel" aria-label="Menu" data-zh-label="選單">
+    <div class="vd-drawer__head">
+      <span class="vd-logo"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></span>
+      <button type="button" class="vd-icon-btn" data-drawer-close aria-label="Close menu" data-zh-label="關閉選單"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="vd-drawer__body">
+      <a class="vd-drawer__top" href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+      <details>
+        <summary data-zh="精緻珠寶">Fine jewellery</summary>
+        <a href="view-catalogue.html?type=Ring" data-zh="戒指">Rings</a>
+        <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+        <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+        <a href="view-catalogue.html?type=Pendant" data-zh="吊墜">Pendants</a>
+        <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+        <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+        <a href="tennis-collection.html" data-zh="網球珠寶">Tennis jewellery</a>
+        <a href="white-diamond-collection.html" data-zh="白鑽">White diamonds</a>
+        <a href="prism-collection.html" data-zh="彩色鑽石">Colour diamonds</a>
+        <a href="view-catalogue.html" data-zh="瀏覽所有作品">Browse all pieces</a>
+      </details>
+      <details>
+        <summary data-zh="系列">Collections</summary>
+        <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+        <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+        <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+        <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+        <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+        <a href="silver-collection.html" data-zh="銀飾系列">Silver collection</a>
+        <a href="keepsake-collection.html" data-zh="珍藏系列">Keepsake</a>
+        <a href="pet-lover-collection.html" data-zh="寵物愛好者系列">Pet lover</a>
+        <a href="christmas-collection.html" data-zh="聖誕系列">Christmas</a>
+      </details>
+      <details>
+        <summary data-zh="訂製">Bespoke</summary>
+        <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+        <a href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a>
+        <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+        <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+        <a href="our-story.html" data-zh="我們的故事">Our story</a>
+        <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+        <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+        <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+      </details>
+      <a class="vd-drawer__top" href="journal.html" data-zh="網誌">Journal</a>
+    </div>
+    <div class="vd-drawer__foot">
+      <a class="btn btn--block" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+      <div class="vd-lang vd-lang--drawer" role="group" aria-label="Language / 語言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh-HK" aria-pressed="false" lang="zh-HK">繁中</button>
+      </div>
+    </div>
+  </nav>
+</div>
+<!-- vd:header:end -->
+<main id="main" class="newsletter-page">
+<div class="container page-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-zh="首頁">Home</a><span aria-current="page" data-zh="電子報">Newsletter</span></nav>
+<div class="split newsletter-card">
+<figure class="split__media email-subscription-image-column"><img src="images/victoria-diamonds-01.webp" alt="High Note jewellery collection by Victoria Diamonds" class="email-subscription-logo" width="1086" height="1448"></figure>
+<div class="email-subscription-text-column split__copy">
+<span class="email-subscription-eyebrow eyebrow" data-i18n="email-subscription-eyebrow">Victoria Diamonds</span>
+<h1 id="newsletter-title" data-i18n="email-subscription-title">JOIN THE VICTORIA DIAMONDS COMMUNITY</h1>
+<p data-i18n="email-subscription-description">Subscribe to receive exclusive access to new collections, bespoke jewellery stories, private events, and the latest from Victoria Diamonds.</p>
+<div class="email-subscription-form-state">
+<form id="emailSubscriptionForm" name="WebToLeads1021550000000671011" action="https://crm.zoho.eu/crm/WebToLeadForm" method="POST" accept-charset="UTF-8" target="zohoSubmitIframe" autocomplete="off" class="newsletter-form">
+<input type="text" style="display:none" name="xnQsjsdp" value="aff24f4463444aea01a92e57bb228902a032ac4f986c23ea75673595911226f3">
+<input type="hidden" name="zc_gad" id="zc_gad" value="">
+<input type="text" style="display:none" name="xmIwtLD" value="42d93c277456fae61eade224c04151c3e40fe8b46fa7caf006e24ab0ae83068b97fdcd3abb550b2ed3f53db04a06223e">
+<input type="text" style="display:none" name="actionType" value="TGVhZHM=">
+<input type="text" style="display:none" name="returnURL" value="null">
+<label for="Email"><span data-zh="電郵">Email</span> <span aria-hidden="true">*</span></label>
+<input type="email" id="Email" name="Email" autocomplete="email" aria-required="true" required maxlength="100">
+<input type="hidden" id="Last_Name" name="Last Name" value="Newsletter Subscriber">
+<input type="text" style="display:none" name="aG9uZXlwb3Q" value="">
+<button type="submit" id="formsubmit" class="btn btn--block"><span data-zh="訂閱">Subscribe</span></button>
+</form>
+<iframe name="zohoSubmitIframe" id="zohoSubmitIframe" style="display:none" title="Newsletter submission"></iframe>
+</div>
+<div class="email-subscription-success" data-i18n="email-subscription-success">
+Thank You for Subscribing!<br><br>
+Welcome to the Victoria Diamonds community. We're delighted to have you with us.<br><br>
+Follow us on Instagram: <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener">@victoriadiamondsco</a>
+</div>
+<div class="email-subscription-error" data-i18n="email-subscription-error">Something went wrong. Please try again later.</div>
+</div>
+</div>
+</div>
+</main>
+<!-- vd:footer:start -->
+<footer class="vd-footer">
+  <div class="container">
+    <section class="vd-footer__news" aria-labelledby="vd-news-title">
+      <div>
+        <h2 id="vd-news-title" data-zh="留意最新系列">Stay close to the collection</h2>
+        <p data-zh="維多利亞鑽石的新作與故事。">New pieces and stories from Victoria Diamonds.</p>
+      </div>
+      <form action="newsletter.html" method="get" class="vd-footer__form">
+        <label for="vd-news-email" class="visually-hidden" data-zh="你的電郵地址">Your email address</label>
+        <input id="vd-news-email" name="email" type="email" autocomplete="email" required placeholder="Your email address" data-zh-placeholder="你的電郵地址">
+        <button class="btn btn--light" type="submit" data-zh="訂閱">Subscribe</button>
+      </form>
+    </section>
+    <div class="vd-footer__grid">
+      <div class="vd-footer__brand">
+        <a class="vd-logo" href="index.html" aria-label="Victoria Diamonds"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></a>
+        <p class="vd-footer__tag" data-zh="卓越品質與永恆優雅的手工黃金珠寶。始於1987年的家族經營工作室。">Handcrafted gold jewelry of exceptional quality and timeless elegance. Family-owned atelier since 1987.</p>
+        <address>
+          <span data-zh="Victoria Diamonds（預約制）">Victoria Diamonds (By appointment)</span><br>
+          59 Leather Lane<br>
+          <span data-zh="倫敦 EC1N 7TJ，英國">London EC1N 7TJ, United Kingdom</span><br>
+          <a href="tel:+447594442577">+44 7594 442577</a><br>
+          <a href="mailto:general@victoria-diamonds.com">general@victoria-diamonds.com</a>
+        </address>
+      </div>
+      <nav class="vd-footer__col" aria-labelledby="vd-f1">
+        <h3 id="vd-f1" data-zh="選購">Shop</h3>
+        <a href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+        <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+        <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+        <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+        <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+        <a href="view-catalogue.html" data-zh="所有系列">All collections</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f2">
+        <h3 id="vd-f2" data-zh="系列">Collections</h3>
+        <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+        <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+        <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+        <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+        <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+        <a href="tennis-collection.html" data-zh="網球珠寶系列">Tennis</a>
+        <a href="silver-collection.html" data-zh="銀飾系列">Silver</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f3">
+        <h3 id="vd-f3" data-zh="客戶服務">Customer care</h3>
+        <a href="faq.html" data-zh="常見問題">FAQ</a>
+        <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+        <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+        <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+        <a href="returns-policy.html" data-zh="退換及退款">Returns &amp; refunds</a>
+        <a href="T&C.pdf" target="_blank" rel="noopener" data-zh="條款及細則">Terms &amp; conditions</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f4">
+        <h3 id="vd-f4" data-zh="認識我們">The atelier</h3>
+        <a href="our-story.html" data-zh="我們的故事">Our story</a>
+        <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+        <a href="journal.html" data-zh="網誌">Journal</a>
+        <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+        <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+        <a href="Catalogue.pdf" download="Victoria-Diamonds-Catalogue.pdf" data-zh="下載產品目錄">Download catalogue</a>
+        <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+      </nav>
+    </div>
+    <div class="vd-footer__bottom">
+      <p data-zh="© 2026 維多利亞鑽石。">© 2026 Victoria Diamonds.</p>
+      <nav class="vd-footer__legal" aria-label="Legal">
+        <a href="privacy-policy.html" data-zh="私隱政策">Privacy policy</a>
+        <a href="cookie-policy.html" data-zh="Cookie 政策">Cookie policy</a>
+        <a href="returns-policy.html" data-zh="退換及退款">Returns &amp; refunds</a>
+      </nav>
+      <div class="vd-footer__social" aria-label="Social media">
+        <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61590599627658" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-9h3l.45-3.5H13.5V7.3c0-1.02.28-1.71 1.74-1.71h1.86V2.46c-.32-.04-1.43-.14-2.72-.14-2.69 0-4.53 1.64-4.53 4.66V9.5H6V13h3.3v9h4.2Z"/></svg></a>
+        <a href="https://www.tiktok.com/@victoria.diamonds6" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14.5 2h2c.2 2 .9 3.2 2.3 4.1A6.5 6.5 0 0 0 22 7.3v2.4a8.4 8.4 0 0 1-4.2-1.2v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 1 .1v2.4a3.4 3.4 0 1 0 2.3 3.2V2Z"/></svg></a>
+        <a href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.2 2.3 4.3 4.5 4.7l1.3-1.1 1.6.8c-.2 1.2-1.1 1.8-2.3 1.7-3-.3-5.6-2.9-5.9-5.9-.1-1.1.5-2 1.6-2.2l.8 1.6z" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="vd-cookie" id="vd-cookie" role="region" aria-label="Cookies" aria-live="polite" hidden>
+  <p data-zh="我們使用必要 Cookie 確保網站正常運作，並使用可選 Cookie 改善瀏覽體驗。">We use essential cookies to keep the site working, and optional cookies to improve your browsing.</p>
+  <div class="vd-cookie__actions">
+    <button type="button" class="btn btn--light" data-consent="all" data-zh="全部接受">Accept all</button>
+    <button type="button" class="btn btn--ghost-light" data-consent="essential" data-zh="只接受必要">Essential only</button>
+    <a href="cookie-policy.html" data-zh="Cookie 設定">Cookie settings</a>
+  </div>
+</div>
+<a class="vd-contact-fab" href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-zh-label="透過 WhatsApp 聯絡我們">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.2 2.3 4.3 4.5 4.7l1.3-1.1 1.6.8c-.2 1.2-1.1 1.8-2.3 1.7-3-.3-5.6-2.9-5.9-5.9-.1-1.1.5-2 1.6-2.2l.8 1.6z" fill="currentColor" stroke="none"/></svg>
+</a>
+<!-- vd:footer:end -->
 
-    <script>
+<script>
         // Initialize email subscription on page load for the newsletter page
         (function() {
             'use strict';
@@ -786,10 +471,7 @@
             }
         })();
     </script>
-<script src="page-back.js?v=20261103prism" defer></script>
-<script src="desktop-storefront.js?v=20261023launch" defer></script>
-<script src="atelier-theme.js?v=20261028tennis" defer></script>
-<script src="mobile-atelier.js?v=20261113craft" defer></script>
-<script src="storefront-header.js?v=20261121customisation" defer></script>
+<script>(function(){var q=new URLSearchParams(location.search).get('email');if(q)document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('Email');if(f)f.value=q;});})();</script>
+<script src="shell.js?v=d37b1a48" defer></script>
 </body>
 </html>

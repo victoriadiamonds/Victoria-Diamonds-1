@@ -9,21 +9,20 @@
  const money=amount=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:Number.isInteger(amount)?0:2,maximumFractionDigits:2}).format(amount);
  const element=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
  function create(product){
-  const link=element('a','showcase-card');link.href=window.VDProducts.url(product);link.target='_blank';link.rel='noopener';link.dataset.productId=product.id;
-  const frame=element('div','showcase-image'),img=element('img');img.src='images/'+(product.thumbnail||product.image);img.alt=window.VDProducts.imageAlt(product);img.loading='lazy';img.decoding='async';img.width=960;img.height=960;frame.append(img);
-  const copy=element('div','showcase-copy');copy.append(element('p','showcase-kicker',categoryName(product.category)),element('h3','',name(product)));
-  copy.prepend(element('span','ux-order-badge',product.mode==='enquiry'?t('By appointment','僅限預約'):product.mode==='silver'?t('Fixed design · Full payment','固定設計 · 全額付款'):t('Customise online','網上訂製')));
-  const metal=product.metal||{gold:'18K Gold',platinum:'Platinum',silver:'Silver'}[product.preset?.metal];if(metal)copy.append(element('p','showcase-metal',metal));
+  const link=element('a','vd-card showcase-card');link.href=window.VDProducts.url(product);link.dataset.productId=product.id;
+  const frame=element('div','vd-card__media'),img=element('img');img.src='images/'+(product.thumbnail||product.image);img.alt=window.VDProducts.imageAlt(product);img.loading='lazy';img.decoding='async';img.width=960;img.height=960;frame.append(img);
+  const enquiry=product.mode==='enquiry';
+  if(enquiry)frame.append(element('span','vd-card__tag',t('By appointment','僅限預約')));
+  const copy=element('div','vd-card__body');copy.append(element('h3','vd-card__name',name(product)));
+  const metal=product.metal||{gold:'18K Gold',platinum:'Platinum',silver:'Silver'}[product.preset?.metal];
   const centreRing=product.mode==='custom'&&product.category==='Ring'&&product.preset.diamonds.length&&!window.VDDesignRules?.isPerStone(product)&&!/band|eternity|alternating/i.test(product.name);
   const stones=product.haloDesign?t('Centre stone · ','主石 · ')+product.preset.diamonds[0].carat+' ct · '+t('Hidden halo design','隱藏光環設計'):product.preset?.diamondPriceOptions?t('Diamond size option · ','鑽石大小選項 · ')+product.preset.diamonds[0].carat+' ct':centreRing?t('Centre stone · 1.00 ct','主石 · 1.00 ct'):(window.VDDiamondCatalogue?.products[product.id]?.diamonds||product.preset?.diamonds)?.filter((d,i)=>!window.VDDesignRules.isAccent(product,i)).map(d=>`${d.carat} ct × ${d.qty}`).join(' · ')||window.VDDesignRules.publicDetails(product).filter(d=>['centreStone','totalKarat'].includes(d.key)).map(d=>d.value).join(' · ');
-  if(stones)copy.append(element('p','showcase-stones',stones+(product.category.startsWith('Earring')?t(' · per pair',' · 每對'):'')));
-  if(product.category==='Bracelet'&&product.preset?.braceletMetalTier){const tier=product.preset.braceletMetalTier;copy.append(element('p','showcase-specification',t('Bracelet specification: ','手鏈規格：')+tier[0].toUpperCase()+tier.slice(1)+(product.preset.lockBraceletTier?t(' · Fixed design',' · 固定設計'):'')));}
-  const bottom=element('div','showcase-bottom'),amount=element('span','showcase-price'),value=price(product);
-  const starting=window.VDDiamondCatalogue?.products[product.id],origin=starting?.natural!=null&&starting.natural<starting.lab?t('From · Natural diamonds','起價 · 天然鑽石'):t('From · Lab-grown diamonds','起價 · 培育鑽石');
-  amount.append(element('small','',product.mode==='enquiry'?t('Private consultation','私人諮詢'):product.mode==='silver'?t('Full price','全額價格'):product.preset?.stackingSetMultiplier===3?t('Three-piece set · starting price','三件套裝 · 起價'):starting?origin:t('Starting configuration','起始規格')),element('strong','',value===null?t('By appointment','只限預約'):money(value)));
-  if(product.preset?.pendantOnly)copy.append(element('p','showcase-specification',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
-  const action=product.mode==='enquiry'?t('Book appointment','預約諮詢'):product.mode==='silver'?t('View & buy','查看及購買'):t('View & customise','查看及訂製');
-  bottom.append(amount,element('span','showcase-cta',action));copy.append(bottom);link.append(frame,copy);return link;
+  const detail=stones?stones+(product.category.startsWith('Earring')?t(' · per pair',' · 每對'):''):metal;
+  if(detail)copy.append(element('p','vd-card__meta',detail));
+  if(product.preset?.pendantOnly)copy.append(element('p','vd-card__note',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
+  const value=price(product),priced=value!==null&&!enquiry,amount=element('p','vd-card__price');
+  if(priced){if(product.mode!=='silver')amount.append(element('span','',t('From','起價')));amount.append(document.createTextNode(money(value)));}else amount.textContent=t('Price on consultation','價格請洽詢');
+  copy.append(amount);link.append(frame,copy);return link;
  }
  window.VDProductCards={create,name,price,categoryName};
 })();

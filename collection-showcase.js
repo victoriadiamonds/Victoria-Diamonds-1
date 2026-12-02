@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const page=location.pathname.split('/').filter(Boolean).pop();
  const collection=Object.keys(registry?.collections||{}).find(key=>{const file=registry.collections[key][1];return file===page||file.slice(0,-5)===page;});
  if(!collection)return;
- const host=['haloCollection','mensCollection','keepsakeCollection','tennisCollection','petLoverCollection'].includes(collection)?document.getElementById('mensProducts'):document.querySelector('.collection-section');
+ const host=document.getElementById('collectionHost')||(['haloCollection','mensCollection','keepsakeCollection','tennisCollection','petLoverCollection'].includes(collection)?document.getElementById('mensProducts'):document.querySelector('.collection-section'));
  if(!host)return;
  const silverSubcollections={keepsakeCollection:['Keepsake Collection','珍藏系列'],christmasCollection:['Christmas in Sterling 925 Silver','925 純銀聖誕系列']};
  const inventory=registry.products.filter(product=>(product.collection===collection||
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
    products.forEach(product=>grid.append(window.VDProductCards.create(product)));
 section.append(grid);results.append(section);
   });
-  status.textContent=t(`${count} pieces · Select a piece to open in a new tab.`,`${count} 件作品 · 選擇作品即可在新分頁開啟。`);empty.hidden=count!==0;
+  status.textContent=t(`${count} ${count===1?'piece':'pieces'}`,`${count} 件作品`);empty.hidden=count!==0;
  }
  search.addEventListener('input',render);type.addEventListener('change',render);sort.addEventListener('change',render);
  new MutationObserver(()=>{labels();render();empty.firstChild.textContent=t('No matching pieces. Try another name or category.','沒有符合條件的作品。請嘗試其他名稱或類別。');}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

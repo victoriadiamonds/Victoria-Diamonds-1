@@ -17,11 +17,9 @@ test('Artist profile has crawlable biography, gallery, canonical URL and matchin
  for(const [,resource] of html.matchAll(/(?:src|href)="([^"#]+)"/g))if(!/^(https?:|mailto:|tel:)/.test(resource))assert.ok(fs.existsSync(path.join(root,resource.split(/[?#]/)[0])),resource);
  for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+anchor+'"'),anchor);
 });
-test('Artist page is discoverable through the homepage, Journal headers, mobile menu and sitemap',()=>{
+test('Artist page is discoverable through the homepage, the shared header and footer, and the sitemap',()=>{
  const home=read('index.html');assert.match(home,/<a href="artist.html"[^>]*class="btn-primary"[^>]*id="craftArtistBtn"/);
- assert.match(home,/<a href="artist.html"[^>]*>Know Our Artist<\/a>/);
- for(const file of fs.readdirSync(root).filter(n=>/^journal(?:-.*)?\.html$/.test(n)))assert.match(read(file).match(/<header[\s\S]*?<\/header>/)[0],/href="artist.html"/,file);
+ for(const part of ['header','footer'])assert.match(read('partials/'+part+'.html'),/href="artist.html"/,part);
+ for(const file of fs.readdirSync(root).filter(n=>/\.html$/.test(n)&&n!=='product.html'))assert.match(read(file),/href="artist.html"/,file);
  assert.ok(read('sitemap.xml').includes('<loc>https://victoria-diamonds.com/artist.html</loc>'));
- assert.ok(read('mobile-browsing.js').includes("link('artist.html'"));
- assert.ok(!read('landing-page.js').includes("getElementById('craftArtistBtn').addEventListener"));
 });

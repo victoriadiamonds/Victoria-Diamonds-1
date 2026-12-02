@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Victoria Diamonds design tokens
+   The ONLY place raw colour, type, spacing and motion values are defined.
+   ========================================================================== */
+:root {
+  /* Colour */
+  --ivory: #fbf8f3;        /* page background */
+  --ivory-2: #f3eee6;      /* alternate section background */
+  --white: #ffffff;
+  --ink: #1b1a18;          /* primary text, primary buttons */
+  --ink-2: #4e4a44;        /* secondary text (9:1 on ivory) */
+  --ink-3: #6b665d;        /* tertiary text (5.3:1 on ivory) */
+  --line: #e4ddd1;         /* hairlines */
+  --line-2: #cdc3b1;       /* stronger hairlines, input borders */
+  --gold: #a88532;         /* accent rules and active states */
+  --gold-ink: #77591a;     /* accent used for text (6.2:1 on ivory) */
+  --danger: #9b2c2c;
+  --ok: #2f6b4a;
+  --scrim: rgba(27, 26, 24, 0.52);
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+
+  --fs-display: clamp(2.75rem, 1.9rem + 3.6vw, 4.5rem);
+  --fs-h1: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --fs-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+  --fs-h4: 1.1875rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  /* Spacing (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section-y: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --container: 1320px;
+  --measure: 40.5rem;
+
+  /* Shape. One philosophy: square edges; pills only for filter chips. */
+  --r: 0;
+  --r-pill: 999px;
+
+  /* Elevation: reserved for menus and drawers only */
+  --shadow-pop: 0 18px 48px rgba(27, 26, 24, 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t: 250ms;
+  --t-slow: 400ms;
+
+  /* Layout */
+  --header-h: 72px;
+  --util-h: 36px;
+
+  /* Legacy names still read by feature stylesheets (checkout dialogs etc.).
+     They resolve to the tokens above so the whole site stays on one palette. */
+  --cream: var(--ivory);
+  --warm-white: var(--white);
+  --charcoal: var(--ink);
+  --charcoal-soft: var(--ink-2);
+  --taupe: var(--ink-3);
+  --taupe-light: var(--line-2);
+  --gold-dark: var(--gold-ink);
+  --gold-light: var(--gold);
+  --color-ivory: var(--ivory-2);
+  --color-gold: var(--gold-ink);
+  --color-gold-dark: var(--gold-ink);
+  --color-charcoal-soft: var(--ink-2);
+  --color-taupe: var(--ink-3);
+  --color-taupe-light: var(--line-2);
+}

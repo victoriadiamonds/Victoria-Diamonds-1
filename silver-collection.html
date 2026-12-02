@@ -1,1814 +1,300 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<script src="atelier-feedback.js?v=20261023ring" defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
-    <title data-i18n="page-title-silver">Silver Collection — Victoria Diamonds</title>
-    <meta name="description" content="Shop the Victoria Diamonds Silver Collection: sterling silver rings, necklaces, bracelets, earrings and anklets with full-price online ordering.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
+<title data-i18n="page-title-silver">Silver Collection — Victoria Diamonds</title>
+<meta name="description" content="Shop the Victoria Diamonds Silver Collection: sterling silver rings, necklaces, bracelets, earrings and anklets with full-price online ordering.">
+<script src="translations.js?v=20261113craft"></script>
 
-    <script src="translations.js?v=20261113craft"></script>
-    <script src="victoria-diamonds.js?v=20261023ring"></script>
-    <link rel="stylesheet" href="victoria-diamonds.css?v=20261015seo">
-    <style>
-        .cookie-consent-banner {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 1200;
-            background: rgba(28, 28, 28, 0.96);
-            color: #f6f1ea;
-            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .cookie-consent-banner.hidden {
-            display: none;
-        }
-        .cookie-consent-inner {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-        }
-        .cookie-consent-copy {
-            flex: 1;
-        }
-        .cookie-consent-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            align-items: center;
-            justify-content: flex-end;
-        }
-        .cookie-consent-button,
-        .cookie-policy-link {
-            flex: 0 0 auto;
-            min-width: 0;
-        }
-        .cookie-consent-copy h3 {
-            margin: 0 0 0.35rem;
-            font-size: 1rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-        .cookie-consent-copy p {
-            margin: 0;
-            color: rgba(246, 241, 234, 0.8);
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-        .cookie-consent-button,
-        .cookie-policy-link {
-            border-radius: 999px;
-            padding: 0.72rem 1.15rem;
-            font-size: 0.82rem;
-            text-decoration: none;
-            transition: opacity 0.2s ease;
-            cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .cookie-consent-button.primary {
-            background: #f5d7a3;
-            color: #1c1c1c;
-            border-color: #f5d7a3;
-        }
-        .cookie-consent-button.secondary {
-            background: transparent;
-            color: #f6f1ea;
-        }
-        .cookie-policy-link {
-            background: transparent;
-            color: #f6f1ea;
-        }
-        .cookie-consent-button:hover,
-        .cookie-policy-link:hover {
-            opacity: 0.9;
-        }
-        @media (max-width: 760px) {
-            .cookie-consent-inner {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .cookie-consent-actions {
-                width: 100%;
-                justify-content: stretch;
-                flex-direction: column;
-            }
-            .cookie-consent-button,
-            .cookie-policy-link {
-                width: 100%;
-                text-align: center;
-            }
-        }
-        :root {
-            --cream: #FFFBF5;
-            --ivory: #F7F3ED;
-            --warm-white: #FEFCF9;
-            --gold: #B8860B;
-            --gold-light: #D4A853;
-            --gold-dark: #8B6914;
-            --charcoal: #1C1C1C;
-            --charcoal-soft: #3A3A3A;
-            --taupe: #A69080;
-            --taupe-light: #C4B5A5;
-            --font-display: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'DM Sans', -apple-system, sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: var(--font-body);
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--charcoal);
-            background: var(--cream);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
 
-        /* ===== Scroll-Triggered Reveal Animations ===== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .reveal-left.revealed {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .reveal-scale {
-            opacity: 0;
-            transform: scale(0.92);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-        .reveal-scale.revealed {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        @keyframes fadeSlideUp {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Staggered card entrance */
-        .product-card.reveal:nth-child(1) { transition-delay: 0.00s; }
-        .product-card.reveal:nth-child(2) { transition-delay: 0.06s; }
-        .product-card.reveal:nth-child(3) { transition-delay: 0.12s; }
-        .product-card.reveal:nth-child(4) { transition-delay: 0.18s; }
-        .product-card.reveal:nth-child(5) { transition-delay: 0.24s; }
-        .product-card.reveal:nth-child(6) { transition-delay: 0.30s; }
-        .product-card.reveal:nth-child(7) { transition-delay: 0.36s; }
-        .product-card.reveal:nth-child(8) { transition-delay: 0.42s; }
-        .product-card.reveal:nth-child(9) { transition-delay: 0.48s; }
-        .product-card.reveal:nth-child(10) { transition-delay: 0.54s; }
-
-        .catalogue-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255, 251, 245, 0.97);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(28,28,28,0.06);
-            padding: 1rem 0;
-        }
-        .catalogue-header .inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .catalogue-header .back-link {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--charcoal-soft);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: color 0.3s;
-        }
-        .catalogue-header .back-link:hover { color: var(--gold); }
-        .catalogue-header .brand {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            color: var(--charcoal);
-        }
-        .catalogue-header .brand span { color: var(--gold); }
-        .catalogue-hero {
-            text-align: center;
-            padding: 5rem 2rem 3rem;
-            position: relative;
-        }
-        .catalogue-hero::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 1px;
-            background: var(--gold-light);
-        }
-        .catalogue-hero h1 {
-            font-family: var(--font-display);
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 300;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-        }
-        .catalogue-hero p {
-            font-size: 1.1rem;
-            color: var(--taupe);
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        .collection-section {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem 5rem;
-        }
-        .collection-section:last-of-type { padding-bottom: 6rem; }
-        .collection-head {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(28,28,28,0.06);
-        }
-        .collection-head h2 {
-            font-family: var(--font-display);
-            font-size: clamp(1.8rem, 3vw, 2.8rem);
-            font-weight: 300;
-        }
-        .collection-head .count {
-            font-size: 0.85rem;
-            color: var(--taupe);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .collection-sub {
-            font-size: 0.95rem;
-            color: var(--taupe);
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-        .category-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 1rem;
-            padding-top: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .category-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--gold-light), transparent);
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-        .product-card {
-            background: var(--warm-white);
-            border: 1px solid rgba(28,28,28,0.06);
-            overflow: hidden;
-            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                        box-shadow 0.5s ease,
-                        border-color 0.4s ease;
-            cursor: pointer;
-            position: relative;
-        }
-        .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 40px rgba(28,28,28,0.10);
-            border-color: rgba(212,168,83,0.25);
-        }
-        .product-card .image-wrap {
-            background: var(--ivory);
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .product-card .image-wrap::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(212,168,83,0.06), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-        }
-        .product-card:hover .image-wrap::after {
-            opacity: 1;
-        }
-        .product-card .image-wrap img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            object-fit: contain;
-            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .product-card:hover .image-wrap img {
-            transform: scale(1.05);
-        }
-        .product-card .info {
-            padding: 0.85rem 1rem;
-        }
-        .product-card .info .name {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-weight: 400;
-            margin-bottom: 0.2rem;
-        }
-        .product-card .info .meta {
-            font-size: 0.8rem;
-            color: var(--taupe);
-            line-height: 1.55;
-        }
-        .product-card .info .meta .meta-metal {
-            display: block;
-            font-weight: 600;
-            color: var(--charcoal-soft);
-        }
-        .product-card .info .meta .meta-tag,
-        .product-card .info .meta .meta-stone-label,
-        .product-card .info .meta .meta-stone,
-        .product-card .info .meta .meta-price-label,
-        .product-card .info .meta .meta-price {
-            display: block;
-        }
-.product-card .info .meta .meta-price strong {
-            font-weight: 700;
-            color: var(--charcoal);
-        }
-        .product-card .info .meta .meta-detail-row {
-            display: block;
-            font-size: 0.78rem;
-            color: var(--charcoal-soft);
-            line-height: 1.5;
-        }
-        .product-card .info .meta .meta-detail-label {
-            font-weight: 600;
-            color: var(--charcoal);
-        }
-        .catalogue-sort-wrapper {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem 1.5rem;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .catalogue-sort-wrapper .inner {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .sort-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--taupe);
-        }
-        .sort-select {
-            font-family: var(--font-body);
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 0.5rem 2rem 0.5rem 0.75rem;
-            border: 1px solid rgba(28,28,28,0.15);
-            border-radius: 3px;
-            background: var(--warm-white);
-            color: var(--charcoal);
-            cursor: pointer;
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1C1C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0.5rem center;
-            background-size: 0.7rem;
-        }
-        @media (max-width: 480px) {
-            .catalogue-sort-wrapper { padding: 0 1rem 1rem; }
-        }
-        .product-card .badge-type {
-            position: absolute;
-            top: 0.6rem;
-            left: 0.6rem;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.25rem 0.5rem;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(4px);
-            color: var(--charcoal-soft);
-            border: 1px solid rgba(28,28,28,0.06);
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-        .product-card:hover .badge-type {
-            background: var(--charcoal);
-            color: var(--cream);
-        }
-        .catalogue-footer {
-            background: var(--charcoal);
-            color: var(--cream);
-            padding: 2rem;
-            text-align: center;
-        }
-        .catalogue-footer p {
-            font-size: 0.85rem;
-            color: var(--taupe);
-        }
-        .catalogue-footer a {
-            color: var(--gold-light);
-            text-decoration: none;
-        }
-@media (max-width: 768px) {
-            .product-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.85rem; }
-            .collection-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-            .catalogue-hero { padding: 3rem 1.5rem 2rem; }
-            .product-card .info .meta .meta-metal,
-            .product-card .info .meta .meta-tag,
-            .product-card .info .meta .meta-stone-label,
-            .product-card .info .meta .meta-stone,
-            .product-card .info .meta .meta-price-label,
-            .product-card .info .meta .meta-price,
-            .product-card .info .meta .meta-detail-row,
-            .modal-popup .modal-meta .meta-metal,
-            .modal-popup .modal-meta .meta-tag,
-            .modal-popup .modal-meta .meta-stone-label,
-            .modal-popup .modal-meta .meta-stone,
-            .modal-popup .modal-meta .meta-price-label,
-            .modal-popup .modal-meta .meta-price,
-            .modal-popup .modal-meta .meta-detail-row {
-                display: block;
-                width: 100%;
-            }
-        }
-@media (max-width: 480px) {
-            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
-            .collection-section { padding: 0 1rem 3rem; }
-        }
-        /* ===== Mobile Header ===== */
-        @media (max-width: 768px) {
-            .catalogue-header .inner {
-                flex-wrap: wrap;
-                gap: 0.5rem 0.75rem;
-                padding: 0 1rem;
-                justify-content: space-between;
-            }
-            .catalogue-header .brand {
-                font-size: 1.2rem;
-                order: 1;
-            }
-            .catalogue-header .back-link {
-                order: 0;
-            }
-            .catalogue-header .inner > div:last-child {
-                order: 2;
-                width: 100%;
-                justify-content: flex-start;
-                gap: 0.5rem;
-                padding-top: 0.25rem;
-                border-top: 1px solid rgba(28,28,28,0.06);
-            }
-            .catalogue-header .inner > div:last-child .lang-selector {
-                margin-right: auto;
-            }
-        }
-        @media (max-width: 480px) {
-            .catalogue-header .inner > div:last-child a[aria-label="Instagram"],
-            .catalogue-header .inner > div:last-child a[aria-label="WhatsApp"] {
-                display: none;
-            }
-            .catalogue-header .inner > div:last-child a.back-link {
-                flex: 1;
-                justify-content: center;
-                padding: 0.5rem 0.75rem;
-                font-size: 0.65rem;
-            }
-        }
-        /* ===== Mobile Modal (bottom sheet) ===== */
-        @media (max-width: 600px) {
-            .modal-overlay {
-                align-items: flex-end;
-                padding: 0;
-            }
-            .modal-popup {
-                max-width: 100%;
-                width: 100%;
-                max-height: 92dvh;
-                border-radius: 18px 18px 0 0;
-                animation: modalSheetIn 0.35s ease;
-            }
-            @keyframes modalSheetIn {
-                from { opacity: 0.5; transform: translateY(40px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            .modal-popup .modal-img {
-                max-height: 40vh;
-            }
-            .modal-popup .modal-body {
-                padding: 1.25rem 1.25rem 1.5rem;
-                overflow-y: auto;
-                flex-shrink: 1;
-            }
-            .modal-popup .modal-close-x {
-                top: 0.5rem;
-                margin-right: 0.5rem;
-                margin-top: 0.5rem;
-            }
-        }
-        /* Modal Overlay */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(6px);
-            z-index: 1000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-        .modal-overlay.active {
-            display: flex;
-        }
-        .modal-popup {
-            background: var(--warm-white);
-            max-width: min(500px, 95vw);
-            width: 100%;
-            max-height: min(90vh, 95dvh);
-            overflow-y: auto;
-            overflow-x: hidden;
-            position: relative;
-            animation: modalIn 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        @keyframes modalIn {
-            from { opacity: 0; transform: scale(0.95) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .modal-popup .modal-img {
-            width: 100%;
-            max-height: 55vh;
-            object-fit: contain;
-            display: block;
-            background: #fff;
-            flex-shrink: 0;
-        }
-        .modal-popup .modal-body {
-            padding: 1.5rem;
-            flex-shrink: 0;
-        }
-        .modal-popup .modal-name {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 0.25rem;
-        }
-        .modal-popup .modal-meta {
-            font-size: 0.85rem;
-            color: var(--taupe);
-            margin-bottom: 1.25rem;
-            line-height: 1.7;
-        }
-        .modal-popup .modal-meta .meta-metal,
-        .modal-popup .modal-meta .meta-tag,
-        .modal-popup .modal-meta .meta-stone-label,
-        .modal-popup .modal-meta .meta-stone,
-        .modal-popup .modal-meta .meta-price-label,
-        .modal-popup .modal-meta .meta-price,
-        .modal-popup .modal-meta .meta-detail-row {
-            display: block;
-        }
-        .modal-popup .modal-meta .meta-detail-label {
-            font-weight: 600;
-            color: var(--charcoal);
-        }
-        .modal-popup .modal-meta .modal-details-extra {
-            display: none;
-        }
-        .modal-popup .modal-meta .modal-details-extra.is-expanded {
-            display: block;
-        }
-        .modal-popup .modal-meta .modal-details-toggle {
-            display: inline-flex;
-            align-items: center;
-            margin-top: 0.5rem;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: var(--charcoal);
-            font: inherit;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: underline;
-            text-underline-offset: 0.2em;
-        }
-        .modal-popup .modal-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .modal-popup .modal-actions a,
-        .modal-popup .modal-actions button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-body);
-            font-size: clamp(0.75rem, 2.5vw, 0.85rem);
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: clamp(0.75rem, 2vw, 1rem);
-            border: 1px solid var(--charcoal);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            text-align: center;
-        }
-        .modal-popup .modal-actions .modal-book {
-            background: var(--charcoal);
-            color: var(--cream);
-        }
-        .modal-popup .modal-actions .modal-book:hover {
-            background: var(--gold-dark);
-            border-color: var(--gold-dark);
-        }
-        .modal-popup .modal-actions .modal-close-btn {
-            background: transparent;
-            color: var(--charcoal);
-        }
-        .modal-popup .modal-actions .modal-close-btn:hover {
-            background: var(--ivory);
-        }
-        .modal-popup .modal-close-x {
-            position: sticky;
-            top: 0.75rem;
-            margin-left: auto;
-            margin-right: 0.75rem;
-            width: 2rem;
-            height: 2rem;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(4px);
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--charcoal);
-            transition: all 0.3s ease;
-            z-index: 5;
-            flex-shrink: 0;
-            margin-top: 0.75rem;
-        }
-.modal-popup .modal-close-x:hover {
-            background: var(--charcoal);
-            color: var(--cream);
-        }
-        .modal-popup .modal-actions .modal-buy-now {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: var(--cream);
-        }
-        .modal-popup .modal-actions .modal-buy-now:hover {
-            background: var(--gold-dark);
-            border-color: var(--gold-dark);
-        }
-        /* Checkout Modal Styles */
-        .checkout-form .form-group {
-            margin-bottom: 1.25rem;
-        }
-        .checkout-form label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--charcoal-soft);
-            margin-bottom: 0.5rem;
-        }
-        .checkout-form input[type="text"],
-        .checkout-form input[type="email"] {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid rgba(28,28,28,0.15);
-            border-radius: 3px;
-            background: var(--warm-white);
-            color: var(--charcoal);
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        .checkout-form input:focus {
-            outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(184,134,11,0.15);
-        }
-        .payment-type-options {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .payment-option {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            padding: 1rem;
-            border: 1px solid rgba(28,28,28,0.1);
-            border-radius: 6px;
-            background: var(--warm-white);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .payment-option:hover {
-            border-color: var(--gold-light);
-            background: rgba(212,168,83,0.04);
-        }
-        .payment-option input[type="radio"] {
-            width: 1.1rem;
-            height: 1.1rem;
-            accent-color: var(--gold);
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
-        .payment-option:has(input:checked) {
-            border-color: var(--gold);
-            background: rgba(212,168,83,0.08);
-        }
-        .payment-option-text {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-        .payment-option-text strong {
-            font-size: 0.9rem;
-            color: var(--charcoal);
-            font-weight: 600;
-        }
-        .payment-option-text span {
-            font-size: 0.8rem;
-            color: var(--taupe);
-        }
-        .checkout-summary {
-            background: var(--ivory);
-            border: 1px solid rgba(184,134,11,0.2);
-            border-radius: 6px;
-            padding: 1rem;
-            margin-bottom: 1.25rem;
-        }
-        .checkout-summary .summary-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.4rem 0;
-            font-size: 0.85rem;
-        }
-        .checkout-summary .summary-row.total {
-            border-top: 1px solid rgba(184,134,11,0.3);
-            margin-top: 0.5rem;
-            padding-top: 0.75rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--charcoal);
-        }
-        .checkout-summary .summary-row .label {
-            color: var(--taupe);
-        }
-        .checkout-summary .summary-row .value {
-            font-weight: 500;
-        }
-        .checkout-success {
-            text-align: center;
-            padding: 2rem 1rem;
-        }
-        .checkout-success .success-icon {
-            width: 4rem;
-            height: 4rem;
-            border-radius: 50%;
-            background: rgba(184,134,11,0.1);
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin: 0 auto 1.5rem;
-        }
-        .checkout-success h3 {
-            font-family: var(--font-display);
-            font-size: 1.75rem;
-            font-weight: 400;
-            margin-bottom: 1rem;
-            color: var(--charcoal);
-        }
-        .checkout-success p {
-            font-size: 1rem;
-            color: var(--charcoal-soft);
-            line-height: 1.6;
-        }
-        .form-status {
-            min-height: 1.5rem;
-            font-size: 0.85rem;
-            color: var(--gold-dark);
-            margin-bottom: 0.75rem;
-        }
-        .form-status.error {
-            color: #c0392b;
-        }
-        /* Floating Buttons */
-        .floating-buttons {
-            position: fixed;
-            bottom: 1.25rem;
-            right: 1rem;
-            z-index: 1101;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .floating-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.45rem 0.8rem;
-            background: rgba(255, 251, 245, 0.94);
-            color: var(--charcoal);
-            border: 1px solid rgba(184, 134, 11, 0.55);
-            border-radius: 999px;
-            box-shadow: 0 8px 24px rgba(28, 28, 28, 0.12);
-            backdrop-filter: blur(10px);
-            font-family: var(--font-body);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            text-transform: none;
-            cursor: pointer;
-            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            text-decoration: none;
-        }
-        .floating-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(28, 28, 28, 0.16);
-            border-color: var(--gold);
-        }
-        .floating-btn-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 1.1rem;
-            height: 1.1rem;
-            border-radius: 50%;
-            background: rgba(184, 134, 11, 0.12);
-            color: var(--gold-dark);
-            flex-shrink: 0;
-        }
-        .floating-btn-svg {
-            width: 0.7rem;
-            height: 0.7rem;
-            fill: currentColor;
-        }
-        .floating-btn-whatsapp .floating-btn-icon {
-            background: rgba(37, 211, 102, 0.15);
-            color: #25D366;
-        }
-        .floating-btn-whatsapp:hover {
-            border-color: #25D366;
-            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.15);
-        }
-        @media (max-width: 900px) {
-            .floating-buttons {
-                bottom: 1.25rem;
-                right: 0.75rem;
-                max-width: calc(100vw - 1.5rem);
-            }
-            .floating-btn {
-                font-size: 0.64rem;
-                padding: 0.4rem 0.7rem;
-                gap: 0.4rem;
-            }
-        }
-    </style>
-    <script src="product-links.js" defer></script>
-<script src="catalogue-data.js?v=20261124necklacequotes" defer></script>
-<script src="daily-products.js?v=20261124necklacequotes" defer></script>
-<script src="high-note-products.js?v=20261102seo020" defer></script>
-<script src="remaining-products.js?v=20261124necklacequotes" defer></script><script src="product-registry.js?v=20261104edits" defer></script><script src="design-rules.js?v=20261107halocheckout" defer></script><script src="diamond-prices.js?v=20261124necklacequotes" defer></script>
-<link rel="stylesheet" href="collection-showcase.css?v=20261017c">
-    <link rel="canonical" href="https://victoria-diamonds.com/silver-collection.html">
-<link rel="icon" href="images/favicon.ico?v=20261014b" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=20261014b"><link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261014b">
+<script defer="" src="catalogue-data.js?v=20261124necklacequotes"></script>
+<script defer="" src="daily-products.js?v=20261124necklacequotes"></script>
+<script defer="" src="high-note-products.js?v=20261102seo020"></script>
+<script defer="" src="remaining-products.js?v=20261124necklacequotes"></script><script defer="" src="product-registry.js?v=20261104edits"></script><script defer="" src="design-rules.js?v=20261107halocheckout"></script><script defer="" src="diamond-prices.js?v=20261124necklacequotes"></script>
+<link rel="canonical" href="https://victoria-diamonds.com/silver-collection.html">
+<link rel="icon" href="images/favicon.ico?v=20261014b" sizes="any"><link rel="icon" href="images/favicon-32.png?v=20261014b" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=20261014b" sizes="180x180">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Silver Collection","description":"Shop the Victoria Diamonds Silver Collection: sterling silver rings, necklaces, bracelets, earrings and anklets with full-price online ordering.","url":"https://victoria-diamonds.com/silver-collection.html","isPartOf":{"@type":"WebSite","name":"Victoria Diamonds","url":"https://victoria-diamonds.com/"}}</script>
-<link rel="stylesheet" href="collection-heroes.css?v=20261021b">
-<link rel="stylesheet" href="mobile-browsing.css?v=20261021a">
-<link rel="stylesheet" href="page-back.css?v=20261021b">
-<link rel="stylesheet" href="desktop-storefront.css?v=20261023launch">
-<link rel="stylesheet" href="atelier-theme.css?v=20261023launch">
-<link rel="stylesheet" href="atelier-feedback.css?v=20261023ring">
-<link rel="stylesheet" href="mobile-atelier.css?v=20261102navigation">
-<link rel="stylesheet" href="silver-studio.css?v=20261123silvernav">
+<link rel="preload" href="fonts/DMSans-latin.woff2" as="font" crossorigin="" type="font/woff2"><link rel="preload" href="fonts/CormorantGaramond-latin.woff2" as="font" crossorigin="" type="font/woff2"><link rel="stylesheet" href="vd.css?v=e28648be">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Silver Collection — Victoria Diamonds">
 <meta property="og:description" content="Explore Sterling 925 rings, necklaces, bracelets, earrings and anklets in our dedicated Silver Collection. Shop online with Victoria Diamonds.">
 <meta property="og:url" content="https://victoria-diamonds.com/silver-collection.html">
 <meta property="og:image" content="https://victoria-diamonds.com/images/silver-collection-hero-studio.webp">
-<link rel="stylesheet" href="pet-lover.css?v=20261029orders">
-<link rel="stylesheet" href="storefront-header.css?v=20261114mobile"><script>document.documentElement.classList.add("vd-header-starting");setTimeout(()=>document.documentElement.classList.remove("vd-header-starting"),3000);</script></head>
+</head>
 <body>
-    <header class="catalogue-header">
-        <div class="inner">
-            <a href="index.html#collections" class="back-link" data-i18n="catalogue-back">← Back</a>
-            <span class="brand" data-i18n="brand-name">Victoria <span>Diamonds</span></span>
-            <div style="display:flex;align-items:center;gap:0.75rem;">
-                <div class="lang-selector" style="position:relative;">
-<select id="langSelect" style="font-family:var(--font-body);font-size:0.7rem;font-weight:500;letter-spacing:0.05em;padding:0.35rem 1.4rem 0.35rem 0.5rem;border:1px solid rgba(28,28,28,0.15);border-radius:3px;background:rgba(255,251,245,0.85);color:var(--charcoal);cursor:pointer;appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1C1C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 0.35rem center;background-size:0.7rem;">
-                        <option value="en">ENG</option>
-                        <option value="zh-HK">繁體中文（香港）</option>
-                    </select>
-                </div>
-                <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid rgba(28,28,28,0.12);transition:all 0.3s ease;color:#E4405F;">
-                    <svg viewBox="0 0 24 24" style="width:1.5rem;height:1.5rem;fill:currentColor;">
-                        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2Zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2Zm5.2-3.2a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2Z"/>
-                    </svg>
-                </a>
-                <a href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid rgba(28,28,28,0.12);transition:all 0.3s ease;color:#25D366;">
-                    <svg viewBox="0 0 24 24" style="width:1.5rem;height:1.5rem;fill:currentColor;">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                </a>
-                <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" class="back-link" style="font-weight:600;color:var(--charcoal);border:1px solid var(--charcoal);padding:0.5rem 1rem;text-transform:uppercase;font-size:0.7rem;letter-spacing:0.08em;" data-i18n="catalogue-book">Book Appointment</a>
+<!-- vd:header:start -->
+<a class="skip-link" href="#main" data-zh="跳至主要內容">Skip to content</a>
+<div class="vd-util">
+  <div class="container vd-util__row">
+    <p class="vd-util__msg"><span data-zh="倫敦 Hatton Garden 工坊的訂製鑽石珠寶">Bespoke diamond jewellery, made in our Hatton Garden atelier</span></p>
+    <div class="vd-lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh-HK" aria-pressed="false" lang="zh-HK">繁中</button>
+    </div>
+  </div>
+</div>
+<header class="vd-header" id="header">
+  <div class="container vd-header__row">
+    <button type="button" class="vd-burger" aria-expanded="false" aria-controls="vd-drawer" aria-label="Open menu" data-zh-label="開啟選單"><span></span><span></span><span></span></button>
+    <a class="vd-logo" href="index.html" aria-label="Victoria Diamonds"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></a>
+    <nav class="vd-nav" aria-label="Main navigation" data-zh-label="主要導覽">
+      <a class="vd-nav__link" href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-fine"><span data-zh="精緻珠寶">Fine jewellery</span></button>
+        <div class="vd-menu" id="vd-menu-fine">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="按類別選購">Shop by type</p>
+              <a href="view-catalogue.html?type=Ring" data-zh="戒指">Rings</a>
+              <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+              <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+              <a href="view-catalogue.html?type=Pendant" data-zh="吊墜">Pendants</a>
+              <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+              <a class="vd-menu__all" href="view-catalogue.html" data-zh="瀏覽所有作品">Browse all pieces</a>
             </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="按風格選購">Shop by style</p>
+              <a href="view-catalogue.html?collection=romance" data-zh="愛與慶典">Love and celebration</a>
+              <a href="view-catalogue.html?collection=everyday" data-zh="日常">Everyday</a>
+              <a href="view-catalogue.html?collection=celebration" data-zh="慶典">Celebration</a>
+              <a href="tennis-collection.html" data-zh="網球珠寶">Tennis jewellery</a>
+              <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="鑽石">Diamonds</p>
+              <a href="white-diamond-collection.html" data-zh="白鑽">White diamonds</a>
+              <a href="prism-collection.html" data-zh="彩色鑽石">Colour diamonds</a>
+              <a href="igi-certificate.html" data-zh="IGI 證書">IGI certification</a>
+              <a href="journal-diamond-shapes.html" data-zh="鑽石形狀指南">Diamond shape guide</a>
+            </div>
+            <a class="vd-menu__feature" href="daily-sparkle.html">
+              <img src="images/daily-sparkle-collection-hero-studio-960.webp" alt="Yellow-gold solitaire diamond ring from the Daily Sparkle collection" width="960" height="640" loading="lazy" decoding="async">
+              <span class="vd-menu__feature-label" data-zh="日常閃耀系列">Daily Sparkle</span>
+            </a>
+          </div>
         </div>
+      </div>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-collections"><span data-zh="系列">Collections</span></button>
+        <div class="vd-menu" id="vd-menu-collections">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="鑽石珠寶">Diamond jewellery</p>
+              <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+              <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+              <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+              <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+              <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="特色系列">Signature</p>
+              <a href="tennis-collection.html" data-zh="網球珠寶系列">Tennis</a>
+              <a href="mens-collection.html" data-zh="男士系列">Men’s</a>
+              <a href="prism-collection.html" data-zh="彩色鑽石系列">Colour diamond</a>
+              <a href="white-diamond-collection.html" data-zh="白鑽系列">White diamond</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="925 純銀">Sterling silver</p>
+              <a href="silver-collection.html" data-zh="銀飾系列">Silver collection</a>
+              <a href="keepsake-collection.html" data-zh="珍藏系列">Keepsake</a>
+              <a href="pet-lover-collection.html" data-zh="寵物愛好者系列">Pet lover</a>
+              <a href="christmas-collection.html" data-zh="聖誕系列">Christmas</a>
+            </div>
+            <a class="vd-menu__feature" href="aura-collection.html">
+              <img src="images/aura-collection-hero-studio-960.webp" alt="Yellow-gold oval halo diamond ring from the Aura collection" width="960" height="640" loading="lazy" decoding="async">
+              <span class="vd-menu__feature-label" data-zh="光華系列">Aura Collection</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-bespoke"><span data-zh="訂製">Bespoke</span></button>
+        <div class="vd-menu vd-menu--narrow" id="vd-menu-bespoke">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="私人訂製">Made for you</p>
+              <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+              <a href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a>
+              <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book an appointment</a>
+              <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+              <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="關於我們">The atelier</p>
+              <a href="our-story.html" data-zh="我們的故事">Our story</a>
+              <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+              <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+              <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="vd-nav__link" href="journal.html" data-zh="網誌">Journal</a>
+    </nav>
+    <div class="vd-actions">
+      <button type="button" class="vd-icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search" data-zh-label="搜尋">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <a class="vd-book" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+    </div>
+  </div>
+  <select id="langSelect" class="vd-lang-bridge" hidden aria-hidden="true" tabindex="-1"><option value="en">EN</option><option value="zh-HK">繁中</option></select>
 </header>
-<nav class="page-back-bar" aria-label="Previous page"><a class="page-back-link" data-page-back href="index.html#collections">← Back</a></nav>
-
-    <div class="floating-buttons">
-        <a href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" class="floating-btn floating-btn-whatsapp" aria-label="WhatsApp">
-            <span class="floating-btn-icon">
-                <svg viewBox="0 0 24 24" class="floating-btn-svg" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-            </span>
-            <span>WhatsApp</span>
-        </a>
-        <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" class="floating-btn floating-btn-book" aria-label="Book Appointment">
-            <span class="floating-btn-icon">✦</span>
-            <span>Book Appointment</span>
-        </a>
+<div class="vd-drawer" id="vd-drawer" hidden>
+  <div class="vd-drawer__scrim" data-drawer-close></div>
+  <nav class="vd-drawer__panel" aria-label="Menu" data-zh-label="選單">
+    <div class="vd-drawer__head">
+      <span class="vd-logo"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></span>
+      <button type="button" class="vd-icon-btn" data-drawer-close aria-label="Close menu" data-zh-label="關閉選單"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-
-    <section class="silver-studio-hero" aria-labelledby="silverTitle">
-        <div class="silver-studio-copy">
-            <h1 id="silverTitle" data-i18n="silver-hero-title">Silver Collection</h1>
-            <p class="silver-studio-lead" data-i18n="silver-studio-lead">Your everyday, in silver.</p>
-            <p data-i18n="silver-studio-copy">Explore Sterling 925 rings, necklaces, bracelets, earrings and anklets. Find your everyday piece in our dedicated silver collection, with prices and online ordering on every product page.</p>
-            <a class="silver-link" href="silver-collection.html#silver-pieces"><span data-i18n="silver-studio-shop">Shop silver jewellery</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-            <a class="silver-care-link" href="journal-diamond-jewellery-care.html#metal" data-i18n="silver-studio-care">How to care for your silver</a>
-        </div>
-        <figure class="silver-studio-image">
-            <img class="" src="images/silver-collection-hero-studio.webp" alt="Sterling silver diamond ring with delicate shoulder stones — studio design visualisation, Victoria Diamonds London" width="1536" height="1024" fetchpriority="high">
-        </figure>
+    <div class="vd-drawer__body">
+      <a class="vd-drawer__top" href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+      <details>
+        <summary data-zh="精緻珠寶">Fine jewellery</summary>
+        <a href="view-catalogue.html?type=Ring" data-zh="戒指">Rings</a>
+        <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+        <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+        <a href="view-catalogue.html?type=Pendant" data-zh="吊墜">Pendants</a>
+        <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+        <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+        <a href="tennis-collection.html" data-zh="網球珠寶">Tennis jewellery</a>
+        <a href="white-diamond-collection.html" data-zh="白鑽">White diamonds</a>
+        <a href="prism-collection.html" data-zh="彩色鑽石">Colour diamonds</a>
+        <a href="view-catalogue.html" data-zh="瀏覽所有作品">Browse all pieces</a>
+      </details>
+      <details>
+        <summary data-zh="系列">Collections</summary>
+        <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+        <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+        <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+        <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+        <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+        <a href="silver-collection.html" data-zh="銀飾系列">Silver collection</a>
+        <a href="keepsake-collection.html" data-zh="珍藏系列">Keepsake</a>
+        <a href="pet-lover-collection.html" data-zh="寵物愛好者系列">Pet lover</a>
+        <a href="christmas-collection.html" data-zh="聖誕系列">Christmas</a>
+      </details>
+      <details>
+        <summary data-zh="訂製">Bespoke</summary>
+        <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+        <a href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a>
+        <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+        <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+        <a href="our-story.html" data-zh="我們的故事">Our story</a>
+        <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+        <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+        <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+      </details>
+      <a class="vd-drawer__top" href="journal.html" data-zh="網誌">Journal</a>
+    </div>
+    <div class="vd-drawer__foot">
+      <a class="btn btn--block" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+      <div class="vd-lang vd-lang--drawer" role="group" aria-label="Language / 語言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh-HK" aria-pressed="false" lang="zh-HK">繁中</button>
+      </div>
+    </div>
+  </nav>
+</div>
+<!-- vd:header:end --><main id="main"><section class="page-hero"><div class="container page-hero__grid"><div class="page-hero__copy"><nav aria-label="Breadcrumb" class="breadcrumb"><a data-zh="首頁" href="index.html">Home</a><a data-zh="系列" href="view-catalogue.html">Collections</a><span aria-current="page" data-i18n="silver-hero-title">Silver Collection</span></nav><h1 data-i18n="silver-hero-title">Silver Collection</h1><p class="lede" data-i18n="silver-studio-lead">Your everyday, in silver.</p><p class="page-hero__sub" data-i18n="silver-studio-copy">Explore Sterling 925 rings, necklaces, bracelets, earrings and anklets. Find your everyday piece in our dedicated silver collection, with prices and online ordering on every product page.</p><div class="page-hero__actions"><a class="btn" data-i18n="silver-studio-shop" href="silver-collection.html#silver-pieces">Shop silver jewellery</a><a class="link-arrow" data-i18n="silver-studio-care" href="journal-diamond-jewellery-care.html#metal">How to care for your silver</a></div></div><figure class="page-hero__media"><img alt="Sterling silver diamond ring with delicate shoulder stones — studio design visualisation, Victoria Diamonds London" fetchpriority="high" height="1024" src="images/silver-collection-hero-studio.webp" width="1536"></figure></div></section><section class="collection-section"><div class="container" id="collectionHost"></div></section><section class="section section--alt"><div class="container"><div class="split"><figure class="split__media"><img alt="Whisker Heart silver diamond pendant for Furmom" height="640" loading="lazy" src="images/pet-furmom-collection-hero-studio-960.webp" width="480"></figure><div class="split__copy"><h2>Pet Lover Collection</h2><p>Matching Sterling 925 diamond designs for Furmom and Furbaby. Discover personal keepsakes for you and decorative charms for your cat or dog.</p><a class="link-arrow" href="pet-lover-collection.html">Explore Pet Lover Collection</a></div></div></div></section></main><!-- vd:footer:start -->
+<footer class="vd-footer">
+  <div class="container">
+    <section class="vd-footer__news" aria-labelledby="vd-news-title">
+      <div>
+        <h2 id="vd-news-title" data-zh="留意最新系列">Stay close to the collection</h2>
+        <p data-zh="維多利亞鑽石的新作與故事。">New pieces and stories from Victoria Diamonds.</p>
+      </div>
+      <form action="newsletter.html" method="get" class="vd-footer__form">
+        <label for="vd-news-email" class="visually-hidden" data-zh="你的電郵地址">Your email address</label>
+        <input id="vd-news-email" name="email" type="email" autocomplete="email" required placeholder="Your email address" data-zh-placeholder="你的電郵地址">
+        <button class="btn btn--light" type="submit" data-zh="訂閱">Subscribe</button>
+      </form>
     </section>
-
-    <div class="catalogue-sort-wrapper">
-        <div class="inner">
-            <span class="sort-label" data-i18n="sort-label">Sort</span>
-            <select id="sortSelect" class="sort-select">
-                <option value="default" data-i18n="sort-default">Default</option>
-                <option value="price-asc" data-i18n="sort-asc">Price: Low → High</option>
-                <option value="price-desc" data-i18n="sort-desc">Price: High → Low</option>
-            </select>
-        </div>
+    <div class="vd-footer__grid">
+      <div class="vd-footer__brand">
+        <a class="vd-logo" href="index.html" aria-label="Victoria Diamonds"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></a>
+        <p class="vd-footer__tag" data-zh="卓越品質與永恆優雅的手工黃金珠寶。始於1987年的家族經營工作室。">Handcrafted gold jewelry of exceptional quality and timeless elegance. Family-owned atelier since 1987.</p>
+        <address>
+          <span data-zh="Victoria Diamonds（預約制）">Victoria Diamonds (By appointment)</span><br>
+          59 Leather Lane<br>
+          <span data-zh="倫敦 EC1N 7TJ，英國">London EC1N 7TJ, United Kingdom</span><br>
+          <a href="tel:+447594442577">+44 7594 442577</a><br>
+          <a href="mailto:general@victoria-diamonds.com">general@victoria-diamonds.com</a>
+        </address>
+      </div>
+      <nav class="vd-footer__col" aria-labelledby="vd-f1">
+        <h3 id="vd-f1" data-zh="選購">Shop</h3>
+        <a href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+        <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+        <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+        <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+        <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+        <a href="view-catalogue.html" data-zh="所有系列">All collections</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f2">
+        <h3 id="vd-f2" data-zh="系列">Collections</h3>
+        <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+        <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+        <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+        <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+        <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+        <a href="tennis-collection.html" data-zh="網球珠寶系列">Tennis</a>
+        <a href="silver-collection.html" data-zh="銀飾系列">Silver</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f3">
+        <h3 id="vd-f3" data-zh="客戶服務">Customer care</h3>
+        <a href="faq.html" data-zh="常見問題">FAQ</a>
+        <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+        <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+        <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+        <a href="returns-policy.html" data-zh="退換及退款">Returns &amp; refunds</a>
+        <a href="T&C.pdf" target="_blank" rel="noopener" data-zh="條款及細則">Terms &amp; conditions</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f4">
+        <h3 id="vd-f4" data-zh="認識我們">The atelier</h3>
+        <a href="our-story.html" data-zh="我們的故事">Our story</a>
+        <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+        <a href="journal.html" data-zh="網誌">Journal</a>
+        <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+        <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+        <a href="Catalogue.pdf" download="Victoria-Diamonds-Catalogue.pdf" data-zh="下載產品目錄">Download catalogue</a>
+        <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+      </nav>
     </div>
-
-    <aside class="pet-silver-entrance" aria-labelledby="petEntranceTitle"><div><p class="eyebrow">A SILVER SUBCOLLECTION</p><h2 id="petEntranceTitle">Pet Lover Collection</h2><p>Matching Sterling 925 diamond designs for Furmom and Furbaby. Discover personal keepsakes for you and decorative charms for your cat or dog.</p><a class="silver-link" href="pet-lover-collection.html">Explore Pet Lover Collection →</a></div><a href="pet-lover-collection.html" aria-label="Explore Pet Lover Collection"><img src="images/pet-furmom-collection-hero-studio-960.webp" alt="Whisker Heart silver diamond pendant for Furmom" width="480" height="640" loading="lazy"></a></aside>
-<section class="collection-section" id="silver-pieces">
-        <div class="collection-head">
-            <div>
-                <h2 data-i18n="collection-silver-collection">Silver Collection</h2>
-                <p class="collection-sub" data-i18n="silver-subtitle">A polished, everyday edit in sterling silver with luminous shapes and effortless shine.</p>
-            </div>
-            <span class="count" data-i18n="silver-count">17 pieces</span>
-        </div>
-        <div id="silverCollection"></div>
-    </section>
-
-    <footer class="catalogue-footer">
-        <p>&copy; 2026 Victoria Diamonds &middot; <a href="index.html" data-i18n="catalogue-back-main">Back to main site</a></p>
-    </footer>
-
-    <!-- Product Modal -->
-    <div class="modal-overlay" id="productModal">
-        <div class="modal-popup">
-            <button class="modal-close-x" id="modalCloseX">×</button>
-            <img class="modal-img" id="modalImg" src="" alt="">
-            <div class="modal-body">
-                <p class="modal-name" id="modalName"></p>
-                <p class="modal-meta" id="modalMeta"></p>
-                <div class="modal-actions">
-                    <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" class="modal-book" data-i18n="catalogue-book">Book Appointment</a>
-                    <button class="modal-buy-now" id="modalBuyNow" data-i18n="modal-buy-now">Buy Now</button>
-                    <button class="modal-close-btn" id="modalCloseBtn" data-i18n="catalogue-close">Close</button>
-                </div>
-            </div>
-        </div>
+    <div class="vd-footer__bottom">
+      <p data-zh="© 2026 維多利亞鑽石。">© 2026 Victoria Diamonds.</p>
+      <nav class="vd-footer__legal" aria-label="Legal">
+        <a href="privacy-policy.html" data-zh="私隱政策">Privacy policy</a>
+        <a href="cookie-policy.html" data-zh="Cookie 政策">Cookie policy</a>
+        <a href="returns-policy.html" data-zh="退換及退款">Returns &amp; refunds</a>
+      </nav>
+      <div class="vd-footer__social" aria-label="Social media">
+        <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61590599627658" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-9h3l.45-3.5H13.5V7.3c0-1.02.28-1.71 1.74-1.71h1.86V2.46c-.32-.04-1.43-.14-2.72-.14-2.69 0-4.53 1.64-4.53 4.66V9.5H6V13h3.3v9h4.2Z"/></svg></a>
+        <a href="https://www.tiktok.com/@victoria.diamonds6" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14.5 2h2c.2 2 .9 3.2 2.3 4.1A6.5 6.5 0 0 0 22 7.3v2.4a8.4 8.4 0 0 1-4.2-1.2v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 1 .1v2.4a3.4 3.4 0 1 0 2.3 3.2V2Z"/></svg></a>
+        <a href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.2 2.3 4.3 4.5 4.7l1.3-1.1 1.6.8c-.2 1.2-1.1 1.8-2.3 1.7-3-.3-5.6-2.9-5.9-5.9-.1-1.1.5-2 1.6-2.2l.8 1.6z" fill="currentColor" stroke="none"/></svg></a>
+      </div>
     </div>
-
-    <!-- Checkout Modal -->
-    <div class="modal-overlay" id="checkoutModal">
-        <div class="modal-popup">
-            <button class="modal-close-x" id="checkoutCloseX">×</button>
-            <div class="modal-body">
-                <p class="modal-name" id="checkoutProductName"></p>
-                <p class="modal-meta" id="checkoutProductMeta"></p>
-                <div class="checkout-form" id="checkoutForm">
-                    <div class="form-group">
-                        <label for="checkoutFirstName" data-i18n="checkout-first-name">First Name</label>
-                        <input type="text" id="checkoutFirstName" name="firstName" required placeholder="John" autocomplete="given-name">
-                    </div>
-                    <div class="form-group">
-                        <label for="checkoutLastName" data-i18n="checkout-last-name">Last Name</label>
-                        <input type="text" id="checkoutLastName" name="lastName" required placeholder="Doe" autocomplete="family-name">
-                    </div>
-                    <div class="form-group">
-                        <label for="checkoutEmail" data-i18n="checkout-email">Email Address</label>
-                        <input type="email" id="checkoutEmail" name="email" required placeholder="you@example.com" autocomplete="email">
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="checkout-payment-type">Payment Type</label>
-                        <div class="payment-type-options">
-                            <label class="payment-option">
-                                <input type="radio" name="paymentType" value="100" checked>
-                                <span class="payment-option-text">
-                                    <strong data-i18n="checkout-full-payment">Full Payment</strong>
-                                    <span data-i18n="checkout-full-desc">Pay 100% now</span>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="checkout-summary" id="checkoutSummary"></div>
-                    <div class="form-status" id="checkoutStatus"></div>
-                    <div class="modal-actions">
-                        <button class="modal-book" id="checkoutSubmit" data-i18n="checkout-submit">Continue to Payment</button>
-                        <button class="modal-close-btn" id="checkoutCloseBtn" data-i18n="catalogue-close">Cancel</button>
-                    </div>
-                </div>
-                <div class="checkout-success" id="checkoutSuccess" style="display: none;">
-                    <div class="success-icon">✦</div>
-                    <h3 data-i18n="checkout-success-title">Payment Link Sent!</h3>
-                    <p data-i18n="checkout-success-desc">A secure payment link has been sent to <strong id="checkoutSuccessEmail"></strong>. Please check your inbox (and spam folder) to complete your purchase.</p>
-                    <div class="modal-actions">
-                        <button class="modal-close-btn" id="checkoutSuccessClose" data-i18n="catalogue-close">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // ===== Reveal on Scroll Observer =====
-        document.addEventListener('DOMContentLoaded', function() {
-            var revealObserver = new IntersectionObserver(function(entries) {
-                entries.forEach(function(entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.12,
-                rootMargin: '0px 0px -40px 0px'
-            });
-            document.querySelectorAll('.reveal, .reveal-left, .reveal-scale').forEach(function(el) {
-                revealObserver.observe(el);
-            });
-        });
-
-        // Track current language globally for product name lookup
-        var catalogueCurrentLang = 'en';
-
-        function getCatLabel(category) {
-            var catKey = 'category-' + category;
-            if (typeof translations !== 'undefined' && translations[catalogueCurrentLang] && translations[catalogueCurrentLang][catKey]) {
-                return translations[catalogueCurrentLang][catKey];
-            }
-            var labelText = category === 'Earring Stud' ? 'Earring Studs' : category + 's';
-            if (category === 'Brooch') labelText = 'Brooches';
-            return labelText;
-        }
-
-        function getLabel(key, fallback) {
-            if (typeof translations !== 'undefined' && translations[catalogueCurrentLang] && translations[catalogueCurrentLang][key]) {
-                return translations[catalogueCurrentLang][key];
-            }
-            return fallback;
-        }
-
-        function getMetalDisplay(metal) {
-            var metaKey;
-            if (metal.indexOf('Sterling') !== -1 || metal.indexOf('925') !== -1) metaKey = 'meta-sterling';
-            else if (metal.indexOf('White') !== -1) metaKey = 'meta-18k-white';
-            else if (metal.indexOf('Rose') !== -1) metaKey = 'meta-18k-rose';
-            else metaKey = 'meta-18k-gold';
-            if (typeof translations !== 'undefined' && translations[catalogueCurrentLang] && translations[catalogueCurrentLang][metaKey]) {
-                return translations[catalogueCurrentLang][metaKey];
-            }
-            return metal;
-        }
-
-        function formatPrice(price, currency) {
-            currency = currency || 'GBP';
-            if (catalogueCurrentLang === 'zh-HK' && currency === 'GBP') {
-                return 'HK$' + (Number(price) * 10).toLocaleString('zh-HK');
-            }
-            return (currency === 'USD' ? '$' : '£') + Number(price).toLocaleString(currency === 'USD' ? 'en-US' : 'en-GB');
-        }
-
-        function getMetaHTML(item, category) {
-            var metal = item.metal || '18K Gold';
-            var price = item.price;
-            var currency = item.currency || 'GBP';
-            var html = '<span class="meta-metal">' + getMetalDisplay(metal) + '</span>';
-            if (item.weight !== undefined && item.weight !== '') {
-                html += '<span class="meta-stone-label">' + getLabel('label-weight', 'Weight') + ':</span>';
-                html += '<span class="meta-stone">' + item.weight + ' g</span>';
-            }
-            if (item.tag) {
-                html += '<span class="meta-tag">' + getLabel(item.tag === 'wedding' ? 'label-wedding' : 'label-set', item.tag === 'wedding' ? 'Wedding Bands' : 'Ring Set') + '</span>';
-            }
-if (item.details && item.details.length) {
-                item.details.forEach(function(d) {
-                    if (d.key === 'centreStone' || d.key === 'totalKarat') {
-                        html += '<span class="meta-detail-row"><span class="meta-detail-label">' + getDetailLabel(d.key) + ':</span> <span class="meta-detail-value">' + d.value + '</span></span>';
-                    }
-                });
-            }
-            if (price === 'request') {
-                html += '<span class="meta-price-label">' + getLabel('label-request', 'Price') + ':</span>';
-                html += '<span class="meta-price"><strong>' + getLabel('label-on-request', 'On Request') + '</strong></span>';
-            } else if (price !== undefined) {
-                var priceLabel = item.fixedPrice ? getLabel('label-price-fixed', 'Price') : getLabel('label-price', 'Starts at');
-                html += '<span class="meta-price-label">' + priceLabel + ':</span>';
-                html += '<span class="meta-price"><strong>' + formatPrice(price, currency) + '</strong></span>';
-            }
-            return html;
-        }
-
-        function getDetailLabel(key) {
-            var dKey = 'detail-' + key;
-            if (typeof translations !== 'undefined' && translations[catalogueCurrentLang] && translations[catalogueCurrentLang][dKey]) {
-                return translations[catalogueCurrentLang][dKey];
-            }
-            var fallback = {
-                centreStone: 'Centre Stone',
-                eachDiamond: 'Each Diamond Stone',
-                mainSide: 'Main Side Stones',
-                secondarySide: 'Secondary Side Stones',
-                finishingSide: 'Finishing Side Stones',
-                sideStone: 'Side Stones',
-totalKarat: 'Total Carat',
-                mainDiamond: 'Main Diamond Stone',
-                secondaryDiamond: 'Secondary Diamond Stone',
-diamonds: 'Diamonds',
-                note: 'Note',
-                weight: 'Weight'
-            };
-            return fallback[key] || key;
-        }
-
-        function getProductName(englishName) {
-            var prodKey = 'product-' + englishName;
-            if (typeof translations !== 'undefined' && translations[catalogueCurrentLang] && translations[catalogueCurrentLang][prodKey]) {
-                return translations[catalogueCurrentLang][prodKey];
-            }
-            return englishName;
-        }
-
-        function renderProducts(containerId, items, category) {
-            var container = document.getElementById(containerId);
-            var label = document.createElement('div');
-            label.className = 'category-label reveal';
-            label.textContent = getCatLabel(category);
-            label.setAttribute('data-category', category);
-            container.appendChild(label);
-            var grid = document.createElement('div');
-            grid.className = 'product-grid';
-            grid.setAttribute('data-category', category);
-            items.forEach(function(item) {
-                var name = item.name;
-                var imgSrc = 'images/' + item.image;
-                var card = document.createElement('div');
-                card.className = 'product-card reveal';
-                card.setAttribute('data-price', item.price !== undefined ? item.price : '');
-                card.setAttribute('data-stone', item.stone !== undefined ? item.stone : '');
-                card.setAttribute('data-total', item.total !== undefined ? item.total : '');
-                card.setAttribute('data-weight', item.weight !== undefined ? item.weight : '');
-                card.setAttribute('data-metal', item.metal || '18K Gold');
-card.setAttribute('data-currency', item.currency || 'GBP');
-                if (item.fixedPrice) card.setAttribute('data-fixed-price', 'true');
-                if (item.tag) card.setAttribute('data-tag', item.tag);
-                if (item.details) card.setAttribute('data-details', JSON.stringify(item.details));
-                var metal = item.metal || '18K Gold';
-                var displayName = getProductName(name);
-                card.innerHTML = '<div class="image-wrap"><span class="badge-type">' + category + '</span><img src="' + imgSrc + '" alt="' + name + ' — original jewellery design by Victoria Diamonds"></div><div class="info"><p class="name" data-product-name="' + name.replace(/"/g, '"') + '">' + displayName + '</p><p class="meta">' + getMetaHTML(item, category) + '</p></div>';
-                grid.appendChild(card);
-            });
-            container.appendChild(grid);
-        }
-
-        function refreshMeta() {
-            var grids = document.querySelectorAll('.product-grid');
-            grids.forEach(function(grid) {
-                var category = grid.getAttribute('data-category') || '';
-                var cards = grid.querySelectorAll('.product-card');
-                cards.forEach(function(card) {
-                    var stone = card.getAttribute('data-stone');
-                    var metal = card.getAttribute('data-metal') || '18K Gold';
-                    var tag = card.getAttribute('data-tag');
-                    var price = card.getAttribute('data-price');
-                    var total = card.getAttribute('data-total');
-                    var weight = card.getAttribute('data-weight');
-var currency = card.getAttribute('data-currency') || 'GBP';
-                    var details = card.getAttribute('data-details');
-                    var item = { metal: metal, currency: currency };
-                    if (card.getAttribute('data-fixed-price') === 'true') item.fixedPrice = true;
-                    if (stone !== '') item.stone = stone;
-                    if (tag) item.tag = tag;
-                    if (price !== '') item.price = price;
-                    if (total !== '') item.total = total;
-                    if (weight !== '') item.weight = weight;
-                    if (details) { try { item.details = JSON.parse(details); } catch(e) {} }
-                    var metaEl = card.querySelector('.info .meta');
-                    if (metaEl) metaEl.innerHTML = getMetaHTML(item, category);
-                });
-            });
-        }
-
-        function applySort() {
-            var sortVal = document.getElementById('sortSelect') ? document.getElementById('sortSelect').value : 'default';
-            var grids = document.querySelectorAll('.product-grid');
-            grids.forEach(function(grid) {
-                var cards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
-                cards.sort(function(a, b) {
-                    var pa = parseFloat(a.getAttribute('data-price')) || 0;
-                    var pb = parseFloat(b.getAttribute('data-price')) || 0;
-                    if (sortVal === 'price-asc') return pa - pb;
-                    if (sortVal === 'price-desc') return pb - pa;
-                    return 0;
-                });
-                cards.forEach(function(card) {
-                    grid.appendChild(card);
-                });
-            });
-        }
-
-function getModalMetaHTML(item, category) {
-            var metal = item.metal || '18K Gold';
-            var price = item.price;
-            var currency = item.currency || 'GBP';
-            var html = '<span class="meta-metal">' + getMetalDisplay(metal) + '</span>';
-            if (item.weight !== undefined && item.weight !== '') {
-                html += '<span class="meta-stone-label">' + getLabel('label-weight', 'Weight') + ':</span>';
-                html += '<span class="meta-stone">' + item.weight + ' g</span>';
-            }
-            if (item.tag) {
-                html += '<span class="meta-tag">' + getLabel(item.tag === 'wedding' ? 'label-wedding' : 'label-set', item.tag === 'wedding' ? 'Wedding Bands' : 'Ring Set') + '</span>';
-            }
-
-            if (item.details && item.details.length) {
-                var visibleDetails = [];
-                var extraDetails = [];
-                item.details.forEach(function(d) {
-                    if (d.key === 'centreStone' || d.key === 'totalKarat') {
-                        visibleDetails.push(d);
-                    } else {
-                        extraDetails.push(d);
-                    }
-                });
-
-                visibleDetails.forEach(function(d) {
-                    html += '<span class="meta-detail-row"><span class="meta-detail-label">' + getDetailLabel(d.key) + ':</span> <span class="meta-detail-value">' + d.value + '</span></span>';
-                });
-
-                if (extraDetails.length > 0) {
-                    html += '<button type="button" class="modal-details-toggle" aria-expanded="false">View full details</button>';
-                    html += '<div class="modal-details-extra" style="display:none">';
-                    extraDetails.forEach(function(d) {
-                        html += '<span class="meta-detail-row"><span class="meta-detail-label">' + getDetailLabel(d.key) + ':</span> <span class="meta-detail-value">' + d.value + '</span></span>';
-                    });
-                    html += '</div>';
-                }
-            }
-
-            if (price === 'request') {
-                html += '<span class="meta-price-label">' + getLabel('label-request', 'Price') + ':</span>';
-                html += '<span class="meta-price"><strong>' + getLabel('label-on-request', 'On Request') + '</strong></span>';
-            } else if (price !== undefined && price !== '') {
-                var priceLabel = item.fixedPrice ? getLabel('label-price-fixed', 'Price') : getLabel('label-price', 'Starts at');
-                html += '<span class="meta-price-label">' + priceLabel + ':</span>';
-                html += '<span class="meta-price"><strong>' + formatPrice(price, currency) + '</strong></span>';
-            }
-            return html;
-        }
-
-        document.addEventListener('click', function(e) {
-var detailToggle = e.target.closest('.modal-details-toggle');
-            if (detailToggle) {
-                var modalMeta = document.getElementById('modalMeta');
-                var extra = modalMeta ? modalMeta.querySelector('.modal-details-extra') : null;
-                var isExpanded = detailToggle.getAttribute('aria-expanded') === 'true';
-                if (extra) {
-                    extra.style.display = isExpanded ? 'none' : 'block';
-                    extra.classList.toggle('is-expanded', !isExpanded);
-                }
-                detailToggle.setAttribute('aria-expanded', String(!isExpanded));
-                detailToggle.textContent = isExpanded ? 'View full details' : 'Hide full details';
-                return;
-            }
-            var card = e.target.closest('.product-card');
-            if (card?.matches('a[href]')) return;
-            if (card) {
-                var img = card.querySelector('.image-wrap img');
-                var nameEl = card.querySelector('.info .name');
-                if (img && nameEl) {
-                    document.getElementById('modalImg').src = img.src;
-                    document.getElementById('modalImg').alt = img.alt;
-                    var englishName = nameEl.getAttribute('data-product-name') || nameEl.textContent;
-                    document.getElementById('modalName').textContent = getProductName(englishName);
-
-                    var stone = card.getAttribute('data-stone');
-                    var metal = card.getAttribute('data-metal') || '18K Gold';
-                    var currency = card.getAttribute('data-currency') || 'GBP';
-                    var tag = card.getAttribute('data-tag');
-                    var price = card.getAttribute('data-price');
-                    var total = card.getAttribute('data-total');
-                    var weight = card.getAttribute('data-weight');
-                    var fixedPrice = card.getAttribute('data-fixed-price') === 'true';
-                    var details;
-                    try { details = JSON.parse(card.getAttribute('data-details') || '[]'); } catch(e) { details = []; }
-
-                    var item = { metal: metal, currency: currency, fixedPrice: fixedPrice, details: details, name: englishName };
-                    if (stone !== null && stone !== '') item.stone = stone;
-                    if (tag) item.tag = tag;
-                    if (price !== null && price !== '') item.price = price;
-                    if (total !== null && total !== '') item.total = total;
-                    if (weight !== null && weight !== '') item.weight = weight;
-
-                    var grid = card.closest('.product-grid');
-                    var category = grid ? (grid.getAttribute('data-category') || '') : '';
-
-                    document.getElementById('modalMeta').innerHTML = getModalMetaHTML(item, category);
-                    document.getElementById('productModal').classList.add('active');
-                    document.body.style.overflow = 'hidden';
-
-                    // Store product data for Buy Now button
-                    currentProductData = item;
-                }
-            }
-        });
-
-        function closeModal() {
-            document.getElementById('productModal').classList.remove('active');
-            document.body.style.overflow = '';
-            currentProductData = null;
-        }
-
-        document.getElementById('modalCloseX').addEventListener('click', closeModal);
-        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
-        document.getElementById('productModal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeModal();
-        });
-
-        // ===== Checkout Modal Logic =====
-        var currentProductData = null;
-
-        function openCheckoutModal(productData) {
-            console.log('[Checkout] Opening with product:', productData);
-            currentProductData = productData;
-            var checkoutModal = document.getElementById('checkoutModal');
-            var checkoutForm = document.getElementById('checkoutForm');
-            var checkoutSuccess = document.getElementById('checkoutSuccess');
-            var checkoutStatus = document.getElementById('checkoutStatus');
-
-            if (!checkoutModal || !checkoutForm || !checkoutSuccess || !checkoutStatus) {
-                console.error('[Checkout] Required DOM elements not found');
-                return;
-            }
-
-            checkoutForm.style.display = 'block';
-            checkoutSuccess.style.display = 'none';
-            checkoutStatus.textContent = '';
-            checkoutStatus.className = 'form-status';
-
-            var englishName = productData.name || '';
-            var nameEl = document.getElementById('checkoutProductName');
-            var metaEl = document.getElementById('checkoutProductMeta');
-            if (nameEl) nameEl.textContent = getProductName(englishName);
-
-            var metal = productData.metal || 'Sterling 925';
-            var currency = productData.currency || 'GBP';
-            var price = productData.price;
-            var fixedPrice = productData.fixedPrice;
-            var details = productData.details || [];
-            var item = { metal: metal, currency: currency, fixedPrice: fixedPrice, details: details, price: price };
-            if (metaEl) metaEl.innerHTML = getModalMetaHTML(item, '');
-
-            var firstNameEl = document.getElementById('checkoutFirstName');
-            var lastNameEl = document.getElementById('checkoutLastName');
-            var emailEl = document.getElementById('checkoutEmail');
-            if (firstNameEl) firstNameEl.value = '';
-            if (lastNameEl) lastNameEl.value = '';
-            if (emailEl) emailEl.value = '';
-
-            var paymentRadio = document.querySelector('input[name="paymentType"][value="100"]');
-            if (paymentRadio) paymentRadio.checked = true;
-
-            updateCheckoutSummary();
-
-            checkoutModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            console.log('[Checkout] Modal opened');
-        }
-
-        function closeCheckoutModal() {
-            console.log('[Checkout] Closing');
-            var checkoutModal = document.getElementById('checkoutModal');
-            if (checkoutModal) {
-                checkoutModal.classList.remove('active');
-            }
-            document.body.style.overflow = '';
-            currentProductData = null;
-        }
-
-        function updateCheckoutSummary() {
-            if (!currentProductData) return;
-            var price = Number(currentProductData.price) || 0;
-            var currency = currentProductData.currency || 'GBP';
-            var formatPrice = function(p) {
-                if (catalogueCurrentLang === 'zh-HK' && currency === 'GBP') {
-                    return 'HK$' + (Number(p) * 10).toLocaleString('zh-HK');
-                }
-                return (currency === 'USD' ? '$' : '£') + Number(p).toLocaleString(currency === 'USD' ? 'en-US' : 'en-GB');
-            };
-            var fullLabel = getLabel('checkout-full-payment', 'Full Payment');
-            var summaryEl = document.getElementById('checkoutSummary');
-            summaryEl.innerHTML = '<div class="summary-row"><span class="label">' + getLabel('checkout-order-total', 'Order Total') + ':</span><span class="value">' + formatPrice(price) + '</span></div>' +
-                '<div class="summary-row"><span class="label">' + fullLabel + ':</span><span class="value">' + formatPrice(price) + '</span></div>' +
-                '<div class="summary-row total"><span class="label">' + getLabel('checkout-amount-due', 'Amount Due Today') + ':</span><span class="value">' + formatPrice(price) + '</span></div>';
-        }
-
-        document.getElementById('modalBuyNow').addEventListener('click', function() {
-            console.log('[BuyNow] Clicked, currentProductData:', currentProductData);
-            if (currentProductData) {
-                var productData = currentProductData;
-                closeModal();
-                openCheckoutModal(productData);
-            } else {
-                console.warn('[BuyNow] No currentProductData');
-            }
-        });
-
-        document.getElementById('checkoutCloseX').addEventListener('click', closeCheckoutModal);
-        document.getElementById('checkoutCloseBtn').addEventListener('click', closeCheckoutModal);
-        document.getElementById('checkoutSuccessClose').addEventListener('click', closeCheckoutModal);
-        document.getElementById('checkoutModal').addEventListener('click', function(e) {
-            if (e.target === this) closeCheckoutModal();
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                var checkoutModal = document.getElementById('checkoutModal');
-                if (checkoutModal && checkoutModal.classList.contains('active')) {
-                    closeCheckoutModal();
-                }
-            }
-        });
-
-        document.getElementById('checkoutSubmit').addEventListener('click', async function() {
-            var firstName = document.getElementById('checkoutFirstName').value.trim();
-            var lastName = document.getElementById('checkoutLastName').value.trim();
-            var email = document.getElementById('checkoutEmail').value.trim();
-
-            var statusEl = document.getElementById('checkoutStatus');
-            statusEl.textContent = '';
-            statusEl.className = 'form-status';
-
-            if (!firstName || !lastName) {
-                statusEl.textContent = getLabel('checkout-error-name', 'Please enter your first and last name');
-                statusEl.className = 'form-status error';
-                return;
-            }
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                statusEl.textContent = getLabel('checkout-error-email', 'Please enter a valid email address');
-                statusEl.className = 'form-status error';
-                return;
-            }
-            if (!currentProductData) {
-                statusEl.textContent = getLabel('checkout-error-product', 'Product data missing. Please try again.');
-                statusEl.className = 'form-status error';
-                return;
-            }
-
-            var submitBtn = document.getElementById('checkoutSubmit');
-            window.VDLoading?.set('legacy-silver-payment',true,'Preparing your payment link…');
-            submitBtn.disabled = true;
-            submitBtn.textContent = getLabel('checkout-processing', 'Processing...');
-
-            try {
-                var productIdMap = {
-                    'Everyday Silver Ring': 'silver_everyday_ring',
-                    'Twisted Silver Band': 'silver_twisted_band',
-                    'Round Silver Ring': 'silver_round_ring',
-                    'Classic Silver Ring': 'silver_classic_ring',
-                    'Curved Silver Band': 'silver_curved_band',
-                    'Dainty Silver Ring': 'silver_dainty_ring',
-                    'Crescent Silver Ring': 'silver_crescent_ring',
-                    'Loop Silver Ring': 'silver_loop_ring',
-                    'Simple Chain Necklace': 'silver_simple_chain',
-                    'Little Drop Necklace': 'silver_little_drop',
-                    'Everyday Pendant Necklace': 'silver_everyday_pendant',
-                    'Open Cuff Bracelet': 'silver_open_cuff',
-                    'Link Charm Bracelet': 'silver_link_charm',
-                    'Link Charm Bracelet II': 'silver_link_charm_ii',
-                    'Round Stud Earrings': 'silver_round_studs',
-                    'Flower Drop Earrings': 'silver_flower_drop',
-                    'Everyday Silver Anklet': 'silver_anklet'
-                };
-
-                var englishName = currentProductData.name || '';
-                var productId = productIdMap[englishName] || englishName.toLowerCase().replace(/\s+/g, '_');
-
-                var response = await fetch('https://calculator-oofl.onrender.com/create-payment-link', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        productId: productId,
-                        collection: 'silver',
-                        metal: 'silver',
-                        customerName: firstName + ' ' + lastName,
-                        customerEmail: email,
-                        paymentPercentage: 100
-                    })
-                });
-
-                var data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.error || getLabel('checkout-error-general', 'Failed to create payment link'));
-                }
-
-                document.getElementById('checkoutForm').style.display = 'none';
-                document.getElementById('checkoutSuccess').style.display = 'block';
-                document.getElementById('checkoutSuccessEmail').textContent = email;
-
-            } catch (err) {
-                statusEl.textContent = err.message;
-                statusEl.className = 'form-status error';
-            } finally {
-                window.VDLoading?.set('legacy-silver-payment',false);
-                submitBtn.disabled = false;
-                submitBtn.textContent = getLabel('checkout-submit', 'Continue to Payment');
-            }
-        });
-
-// Silver Collection - Rings
-        renderProducts('silverCollection', [
-            {name:'Everyday Silver Ring', image:'products/silver_everyday_ring-detail-restored.webp', thumbnail:'products/silver_everyday_ring-960-detail-restored.webp', metal:'Sterling 925', price:79, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Twisted Silver Band', image:'products/silver_twisted_band-detail-restored.webp', thumbnail:'products/silver_twisted_band-960-detail-restored.webp', metal:'Sterling 925', price:142, fixedPrice:true, details:[{key:'centreStone', value:'0.50 ct'}]},
-            {name:'Round Silver Ring', image:'products/silver_round_ring-detail-restored.webp', thumbnail:'products/silver_round_ring-960-detail-restored.webp', metal:'Sterling 925', price:79, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Classic Silver Ring', image:'products/silver_classic_ring-detail-restored.webp', thumbnail:'products/silver_classic_ring-960-detail-restored.webp', metal:'Sterling 925', price:87, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Curved Silver Band', image:'products/silver_curved_band-detail-restored.webp', thumbnail:'products/silver_curved_band-960-detail-restored.webp', metal:'Sterling 925', price:97, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Dainty Silver Ring', image:'products/silver_dainty_ring-detail-restored.webp', thumbnail:'products/silver_dainty_ring-960-detail-restored.webp', metal:'Sterling 925', price:79, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Crescent Silver Ring', image:'products/silver_crescent_ring-detail-restored.webp', thumbnail:'products/silver_crescent_ring-960-detail-restored.webp', metal:'Sterling 925', price:129, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'},{key:'sideStone', value:'0.05 x 4'}]},
-            {name:'Loop Silver Ring', image:'products/silver_loop_ring-detail-restored.webp', thumbnail:'products/silver_loop_ring-960-detail-restored.webp', metal:'Sterling 925', price:134, fixedPrice:true, details:[{key:'centreStone', value:'0.50 ct'}]}
-        ], 'Ring');
-
-        // Silver Collection - Necklaces
-        renderProducts('silverCollection', [
-            {name:'Simple Chain Necklace', image:'products/silver_simple_chain-detail-restored.webp', thumbnail:'products/silver_simple_chain-960-detail-restored.webp', metal:'Sterling 925', price:98, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Little Drop Necklace', image:'products/silver_little_drop-detail-restored.webp', thumbnail:'products/silver_little_drop-960-detail-restored.webp', metal:'Sterling 925', price:87, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Everyday Pendant Necklace', image:'products/silver_everyday_pendant-detail-restored.webp', thumbnail:'products/silver_everyday_pendant-960-detail-restored.webp', metal:'Sterling 925', price:87, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]}
-        ], 'Necklace');
-
-        // Silver Collection - Bracelets
-        renderProducts('silverCollection', [
-            {name:'Open Cuff Bracelet', image:'products/silver_open_cuff-detail-restored.webp', thumbnail:'products/silver_open_cuff-960-detail-restored.webp', metal:'Sterling 925', price:87, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'}]},
-            {name:'Link Charm Bracelet', image:'products/silver_link_charm-detail-restored.webp', thumbnail:'products/silver_link_charm-960-detail-restored.webp', metal:'Sterling 925', price:113, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'},{key:'totalKarat', value:'0.3 ct'}]},
-            {name:'Link Charm Bracelet II', image:'products/silver_link_charm_ii-detail-restored.webp', thumbnail:'products/silver_link_charm_ii-960-detail-restored.webp', metal:'Sterling 925', price:159, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct'},{key:'totalKarat', value:'0.50 ct'}]}
-        ], 'Bracelet');
-
-        // Silver Collection - Earrings
-        renderProducts('silverCollection', [
-            {name:'Round Stud Earrings', image:'products/silver_round_studs-detail-restored.webp', thumbnail:'products/silver_round_studs-960-detail-restored.webp', metal:'Sterling 925', price:134, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct (each)'}]},
-            {name:'Flower Drop Earrings', image:'products/silver_flower_drop-detail-restored.webp', thumbnail:'products/silver_flower_drop-960-detail-restored.webp', metal:'Sterling 925', price:134, fixedPrice:true, details:[{key:'centreStone', value:'0.25 ct (each)'}]}
-        ], 'Earring');
-
-        // Silver Collection - Anklet
-        renderProducts('silverCollection', [
-            {name:'Everyday Silver Anklet', image:'products/silver_anklet-detail-restored.webp', thumbnail:'products/silver_anklet-960-detail-restored.webp', metal:'Sterling 925', price:179, fixedPrice:true, details:[{key:'totalKarat', value:'0.75 ct'}]}
-        ], 'Anklet');
-
-        // ===== Translation Init =====
-        (function() {
-            // Store original English text for all data-i18n elements
-            document.querySelectorAll('[data-i18n]').forEach(function(el) {
-                if (!el.hasAttribute('data-i18n-original')) {
-                    el.setAttribute('data-i18n-original', el.innerHTML);
-                }
-            });
-
-            function applyCatalogueTranslations(lang) {
-                catalogueCurrentLang = lang;
-                var dict = translations[lang] || {};
-                document.querySelectorAll('[data-i18n]').forEach(function(el) {
-                    var key = el.getAttribute('data-i18n');
-                    if (lang === 'en') {
-                        var original = el.getAttribute('data-i18n-original');
-                        if (original) {
-                            el.innerHTML = original;
-                        }
-                    } else if (dict[key]) {
-                        el.innerHTML = dict[key];
-                    }
-                });
-                document.querySelectorAll('.product-card .info .name[data-product-name]').forEach(function(el) {
-                    var englishName = el.getAttribute('data-product-name');
-                    el.textContent = getProductName(englishName);
-                });
-                refreshMeta();
-                document.documentElement.lang = lang === 'zh-HK' ? 'zh-HK' : 'en';
-                document.documentElement.setAttribute('lang', lang === 'zh-HK' ? 'zh-HK' : 'en');
-                var selector = document.getElementById('langSelect');
-                if (selector) { selector.value = lang; }
-            }
-
-            var langFromUrl = new URLSearchParams(window.location.search).get('lang');
-            var initialLang = langFromUrl && translations[langFromUrl] ? langFromUrl : (localStorage.getItem('victoriaLanguage') || localStorage.getItem('vd-lang') || 'en');
-            if (langFromUrl && translations[langFromUrl]) {
-                localStorage.setItem('victoriaLanguage', initialLang);
-                localStorage.setItem('vd-lang', initialLang);
-            }
-            applyCatalogueTranslations(initialLang);
-
-            var selector = document.getElementById('langSelect');
-            if (selector) {
-                selector.addEventListener('change', function() {
-                    var lang = this.value;
-                    localStorage.setItem('victoriaLanguage', lang);
-                    localStorage.setItem('vd-lang', lang);
-                    applyCatalogueTranslations(lang);
-                });
-            }
-        })();
-
-// ===== Sort by Price =====
-        var sortSelect = document.getElementById('sortSelect');
-        if (sortSelect) {
-            sortSelect.addEventListener('change', function() {
-                applySort();
-            });
-        }
-    </script>
-
+  </div>
+</footer>
+<div class="vd-cookie" id="vd-cookie" role="region" aria-label="Cookies" aria-live="polite" hidden>
+  <p data-zh="我們使用必要 Cookie 確保網站正常運作，並使用可選 Cookie 改善瀏覽體驗。">We use essential cookies to keep the site working, and optional cookies to improve your browsing.</p>
+  <div class="vd-cookie__actions">
+    <button type="button" class="btn btn--light" data-consent="all" data-zh="全部接受">Accept all</button>
+    <button type="button" class="btn btn--ghost-light" data-consent="essential" data-zh="只接受必要">Essential only</button>
+    <a href="cookie-policy.html" data-zh="Cookie 設定">Cookie settings</a>
+  </div>
+</div>
+<a class="vd-contact-fab" href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-zh-label="透過 WhatsApp 聯絡我們">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.2 2.3 4.3 4.5 4.7l1.3-1.1 1.6.8c-.2 1.2-1.1 1.8-2.3 1.7-3-.3-5.6-2.9-5.9-5.9-.1-1.1.5-2 1.6-2.2l.8 1.6z" fill="currentColor" stroke="none"/></svg>
+</a>
+<!-- vd:footer:end -->
+<!-- Product Modal -->
+<!-- Checkout Modal -->
 <!-- Cookie Consent Banner -->
-<div class="cookie-consent-banner hidden" id="cookieConsentBanner" aria-live="polite" aria-hidden="true">
-    <div class="cookie-consent-inner">
-        <div class="cookie-consent-copy">
-            <h3 data-consent-title>We use cookies to improve your experience</h3>
-            <p data-consent-description>We use essential cookies to keep the site secure and functional, and optional cookies to support better browsing and service improvements.</p>
-        </div>
-        <div class="cookie-consent-actions">
-            <button type="button" class="cookie-consent-button primary" id="cookieConsentAccept" data-consent-choice="all" data-consent-accept>Accept all cookies</button>
-            <button type="button" class="cookie-consent-button secondary" id="cookieConsentEssential" data-consent-choice="essential" data-consent-essential>Only essential cookies</button>
-            <a href="cookie-policy.html" class="cookie-policy-link" data-consent-policy>Cookie policy</a>
-            <a href="privacy-policy.html" class="cookie-policy-link" data-consent-privacy>Privacy policy</a>
-        </div>
-    </div>
-</div>
-
 <!-- Email Subscription Popup -->
-<script>
-(function(){var banner=document.getElementById('cookieConsentBanner');if(!banner)return;var saved=false;try{saved=['all','essential'].includes(localStorage.getItem('vdCookieConsent'));}catch{}banner.classList.toggle('hidden',saved);banner.setAttribute('aria-hidden',String(saved));})();
-</script>
-<div class="modal-overlay" id="emailSubscriptionModal">
-    <div class="modal-popup" id="emailSubscriptionPopup">
-        <button class="modal-close-x" id="emailSubscriptionCloseX">×</button>
-        <div class="email-subscription-wrapper">
-            <div class="email-subscription-content">
-                <div class="email-subscription-image-column">
-                    <img src="images/victoria-diamonds-01.png" alt="High Note jewellery collection by Victoria Diamonds" class="email-subscription-logo">
-                </div>
-                <div class="email-subscription-text-column">
-                    <h2 data-i18n="email-subscription-title">JOIN THE VICTORIA DIAMONDS COMMUNITY</h2>
-                    <p data-i18n="email-subscription-description">Subscribe to receive exclusive access to new collections, bespoke jewellery stories, private events, and the latest from Victoria Diamonds.</p>
-                    <div class="email-subscription-form-state">
-                    <form id='emailSubscriptionForm' name='WebToLeads1021550000000671011' action='https://crm.zoho.eu/crm/WebToLeadForm' method='POST' accept-charset='UTF-8' target='zohoSubmitIframe' autocomplete='off'>
-                        <input type='text' style='display:none;' name='xnQsjsdp' value='aff24f4463444aea01a92e57bb228902a032ac4f986c23ea75673595911226f3'>
-                        </input>
-                        <input type='hidden' name='zc_gad' id='zc_gad' value=''>
-                        </input>
-                        <input type='text' style='display:none;' name='xmIwtLD' value='42d93c277456fae61eade224c04151c3e40fe8b46fa7caf006e24ab0ae83068b97fdcd3abb550b2ed3f53db04a06223e'>
-                        </input>
-                        <input type='text' style='display:none;' name='actionType' value='TGVhZHM='>
-                        </input>
-                        <input type='text' style='display:none;' name='returnURL' value='null'>
-                        </input>
-                        <div class = 'zcwf_title' style = 'max-width: 600px;color: black; font-family:Arial;'>Newsletter</div>
-                        <div class = 'zcwf_row'>
-                            <div class = 'zcwf_col_lab' style = 'font-size:12px; font-family: Arial;'>
-                                <label for = 'Email'>Email
-                                    <span style = 'color:red;'>*</span>
-                                </label>
-                            </div>
-                            <div class = 'zcwf_col_fld'>
-                                <input type = 'text' ftype = 'email' autocomplete = 'false' id = 'Email' aria-required = 'true' aria-label = 'Email' name = 'Email' aria-valuemax = '100' crmlabel = '' maxlength = '100'>
-                                        </input>
-                                <div class = 'zcwf_col_help'>
-                                </div>
-                            </div>
-                        </div>
-                        <input type = 'hidden' id = 'Last_Name' name = 'Last Name' value = 'Newsletter Subscriber' aria-required = 'true' aria-label = 'Last Name'>
-                        <input type = 'text' type = 'hidden' style = 'display: none;' name = 'aG9uZXlwb3Q' value = ''/>
-                        <div class = 'zcwf_row'>
-                            <div class = 'zcwf_col_lab'>
-                            </div>
-                            <div class = 'zcwf_col_fld'>
-                                <input type = 'submit' id = 'formsubmit' role = 'button' class = 'formsubmit zcwf_button' value = 'Submit' aria-label = 'Submit' title = 'Submit'>
-                                        <input type = 'reset' class = 'zcwf_button' role = 'button' name = 'reset' value = 'Reset' aria-label = 'Reset' title = 'Reset'>
-                                        </div>
-                            </div>
-                        </div>
-                    </form>
-                    <iframe name="zohoSubmitIframe" id="zohoSubmitIframe" style="display:none;"></iframe>
-                    <div id="wf_splash" style="display:none;">
-                        <div id="wf_splash_info"></div>
-                    </div>
-                    </div>
-                    <div class="email-subscription-success" data-i18n="email-subscription-success">
-                        Thank You for Subscribing!<br><br>
-                        Welcome to the Victoria Diamonds community. We're delighted to have you with us.<br><br>
-                        Follow us on Instagram: <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener">@victoriadiamondsco</a>
-                    </div>
-                    <div class="email-subscription-error" data-i18n="email-subscription-error">
-                        Something went wrong. Please try again later.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var card = Array.from(document.querySelectorAll('.product-card')).find(function (item) {
-        return item.querySelector('[data-product-name]')?.getAttribute('data-product-name') === 'Link Charm Bracelet';
-    });
-    if (!card) return;
-    card.id = 'link-charm-bracelet';
-    // Legacy deep links are handled centrally by product-links.js.
-});
-</script>
-<script src="product-cards.js?v=20261106accents" defer></script>
-<script src="collection-showcase.js?v=20261104silver-inventory" defer></script>
-<script src="mobile-browsing.js?v=20261106mobileorder" defer></script>
-<script src="page-back.js?v=20261103prism" defer></script>
-<script src="desktop-storefront.js?v=20261023launch" defer></script>
-<script src="atelier-theme.js?v=20261028tennis" defer></script>
-<script src="mobile-atelier.js?v=20261113craft" defer></script>
-<script src="storefront-header.js?v=20261121customisation" defer></script>
+<script defer="" src="product-cards.js?v=20261106accents"></script>
+<script defer="" src="collection-showcase.js?v=20261104silver-inventory"></script>
+<script defer="" src="shell.js?v=d37b1a48"></script>
 </body>
 </html>
-

@@ -6,7 +6,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_laurel_diamond_band.png",
+    "image": "products/aura_laurel_diamond_band.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -26,7 +26,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_pear_and_round_bypass_ring.png",
+    "image": "products/aura_pear_and_round_bypass_ring.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -52,7 +52,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_ribbon_diamond_ring.png",
+    "image": "products/aura_ribbon_diamond_ring.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -78,7 +78,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_diamond_bow_pendant.png",
+    "image": "products/aura_diamond_bow_pendant.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -104,7 +104,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_diamond_leaf_circle_pendant.png",
+    "image": "products/aura_diamond_leaf_circle_pendant.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -124,7 +124,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_diamond_bow_stud_earrings.png",
+    "image": "products/aura_diamond_bow_stud_earrings.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -144,7 +144,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_pear_diamond_drop_earrings.png",
+    "image": "products/aura_pear_diamond_drop_earrings.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -170,7 +170,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_diamond_ribbon_bracelet.png",
+    "image": "products/aura_diamond_ribbon_bracelet.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -196,7 +196,7 @@
     "collection": "singleLady",
     "silver": false,
     "permanent": true,
-    "image": "products/aura_diamond_star_station_bracelet.png",
+    "image": "products/aura_diamond_star_station_bracelet.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -216,7 +216,7 @@
     "collection": "christmas",
     "silver": true,
     "permanent": false,
-    "image": "products/christmas_silver_holly_embrace_ring.png",
+    "image": "products/christmas_silver_holly_embrace_ring.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -242,7 +242,7 @@
     "collection": "christmas",
     "silver": true,
     "permanent": false,
-    "image": "products/christmas_silver_noelle_starburst_ring.png",
+    "image": "products/christmas_silver_noelle_starburst_ring.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -268,7 +268,7 @@
     "collection": "christmas",
     "silver": true,
     "permanent": false,
-    "image": "products/christmas_silver_evergreen_tree_pendant.png",
+    "image": "products/christmas_silver_evergreen_tree_pendant.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -294,7 +294,7 @@
     "collection": "christmas",
     "silver": true,
     "permanent": false,
-    "image": "products/christmas_silver_midnight_snowfall_pendant.png",
+    "image": "products/christmas_silver_midnight_snowfall_pendant.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -320,7 +320,7 @@
     "collection": "christmas",
     "silver": true,
     "permanent": false,
-    "image": "products/christmas_silver_candy_cane_diamond_earrings.png",
+    "image": "products/christmas_silver_candy_cane_diamond_earrings.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -340,7 +340,7 @@
     "collection": "christmas",
     "silver": false,
     "permanent": false,
-    "image": "products/christmas_solstice_crown_ring.png",
+    "image": "products/christmas_solstice_crown_ring.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -366,7 +366,7 @@
     "collection": "christmas",
     "silver": false,
     "permanent": false,
-    "image": "products/christmas_noelle_star_pendant.png",
+    "image": "products/christmas_noelle_star_pendant.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -386,7 +386,7 @@
     "collection": "christmas",
     "silver": false,
     "permanent": false,
-    "image": "products/christmas_noelle_wreath_drop_earrings.png",
+    "image": "products/christmas_noelle_wreath_drop_earrings.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -406,7 +406,7 @@
     "collection": "christmas",
     "silver": false,
     "permanent": false,
-    "image": "products/christmas_winter_snowflake_earrings.png",
+    "image": "products/christmas_winter_snowflake_earrings.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -432,7 +432,7 @@
     "collection": "christmas",
     "silver": false,
     "permanent": false,
-    "image": "products/christmas_solstice_diamond_line_bracelet.png",
+    "image": "products/christmas_solstice_diamond_line_bracelet.webp",
     "diamonds": [
       {
         "quality": "select",
@@ -452,7 +452,7 @@
     "collection": "christmas",
     "silver": false,
     "permanent": false,
-    "image": "products/christmas_winter_wreath_bracelet.png",
+    "image": "products/christmas_winter_wreath_bracelet.webp",
     "diamonds": [
       {
         "quality": "select",

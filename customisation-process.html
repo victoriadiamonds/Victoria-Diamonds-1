@@ -1,376 +1,313 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-[#232620] text-slate-100">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customisation Process | Victoria Diamonds London</title>
-  <meta name="description" content="See how Victoria Diamonds makes bespoke jewellery in London, from your design consultation and CAD approval to final inspection and delivery.">
-  <link rel="canonical" href="https://victoria-diamonds.com/customisation-process.html">
-  
-  <!-- Tailwind CSS -->
-  <script src="assets/customisation/tailwind.js"></script>
-  
-  <!-- Three.js for interactive WebGL 3D render -->
-  <script src="assets/customisation/three.min.js"></script>
-  
-  <!-- Google Fonts: Cormorant Garamond (Serif display) & DM Sans (Clean UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emerald: {
-              950: '#232620',
-              900: '#302e29',
-              850: '#393630',
-              800: '#49443b',
-              700: '#605749',
-            },
-            gold: {
-              300: '#f1dfbf',
-              400: '#e3c799',
-              500: '#c6a575',
-              600: '#b39770',
-              700: '#8b7657',
-            }
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['DM Sans', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    /* Custom Luxury Styling & Bezel Effects */
-    body {
-      background-color: #232620;
-      background-image: 
-        radial-gradient(circle at 50% 20%, rgba(190, 162, 121, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 80% 80%, rgba(54, 50, 44, 0.5) 0%, transparent 50%);
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    /* Milled Metallic Gold Loupe Bezel */
-    .loupe-bezel {
-      background: linear-gradient(135deg, #f1dfbf 0%, #b39770 30%, #685021 50%, #c6a575 70%, #8b7657 100%);
-      box-shadow: 
-        0 20px 50px rgba(0, 0, 0, 0.8),
-        inset 0 2px 4px rgba(255, 255, 255, 0.6),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.7);
-    }
-
-    .loupe-glass-inner {
-      box-shadow: 
-        inset 0 0 30px rgba(0, 0, 0, 0.9),
-        inset 0 0 15px rgba(190, 162, 121, 0.2);
-    }
-
-    /* Lens flare reflection animation */
-    .lens-glare {
-      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.05) 35%, transparent 60%);
-      pointer-events: none;
-    }
-
-    /* Glass crosshair reticle line */
-    .reticle-line {
-      background-color: rgba(190, 162, 121, 0.25);
-    }
-
-    /* Custom Scrollbar for Luxury Aesthetics */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #232620;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #8b7657;
-      border-radius: 3px;
-    }
-
-    /* Gold shimmer effect on CTAs */
-    .btn-gold-shimmer {
-      background: linear-gradient(110deg, #b39770 0%, #f1dfbf 45%, #c6a575 55%, #8b7657 100%);
-      background-size: 200% 100%;
-      transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-gold-shimmer:hover {
-      background-position: 100% 0;
-      box-shadow: 0 0 20px rgba(190, 162, 121, 0.4);
-      transform: translateY(-1px);
-    }
-
-    /* Active Station Dial Ring Glow */
-    .dial-node {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .dial-node.active {
-      box-shadow: 0 0 25px rgba(190, 162, 121, 0.8), 0 0 5px #fff;
-      border-color: #f1dfbf;
-    }
-
-    /* Loupe 10x Magnifier canvas overlay styling */
-    #qcMagnifierCanvas {
-      pointer-events: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 0 3px rgba(190,162,121,0.7);
-    }
-  body {background:#f7f3ed;color:#282828} header,footer {background:#f7f3ed!important;color:#51483f!important} header nav {color:#51483f!important} header nav a:hover {color:#775820!important} .brand-signature{display:flex;flex-direction:column;gap:5px}.brand-signature .logo{color:#1c1c1c;font:400 clamp(20px,2vw,32px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em;white-space:nowrap}.brand-victoria{color:#b8860b}.brand-diamond-line{font:400 9px/1.3 Arial,sans-serif;letter-spacing:.08em;color:#3a3a3a}main>.text-center :is(h1,p){color:#473c2e}.process-visual {padding-block:1.5rem}footer {border-color:#c4b5a5} #roadmap-container>button,#roadmap-container>div{background:#3b3b33} header nav a{color:#574d40!important} header nav a.font-bold{color:#845b20!important} </style>
-<style>
-#stageImageContainer>div{max-width:76%;margin:auto;text-align:center;line-height:1.15}
-#stageImageContainer .vd-inspection-caption{position:absolute;bottom:17%;left:12%;right:12%;line-height:1.2}
-#stageImageContainer .w-32{width:46%;height:auto;aspect-ratio:1}
-#stageImageContainer span.text-lg{font-size:clamp(.8rem,1.15vw,1rem)}
-#loupe-hud-tag{max-width:62%;text-align:center;line-height:1.15}
-</style><style>.cad-reference{height:58%;max-width:69%;object-fit:contain}</style><style>
-.loupe-glass-inner>div:has(>#loupe-hud-tag){top:9%;width:max-content;max-width:54%;font-size:9px;line-height:1.2;padding:3px 7px;letter-spacing:.045em}
-#loupe-hud-tag{max-width:none}
-.cad-reference{max-width:77%;height:77%;width:77%;object-fit:contain;transform:translateY(3%)}
-#stage-interactive-controls .space-y-3>.flex{flex-wrap:wrap;gap:.4rem}
-</style><style>
-#badge3DModel{width:max-content;max-width:none;white-space:nowrap;text-transform:none;letter-spacing:.025em;font:500 8px/1.25 Arial,sans-serif;padding:2px 6px;bottom:8%;background:#25251fdc;color:#eee1c7}
-#stageImageContainer .cad-reference{width:100%;height:100%;max-width:none;transform:none}
-</style><style>
-.brand-signature .logo{font-size:clamp(17px,4.4vw,30px)}
-header .brand-signature+div{margin-left:auto;white-space:nowrap}
-#dial-glow-arc { filter: drop-shadow(0 0 3px #e3bc7d80); }
-@media (prefers-reduced-motion: no-preference) {
-  #dial-glow-arc { transition: stroke-dasharray 720ms cubic-bezier(.22,.72,.24,1); }
-}
-.lens-stage{width:68%;text-align:center;color:#f1dfbf;padding-top:14px}
-.lens-stage strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(20px,3vw,32px);line-height:1.08}
-.lens-stage span{display:block;color:#e6dccd;font-size:11px;line-height:1.45;margin:7px auto 0}
-.stage-note strong{display:block;color:#e3c799;font-size:.79rem;margin-bottom:.3rem}
-.stage-note p{font-size:.77rem;line-height:1.5;color:#eee6d8}
-</style><style>
-#stage-card-panel { color:#282822; }
-#stage-title { color:#25241f; }
-#stage-description { color:#514b40;font-weight:400; }
-#stage-badge-tag { color:#70552e;background:transparent;border:0;padding:0;letter-spacing:.08em; }
-#stage-interactive-controls { background:transparent;border:0;border-block:1px solid #cfc1aa;border-radius:0;padding:1rem 0; }
-#stage-interactive-controls :is(strong,.text-gold-400,.text-slate-300) { color:#674d2e; }
-#stage-interactive-controls p { color:#514b40; }
-#stage-interactive-controls button:not(.bg-gold-500) { background:#f7f3ed;color:#554631;border-color:#b9aa90; }
-.stage-action { min-height:44px;padding:.65rem 1rem;border:1px solid #a9987a;border-radius:3px;color:#352d21;font:500 .875rem/1.3 'DM Sans',sans-serif; }
-.stage-action-primary { background:#302c24;color:#fff9ee;border-color:#302c24; }
-.stage-action:hover { border-color:#6d512a; }
-.stage-action-primary:hover { background:#4c3d29; }
-.stage-action:focus-visible { outline:2px solid #80602f;outline-offset:3px; }
-#roadmap-container > button { background:transparent;color:#594f40;border-color:#d9cbb7; }
-#roadmap-container > button.border-gold-500 { background:#ece1d0;color:#352d21;border-color:#9b8055; }
-</style><style>
-.process-visual button, #stage-counter-txt {font-family:'DM Sans',sans-serif}
-.process-visual button {color:#604824;background:#f7f3ed;border-color:#b6a284;box-shadow:none}
-.process-visual button:hover {color:#3e2d16;background:#ede2d1}
-.process-visual .dial-node.active {color:#30251a;background:#dbc39b;border-color:#927044;box-shadow:0 0 0 3px #f7f3ed}
-#stage-counter-txt {color:#654b29;letter-spacing:.04em}
-</style><style>
-    .process-language {
-      appearance:none; min-height:44px; min-width:76px; padding:0 30px 0 12px;
-      border:1px solid #a27b32; border-radius:0; color:#29251f;
-      background:#f5f1e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2329251f' stroke-width='1.5'/%3E%3C/svg%3E") right 9px center / 16px no-repeat;
-      font:inherit; font-size:14px; cursor:pointer;
-    }
-    .process-language:focus-visible { outline:2px solid #a27b32; outline-offset:2px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customisation Process | Victoria Diamonds London</title>
+<meta name="description" content="See how Victoria Diamonds makes bespoke jewellery in London, from your design consultation and CAD approval to final inspection and delivery.">
+<link rel="canonical" href="https://victoria-diamonds.com/customisation-process.html">
+<link rel="icon" href="images/favicon.ico?v=20261014b" sizes="any">
+<link rel="icon" href="images/favicon-32.png?v=20261014b" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=20261014b" sizes="180x180">
+<link rel="preload" href="fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vd.css?v=e28648be">
 </head>
-<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-200 selection:bg-gold-500 selection:text-emerald-950">
-
-  <!-- ================= HEADER / BRANDING ================= -->
-  <header class="sticky top-0 z-40 bg-[#232620]/90 backdrop-blur-md border-b border-gold-600/20 px-4 lg:px-12 py-3 transition-all">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      
-      <!-- Brand Logo Wordmark -->
-      <a href="index.html" class="brand-signature"><span class="logo"><span class="brand-victoria">Victoria</span> Diamonds</span><span class="brand-diamond-line" data-copy="Lab-grown &amp; Natural Diamonds">Lab-grown &amp; Natural Diamonds</span></a>
-
-      <!-- Right Header Controls (Language Toggle + WhatsApp CTA) -->
-      <div class="flex items-center gap-3">
-        <!-- Language Switcher -->
-        <select id="process-language" aria-label="Language / Traditional Chinese" class="process-language">
-          <option value="en">EN</option>
-          <option value="zh">&#32321;&#20013;</option>
-        </select>
-
-        <!-- Talk to Jewellery Designer WhatsApp CTA -->
-        <a id="whatsapp-header-btn" href="https://wa.me/447594442577" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-2 bg-emerald-900 hover:bg-emerald-800 text-gold-400 hover:text-gold-300 border border-gold-500/40 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all shadow-md">
-          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-          </svg>
-          <span id="txt-whatsapp-header">Contact our atelier</span>
-        </a>
-      </div>
-
+<body>
+<!-- vd:header:start -->
+<a class="skip-link" href="#main" data-zh="跳至主要內容">Skip to content</a>
+<div class="vd-util">
+  <div class="container vd-util__row">
+    <p class="vd-util__msg"><span data-zh="倫敦 Hatton Garden 工坊的訂製鑽石珠寶">Bespoke diamond jewellery, made in our Hatton Garden atelier</span></p>
+    <div class="vd-lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh-HK" aria-pressed="false" lang="zh-HK">繁中</button>
     </div>
-  </header>
-
-  <!-- ================= MAIN CONTAINER ================= -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 flex flex-col justify-center">
-
-    <!-- SUBTITLE BAR -->
-    <div class="text-center mb-6">
-      <p id="txt-[#subtitle]" class="text-xs sm:text-sm tracking-[0.3em] uppercase text-gold-500 font-semibold mb-1">Victoria Diamonds · London Atelier</p>
-      <h1 id="txt-[#title]" class="font-serif text-2xl sm:text-4xl text-slate-100 font-normal tracking-wide">Customisation Process</h1>
-      <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-2"></div>
-    </div>
-
-    <!-- MAIN DUAL SECTION: LEFT LOUPE DIAL + RIGHT INTERACTIVE CARD -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-      <!-- ================= LEFT: 8-STAGE DIAL WITH CENTER LOUPE (7 Cols) ================= -->
-      <div class="process-visual lg:col-span-7 flex flex-col items-center justify-center relative select-none">
-        
-        <!-- Dial Outer Layout Wrapper -->
-        <div class="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
-          
-          <!-- Outer Circular Track Ring -->
-          <div class="absolute inset-2 sm:inset-4 rounded-full border border-gold-600/20 pointer-events-none"></div>
-          <div class="absolute inset-6 sm:inset-10 rounded-full border border-dashed border-gold-500/15 pointer-events-none"></div>
-
-          <!-- STATIONARY STAGE BUTTONS (8 Nodes orbiting the center) -->
-          <!-- Note: The numbers remain strictly UPRIGHT (non-rotated) while positioned dynamically around the circle -->
-          <div id="dial-nodes-container" class="absolute inset-0">
-            <!-- Programmatically rendered 8 nodes in JS for exact stationary orientation & placement -->
-          </div>
-
-          <!-- Active Indicator Arc Glowing Ring -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none transform -rotate-90">
-            <circle id="dial-glow-arc" cx="50%" cy="50%" r="44%" fill="none" stroke="url(#goldGradient)" stroke-width="2.5" pathLength="100" stroke-dasharray="0 100"/>
-            <defs>
-              <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#a27942" />
-                <stop offset="50%" stop-color="#8d642e" />
-                <stop offset="100%" stop-color="#8b7657" stop-opacity="0.2" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <!-- ================= CENTERPIECE JEWELLER'S LOUPE ================= -->
-          <div class="relative w-[210px] h-[210px] sm:w-[280px] sm:h-[280px] rounded-full p-2 sm:p-3 loupe-bezel flex items-center justify-center z-10 transition-transform duration-300">
-            
-            <!-- Loupe Inner Frame -->
-            <div class="relative w-full h-full rounded-full bg-emerald-950 overflow-hidden loupe-glass-inner flex items-center justify-center">
-              
-              <!-- WebGL Canvas for 3D Diamond & 3D Ring Render -->
-              <canvas id="loupeCanvas3D" class="w-full h-full absolute inset-0 z-10 cursor-grab active:cursor-grabbing"></canvas>
-
-              <!-- Bench / Stage Imagery Fallback Container -->
-              <div id="stageImageContainer" class="absolute inset-0 z-0 bg-cover bg-center opacity-0 transition-opacity duration-500 flex items-center justify-center">
-                <!-- Dynamic background visuals for non-3D stages -->
-              </div>
-
-              <!-- Glass Lens Optical Reflections Layer -->
-              <div class="absolute inset-0 rounded-full lens-glare z-30 pointer-events-none"></div>
-
-              <!-- Loupe Lens HUD Overlay Badge -->
-              <div class="absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-emerald-950/80 backdrop-blur border border-gold-500/30 px-2.5 py-0.5 rounded-full text-[10px] tracking-widest text-gold-400 font-mono flex items-center gap-1.5 shadow">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
-                <span id="loupe-hud-tag">10x LOUPE VIEW</span>
-              </div>
-
-              <!-- CAD Interactive 3D Model Label Badge (Mandatory requirement for Stage 3) -->
-              <div id="badge3DModel" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 bg-gold-500/90 text-emerald-950 font-bold px-3 py-0.5 rounded-full text-[9px] tracking-widest uppercase shadow">
-                Illustrative 3D Model
-              </div>
-
+  </div>
+</div>
+<header class="vd-header" id="header">
+  <div class="container vd-header__row">
+    <button type="button" class="vd-burger" aria-expanded="false" aria-controls="vd-drawer" aria-label="Open menu" data-zh-label="開啟選單"><span></span><span></span><span></span></button>
+    <a class="vd-logo" href="index.html" aria-label="Victoria Diamonds"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></a>
+    <nav class="vd-nav" aria-label="Main navigation" data-zh-label="主要導覽">
+      <a class="vd-nav__link" href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-fine"><span data-zh="精緻珠寶">Fine jewellery</span></button>
+        <div class="vd-menu" id="vd-menu-fine">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="按類別選購">Shop by type</p>
+              <a href="view-catalogue.html?type=Ring" data-zh="戒指">Rings</a>
+              <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+              <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+              <a href="view-catalogue.html?type=Pendant" data-zh="吊墜">Pendants</a>
+              <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+              <a class="vd-menu__all" href="view-catalogue.html" data-zh="瀏覽所有作品">Browse all pieces</a>
             </div>
-          </div>
-          <!-- ================= END LOUPE ================= -->
-
-        </div>
-
-        <!-- LOUPE UTILITY CONTROLS BAR -->
-        <div class="mt-4 flex items-center justify-center gap-3 z-20">
-          <button onclick="previousStage()" class="p-2 rounded-full bg-emerald-900/80 hover:bg-emerald-800 border border-gold-600/30 text-gold-400 hover:text-gold-300 transition-all shadow" title="Previous Stage (Left Arrow)">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          
-          <div class="px-4 py-1.5 text-xs font-semibold tracking-widest">
-            <span id="stage-counter-txt">STAGE 1 / 8</span>
-          </div>
-
-          <button onclick="nextStage()" class="p-2 rounded-full bg-emerald-900/80 hover:bg-emerald-800 border border-gold-600/30 text-gold-400 hover:text-gold-300 transition-all shadow" title="Next Stage (Right Arrow)">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-
-      </div>
-      <!-- ================= END LEFT DIAL ================= -->
-
-      <!-- ================= RIGHT: STAGE DETAIL CARD & ACTIONS (5 Cols) ================= -->
-      <div class="lg:col-span-5 flex flex-col">
-        
-        <div id="stage-card-panel" class="relative min-w-0">
-          
-          <!-- Subtle Decorative Accent Corner -->
-          <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-gold-500/10 via-transparent to-transparent pointer-events-none"></div>
-
-          <!-- Stage Category Badge -->
-          <div class="flex items-center justify-between mb-3">
-            <span id="stage-badge-tag" class="text-[10px] font-bold tracking-[0.25em] text-gold-400 uppercase bg-gold-500/10 border border-gold-500/30 px-3 py-1 rounded-full">
-              STAGE 01 • INITIAL SELECTION
-            </span>
-          </div>
-
-          <!-- Stage Heading Title -->
-          <h2 id="stage-title" class="font-serif text-2xl sm:text-3xl text-slate-100 font-medium tracking-wide mb-2">
-            Loose Diamond Inspection
-          </h2>
-
-          <!-- Stage Description Paragraph -->
-          <p id="stage-description" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light mb-5">
-            Examine loose diamond shapes under the jeweller's loupe. Compare cut brilliance, ratio, and proportions directly with your dedicated bespoke specialist.
-          </p>
-
-          <!-- STAGE SPECIFIC DYNAMIC CONTROLS PANEL -->
-          <div id="stage-interactive-controls" class="mb-6 p-4 rounded-xl bg-emerald-950/70 border border-gold-600/20">
-            <!-- Populated dynamically via JS per stage -->
-          </div>
-
-          <!-- PRIMARY ACTION BUTTONS -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button id="stage-primary-action" onclick="handlePrimaryAction()" class="stage-action stage-action-primary flex items-center justify-center gap-2">
-              <span>Continue Process</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M3 12h18"/></svg>
-            </button>
-            
-            <a id="stage-whatsapp-action" href="https://wa.me/447594442577" target="_blank" rel="noopener" class="stage-action flex items-center justify-center gap-2">
-              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-              <span id="txt-whatsapp-card">Contact our atelier</span>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="按風格選購">Shop by style</p>
+              <a href="view-catalogue.html?collection=romance" data-zh="愛與慶典">Love and celebration</a>
+              <a href="view-catalogue.html?collection=everyday" data-zh="日常">Everyday</a>
+              <a href="view-catalogue.html?collection=celebration" data-zh="慶典">Celebration</a>
+              <a href="tennis-collection.html" data-zh="網球珠寶">Tennis jewellery</a>
+              <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="鑽石">Diamonds</p>
+              <a href="white-diamond-collection.html" data-zh="白鑽">White diamonds</a>
+              <a href="prism-collection.html" data-zh="彩色鑽石">Colour diamonds</a>
+              <a href="igi-certificate.html" data-zh="IGI 證書">IGI certification</a>
+              <a href="journal-diamond-shapes.html" data-zh="鑽石形狀指南">Diamond shape guide</a>
+            </div>
+            <a class="vd-menu__feature" href="daily-sparkle.html">
+              <img src="images/daily-sparkle-collection-hero-studio-960.webp" alt="Yellow-gold solitaire diamond ring from the Daily Sparkle collection" width="960" height="640" loading="lazy" decoding="async">
+              <span class="vd-menu__feature-label" data-zh="日常閃耀系列">Daily Sparkle</span>
             </a>
           </div>
-
         </div>
-
       </div>
-      <!-- ================= END RIGHT CARD ================= -->
-
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-collections"><span data-zh="系列">Collections</span></button>
+        <div class="vd-menu" id="vd-menu-collections">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="鑽石珠寶">Diamond jewellery</p>
+              <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+              <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+              <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+              <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+              <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="特色系列">Signature</p>
+              <a href="tennis-collection.html" data-zh="網球珠寶系列">Tennis</a>
+              <a href="mens-collection.html" data-zh="男士系列">Men’s</a>
+              <a href="prism-collection.html" data-zh="彩色鑽石系列">Colour diamond</a>
+              <a href="white-diamond-collection.html" data-zh="白鑽系列">White diamond</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="925 純銀">Sterling silver</p>
+              <a href="silver-collection.html" data-zh="銀飾系列">Silver collection</a>
+              <a href="keepsake-collection.html" data-zh="珍藏系列">Keepsake</a>
+              <a href="pet-lover-collection.html" data-zh="寵物愛好者系列">Pet lover</a>
+              <a href="christmas-collection.html" data-zh="聖誕系列">Christmas</a>
+            </div>
+            <a class="vd-menu__feature" href="aura-collection.html">
+              <img src="images/aura-collection-hero-studio-960.webp" alt="Yellow-gold oval halo diamond ring from the Aura collection" width="960" height="640" loading="lazy" decoding="async">
+              <span class="vd-menu__feature-label" data-zh="光華系列">Aura Collection</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="vd-nav__item">
+        <button type="button" class="vd-nav__link" aria-expanded="false" aria-controls="vd-menu-bespoke"><span data-zh="訂製">Bespoke</span></button>
+        <div class="vd-menu vd-menu--narrow" id="vd-menu-bespoke">
+          <div class="container vd-menu__grid">
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="私人訂製">Made for you</p>
+              <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+              <a href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a>
+              <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book an appointment</a>
+              <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+              <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+            </div>
+            <div class="vd-menu__col">
+              <p class="vd-menu__title" data-zh="關於我們">The atelier</p>
+              <a href="our-story.html" data-zh="我們的故事">Our story</a>
+              <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+              <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+              <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="vd-nav__link" href="journal.html" data-zh="網誌">Journal</a>
+    </nav>
+    <div class="vd-actions">
+      <button type="button" class="vd-icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search" data-zh-label="搜尋">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <a class="vd-book" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
     </div>
-
-    <!-- ================= STAGE SUMMARY ROADMAP STRIP ================= -->
-    <div class="mt-8 pt-6 border-t border-gold-600/20 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-      <!-- Generated via JS for quick status view -->
-      <div id="roadmap-container" class="contents"></div>
+  </div>
+  <select id="langSelect" class="vd-lang-bridge" hidden aria-hidden="true" tabindex="-1"><option value="en">EN</option><option value="zh-HK">繁中</option></select>
+</header>
+<div class="vd-drawer" id="vd-drawer" hidden>
+  <div class="vd-drawer__scrim" data-drawer-close></div>
+  <nav class="vd-drawer__panel" aria-label="Menu" data-zh-label="選單">
+    <div class="vd-drawer__head">
+      <span class="vd-logo"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></span>
+      <button type="button" class="vd-icon-btn" data-drawer-close aria-label="Close menu" data-zh-label="關閉選單"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-
-  <noscript><ol><li><strong>Design</strong> Confirm your centre stone specifications, ring size and initial 2D design with your designer.</li><li><strong>Quote</strong> Approve the design, dimensions, stones and all-inclusive quote in writing before paying your deposit.</li><li><strong>Deposit payment</strong> The non-refundable 50% deposit reserves your exact diamond and starts CAD modelling that day.</li><li><strong>CAD approval</strong> Review multiple CAD rounds and the official IGI report for your reserved diamond. Approve the final design before crafting and verify the stone before setting.</li><li><strong>Production</strong> Our jewellers craft your approved design, set the stones and finish the metal.</li><li><strong>Quality check</strong> We inspect the finished piece, including the setting and finish, against your approved design.</li><li><strong>Remaining payment</strong> After inspection, we confirm the remaining 50% and arrange an in-person handover.</li><li><strong>Delivery</strong> Pay the final 50% when the finished ring is physically handed to you. Delivery and full transit insurance through handover are included.</li></ol></noscript></main>
-  <dialog id="cad-zoom" aria-label="CAD" style="margin:auto;background:#292822;color:white;padding:12px;border-radius:12px"><form method="dialog" style="text-align:right"><button autofocus>Close</button></form><img style="width:min(82vw,75vh,1024px);height:auto" alt=""></dialog>
-
-    <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-gold-600/20 py-4 px-4 text-center text-xs text-slate-400">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p data-copy="© Victoria Diamonds.">© Victoria Diamonds.</p>
-      <a id="bespoke-guide" href="journal-custom-jewellery-design-process.html">Bespoke design guide</a>
+    <div class="vd-drawer__body">
+      <a class="vd-drawer__top" href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+      <details>
+        <summary data-zh="精緻珠寶">Fine jewellery</summary>
+        <a href="view-catalogue.html?type=Ring" data-zh="戒指">Rings</a>
+        <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+        <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+        <a href="view-catalogue.html?type=Pendant" data-zh="吊墜">Pendants</a>
+        <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+        <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+        <a href="tennis-collection.html" data-zh="網球珠寶">Tennis jewellery</a>
+        <a href="white-diamond-collection.html" data-zh="白鑽">White diamonds</a>
+        <a href="prism-collection.html" data-zh="彩色鑽石">Colour diamonds</a>
+        <a href="view-catalogue.html" data-zh="瀏覽所有作品">Browse all pieces</a>
+      </details>
+      <details>
+        <summary data-zh="系列">Collections</summary>
+        <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+        <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+        <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+        <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+        <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+        <a href="silver-collection.html" data-zh="銀飾系列">Silver collection</a>
+        <a href="keepsake-collection.html" data-zh="珍藏系列">Keepsake</a>
+        <a href="pet-lover-collection.html" data-zh="寵物愛好者系列">Pet lover</a>
+        <a href="christmas-collection.html" data-zh="聖誕系列">Christmas</a>
+      </details>
+      <details>
+        <summary data-zh="訂製">Bespoke</summary>
+        <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+        <a href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a>
+        <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+        <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+        <a href="our-story.html" data-zh="我們的故事">Our story</a>
+        <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+        <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+        <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+      </details>
+      <a class="vd-drawer__top" href="journal.html" data-zh="網誌">Journal</a>
     </div>
-  </footer>
-
-  <!-- ================= INTERACTIVE JAVASCRIPT LOGIC ================= -->
-  <script src="assets/customisation/process.js?v=20261125handover"></script>
+    <div class="vd-drawer__foot">
+      <a class="btn btn--block" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+      <div class="vd-lang vd-lang--drawer" role="group" aria-label="Language / 語言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="zh-HK" aria-pressed="false" lang="zh-HK">繁中</button>
+      </div>
+    </div>
+  </nav>
+</div>
+<!-- vd:header:end -->
+<main id="main">
+<section class="page-hero">
+<div class="container page-hero__grid">
+<div class="page-hero__copy">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-zh="首頁">Home</a><span aria-current="page" data-zh="訂製流程">Customisation Process</span></nav>
+<h1 data-zh="訂製流程">Customisation Process</h1>
+<p class="lede" data-zh="Victoria Diamonds · 倫敦珠寶工坊">Victoria Diamonds · London Atelier</p>
+<div class="page-hero__actions"><a class="btn" href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book an appointment</a><a class="link-arrow" href="#design" data-zh="了解流程">See the eight stages</a></div>
+</div>
+<figure class="page-hero__media page-hero__media--photo"><img src="images/bespoke-hand-setting.webp" alt="Jeweller setting a diamond by hand at the bench" width="1536" height="1024" fetchpriority="high"></figure>
+</div>
+</section>
+<section class="section"><div class="container"><ol class="process-steps">
+<li class="process-step" id="design"><span class="process-step__num" aria-hidden="true">01</span><div><p class="process-step__name" data-zh="設計">Design</p><h3 data-zh="裸鑽鑑賞">Under the jeweller’s loupe</h3><p data-zh="與設計師確認主石規格、戒圍及初步平面設計。">Confirm your centre stone specifications, ring size and initial 2D design with your designer.</p><p class="process-note"><strong data-zh="比較切工">Compare cuts</strong> <span data-zh="選擇不同形狀，比較鑽石的輪廓和比例。">Use the shape controls to compare a diamond’s outline and proportions.</span></p></div></li>
+<li class="process-step" id="quote"><span class="process-step__num" aria-hidden="true">02</span><div><p class="process-step__name" data-zh="報價">Quote</p><h3 data-zh="您的訂製報價">Your bespoke quote</h3><p data-zh="支付訂金前，請書面確認設計、尺寸、寶石及全包報價。">Approve the design, dimensions, stones and all-inclusive quote in writing before paying your deposit.</p><p class="process-note"><strong data-zh="核對訂製選項">Review your choices</strong> <span data-zh="確認報價前，請核對鑽石、金屬、尺寸及總額。">Check the stone, metal, sizing and total together before you approve the quote.</span></p></div></li>
+<li class="process-step" id="deposit"><span class="process-step__num" aria-hidden="true">03</span><div><p class="process-step__name" data-zh="支付訂金">Deposit payment</p><h3 data-zh="確認訂製設計">Secure your design</h3><p data-zh="支付不可退還的 50% 訂金後，我們會即日預留鑽石並開始 CAD 建模。">The non-refundable 50% deposit reserves your exact diamond and starts CAD modelling that day.</p><p class="process-note"><strong data-zh="製作設計圖前">Before CAD begins</strong> <span data-zh="報價列明訂金及稍後應付的餘款。">Your quote sets out the deposit and the balance to be settled later.</span></p></div></li>
+<li class="process-step" id="cad"><span class="process-step__num" aria-hidden="true">04</span><div><p class="process-step__name" data-zh="確認設計圖">CAD approval</p><h3 data-zh="立體檢視設計">Inspect the design in 3D</h3><p data-zh="審閱多輪 CAD 圖及所選鑽石的正式 IGI 報告。確認最終設計才開始製作，並於鑲嵌前核對寶石。">Review multiple CAD rounds and the official IGI report for your reserved diamond. Approve the final design before crafting and verify the stone before setting.</p></div></li>
+<li class="process-step" id="production"><span class="process-step__num" aria-hidden="true">05</span><div><p class="process-step__name" data-zh="製作">Production</p><h3 data-zh="珠寶工坊">At the jeweller’s bench</h3><p data-zh="珠寶工匠按已確認的設計製作、鑲嵌寶石並打磨金屬。">Our jewellers craft your approved design, set the stones and finish the metal.</p><p class="process-note"><strong data-zh="從確認設計到成品">From approved design to finished piece</strong> <span data-zh="工匠製作戒托、鑲嵌寶石並打磨金屬。">The jeweller forms the setting, secures the stones and polishes the metal.</span></p></div></li>
+<li class="process-step" id="quality"><span class="process-step__num" aria-hidden="true">06</span><div><p class="process-step__name" data-zh="品質檢查">Quality check</p><h3 data-zh="成品檢查">The final inspection</h3><p data-zh="我們按您確認的設計檢查成品，包括鑲嵌及打磨細節。">We inspect the finished piece, including the setting and finish, against your approved design.</p><p class="process-note"><strong data-zh="檢查細節">Details we check</strong> <span data-zh="我們按您確認的設計檢查鑲嵌、打磨及細節。">We check the stone settings, finish and details against the design you approved.</span></p></div></li>
+<li class="process-step" id="balance"><span class="process-step__num" aria-hidden="true">07</span><div><p class="process-step__name" data-zh="支付餘款">Remaining payment</p><h3 data-zh="安排交收">Arrange your handover</h3><p data-zh="檢查完成後，我們會確認餘下 50% 款項及安排當面交收。">After inspection, we confirm the remaining 50% and arrange an in-person handover.</p><p class="process-note"><strong data-zh="餘款 50%">Final 50%</strong> <span data-zh="成品通過檢查後，我們會確認應付餘款。">We confirm the amount due once your piece has passed its final inspection.</span></p></div></li>
+<li class="process-step" id="delivery"><span class="process-step__num" aria-hidden="true">08</span><div><p class="process-step__name" data-zh="交付">Delivery</p><h3 data-zh="準備交付">Ready for handover</h3><p data-zh="當面交收成品時支付餘下 50%。報價包括交收前的運送及全額運送保險。">Pay the final 50% when the finished ring is physically handed to you. Delivery and full transit insurance through handover are included.</p><p class="process-note"><strong data-zh="安排交付">Arrange the handover</strong> <span data-zh="當面交收成品時支付餘下 50%。報價包括交收前的運送及全額運送保險。">Pay the final 50% when the finished ring is physically handed to you. Delivery and full transit insurance through handover are included.</span></p></div></li>
+</ol></div></section>
+<section class="section section--alt"><div class="container container--narrow cta-band">
+<h2 data-zh="有任何問題？">Questions about your commission?</h2>
+<p data-zh="歡迎聯絡我們的倫敦工作室，與設計師討論您的構想。">Speak with our London atelier about your design, timing and the next step.</p>
+<div class="page-hero__actions"><a class="btn" href="https://wa.me/447594442577" target="_blank" rel="noopener" data-zh="聯絡我們的珠寶工坊">Contact our atelier</a><a class="link-arrow" href="faq.html" data-zh="訂製常見問題">Bespoke FAQ</a></div>
+</div></section>
+</main>
+<!-- vd:footer:start -->
+<footer class="vd-footer">
+  <div class="container">
+    <section class="vd-footer__news" aria-labelledby="vd-news-title">
+      <div>
+        <h2 id="vd-news-title" data-zh="留意最新系列">Stay close to the collection</h2>
+        <p data-zh="維多利亞鑽石的新作與故事。">New pieces and stories from Victoria Diamonds.</p>
+      </div>
+      <form action="newsletter.html" method="get" class="vd-footer__form">
+        <label for="vd-news-email" class="visually-hidden" data-zh="你的電郵地址">Your email address</label>
+        <input id="vd-news-email" name="email" type="email" autocomplete="email" required placeholder="Your email address" data-zh-placeholder="你的電郵地址">
+        <button class="btn btn--light" type="submit" data-zh="訂閱">Subscribe</button>
+      </form>
+    </section>
+    <div class="vd-footer__grid">
+      <div class="vd-footer__brand">
+        <a class="vd-logo" href="index.html" aria-label="Victoria Diamonds"><span class="vd-logo__a">Victoria</span><span class="vd-logo__b">Diamonds</span></a>
+        <p class="vd-footer__tag" data-zh="卓越品質與永恆優雅的手工黃金珠寶。始於1987年的家族經營工作室。">Handcrafted gold jewelry of exceptional quality and timeless elegance. Family-owned atelier since 1987.</p>
+        <address>
+          <span data-zh="Victoria Diamonds（預約制）">Victoria Diamonds (By appointment)</span><br>
+          59 Leather Lane<br>
+          <span data-zh="倫敦 EC1N 7TJ，英國">London EC1N 7TJ, United Kingdom</span><br>
+          <a href="tel:+447594442577">+44 7594 442577</a><br>
+          <a href="mailto:general@victoria-diamonds.com">general@victoria-diamonds.com</a>
+        </address>
+      </div>
+      <nav class="vd-footer__col" aria-labelledby="vd-f1">
+        <h3 id="vd-f1" data-zh="選購">Shop</h3>
+        <a href="view-catalogue.html?type=Ring" data-zh="訂婚戒指">Engagement rings</a>
+        <a href="view-catalogue.html?type=Earring" data-zh="耳環">Earrings</a>
+        <a href="view-catalogue.html?type=Necklace" data-zh="項鏈">Necklaces</a>
+        <a href="view-catalogue.html?type=Bracelet" data-zh="手鏈">Bracelets</a>
+        <a href="mens-collection.html" data-zh="男士珠寶">Men’s jewellery</a>
+        <a href="view-catalogue.html" data-zh="所有系列">All collections</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f2">
+        <h3 id="vd-f2" data-zh="系列">Collections</h3>
+        <a href="daily-sparkle.html" data-zh="日常閃耀">Daily Sparkle</a>
+        <a href="high-note-collection.html" data-zh="高雅系列">High Note</a>
+        <a href="forever-bond.html" data-zh="永恆之約">Forever Bond</a>
+        <a href="aura-collection.html" data-zh="光華系列">Aura</a>
+        <a href="halo-collection.html" data-zh="光環戒指系列">Halo rings</a>
+        <a href="tennis-collection.html" data-zh="網球珠寶系列">Tennis</a>
+        <a href="silver-collection.html" data-zh="銀飾系列">Silver</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f3">
+        <h3 id="vd-f3" data-zh="客戶服務">Customer care</h3>
+        <a href="faq.html" data-zh="常見問題">FAQ</a>
+        <a href="jewellery-care.html" data-zh="珠寶保養">Jewellery care</a>
+        <a href="customisation-process.html" data-zh="珠寶訂製流程">Customisation process</a>
+        <a href="repairs-maintenance.html" data-zh="維修及保養">Repairs &amp; maintenance</a>
+        <a href="returns-policy.html" data-zh="退換及退款">Returns &amp; refunds</a>
+        <a href="T&C.pdf" target="_blank" rel="noopener" data-zh="條款及細則">Terms &amp; conditions</a>
+      </nav>
+      <nav class="vd-footer__col" aria-labelledby="vd-f4">
+        <h3 id="vd-f4" data-zh="認識我們">The atelier</h3>
+        <a href="our-story.html" data-zh="我們的故事">Our story</a>
+        <a href="our-guarantee.html" data-zh="我們的保證">Our guarantee</a>
+        <a href="journal.html" data-zh="網誌">Journal</a>
+        <a href="artist.html" data-zh="藝術家合作">Artist collaborations</a>
+        <a href="corporate-collaborations.html" data-zh="企業禮贈">Corporate gifts</a>
+        <a href="Catalogue.pdf" download="Victoria-Diamonds-Catalogue.pdf" data-zh="下載產品目錄">Download catalogue</a>
+        <a href="https://calendly.com/general-victoria-diamonds/30min" target="_blank" rel="noopener" data-zh="預約鑑賞">Book appointment</a>
+      </nav>
+    </div>
+    <div class="vd-footer__bottom">
+      <p data-zh="© 2026 維多利亞鑽石。">© 2026 Victoria Diamonds.</p>
+      <nav class="vd-footer__legal" aria-label="Legal">
+        <a href="privacy-policy.html" data-zh="私隱政策">Privacy policy</a>
+        <a href="cookie-policy.html" data-zh="Cookie 政策">Cookie policy</a>
+        <a href="returns-policy.html" data-zh="退換及退款">Returns &amp; refunds</a>
+      </nav>
+      <div class="vd-footer__social" aria-label="Social media">
+        <a href="https://www.instagram.com/victoriadiamondsco/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61590599627658" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-9h3l.45-3.5H13.5V7.3c0-1.02.28-1.71 1.74-1.71h1.86V2.46c-.32-.04-1.43-.14-2.72-.14-2.69 0-4.53 1.64-4.53 4.66V9.5H6V13h3.3v9h4.2Z"/></svg></a>
+        <a href="https://www.tiktok.com/@victoria.diamonds6" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14.5 2h2c.2 2 .9 3.2 2.3 4.1A6.5 6.5 0 0 0 22 7.3v2.4a8.4 8.4 0 0 1-4.2-1.2v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 1 .1v2.4a3.4 3.4 0 1 0 2.3 3.2V2Z"/></svg></a>
+        <a href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.2 2.3 4.3 4.5 4.7l1.3-1.1 1.6.8c-.2 1.2-1.1 1.8-2.3 1.7-3-.3-5.6-2.9-5.9-5.9-.1-1.1.5-2 1.6-2.2l.8 1.6z" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="vd-cookie" id="vd-cookie" role="region" aria-label="Cookies" aria-live="polite" hidden>
+  <p data-zh="我們使用必要 Cookie 確保網站正常運作，並使用可選 Cookie 改善瀏覽體驗。">We use essential cookies to keep the site working, and optional cookies to improve your browsing.</p>
+  <div class="vd-cookie__actions">
+    <button type="button" class="btn btn--light" data-consent="all" data-zh="全部接受">Accept all</button>
+    <button type="button" class="btn btn--ghost-light" data-consent="essential" data-zh="只接受必要">Essential only</button>
+    <a href="cookie-policy.html" data-zh="Cookie 設定">Cookie settings</a>
+  </div>
+</div>
+<a class="vd-contact-fab" href="https://wa.me/447594442577?text=Hi%20Victoria%20Diamonds!%20I%27d%20love%20to%20inquire%20about%20a%20jewelry%20piece.%20Could%20you%20please%20provide%20more%20details%3F" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-zh-label="透過 WhatsApp 聯絡我們">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.2 2.3 4.3 4.5 4.7l1.3-1.1 1.6.8c-.2 1.2-1.1 1.8-2.3 1.7-3-.3-5.6-2.9-5.9-5.9-.1-1.1.5-2 1.6-2.2l.8 1.6z" fill="currentColor" stroke="none"/></svg>
+</a>
+<!-- vd:footer:end -->
+<script src="shell.js?v=d37b1a48" defer></script>
 </body>
 </html>

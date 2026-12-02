@@ -23,35 +23,35 @@
       "name": "Classic Round Tennis Necklace",
       "shape": "Round",
       "setting": "Prong",
-      "image": "products/tennis_necklace_round_classic.png"
+      "image": "products/tennis_necklace_round_classic.webp"
     },
     {
       "id": "tennis_necklace_oval_riviere",
       "name": "Oval Riviere Tennis Necklace",
       "shape": "Oval",
       "setting": "Prong",
-      "image": "products/tennis_necklace_oval_riviere.png"
+      "image": "products/tennis_necklace_oval_riviere.webp"
     },
     {
       "id": "tennis_necklace_princess_line",
       "name": "Princess Line Tennis Necklace",
       "shape": "Princess",
       "setting": "Prong",
-      "image": "products/tennis_necklace_princess_line.png"
+      "image": "products/tennis_necklace_princess_line.webp"
     },
     {
       "id": "tennis_necklace_pear_lumiere",
       "name": "Pear Lumiere Tennis Necklace",
       "shape": "Pear",
       "setting": "Prong",
-      "image": "products/tennis_necklace_pear_lumiere.png"
+      "image": "products/tennis_necklace_pear_lumiere.webp"
     },
     {
       "id": "tennis_necklace_round_bezel",
       "name": "Round Bezel Tennis Necklace",
       "shape": "Round",
       "setting": "Bezel",
-      "image": "products/tennis_necklace_round_bezel.png"
+      "image": "products/tennis_necklace_round_bezel.webp"
     }
   ]
 }

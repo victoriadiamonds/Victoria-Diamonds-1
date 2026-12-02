@@ -9,4 +9,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/prepare-release.cjs
-      - run: git diff --exit-code -- _redirects _headers sitemap.xml
+      - run: git diff --exit-code -- vd.css '*.html' _redirects _headers sitemap.xml

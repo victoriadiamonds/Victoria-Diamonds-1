@@ -1,6 +1,6 @@
 [build]
   command = "node scripts/prepare-release.cjs"
-  publish = "."
+  publish = "dist"
 
 # The site already uses .html canonicals. Keep Netlify from rewriting those links.
 [build.processing.html]

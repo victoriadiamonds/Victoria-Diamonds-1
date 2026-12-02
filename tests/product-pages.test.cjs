@@ -32,7 +32,7 @@ test('Silver catalogue prices agree with server-owned fixed prices',()=>{
  }
 });
 test('product page scripts and inline scripts parse, local references exist',()=>{
- for(const file of ['product-registry.js','product-links.js','product-page.js','daily-checkout.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
+ for(const file of ['product-registry.js','product-page.js','daily-checkout.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
  const html=fs.readFileSync(path.join(root,'product.html'),'utf8');
  for(const [,ref]of html.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g))if(!ref.includes(':'))assert.ok(fs.existsSync(path.join(root,ref)),ref);
 });
