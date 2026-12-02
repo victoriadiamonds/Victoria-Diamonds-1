@@ -88,7 +88,7 @@
 .artist-intro h1{font-size:clamp(58px,6.7vw,94px);line-height:1.02;letter-spacing:-.035em}
 .artist-role{line-height:1.8;max-width:400px}
 .artist-hero-artwork{margin:0;min-width:0;background:var(--ivory-2);padding:26px}
-.artist-hero-artwork>a{display:block;background:var(--white)}
+.artist-hero-artwork>a{display:block;background:var(--paper)}
 .artist-hero-artwork img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:contain}
 .artist-hero-artwork figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:20px;font-size:10px;letter-spacing:.08em;line-height:1.7;color:var(--ink-2)}
 .artist-background{padding-block:48px}
@@ -119,5 +119,5 @@
 .artist-originals summary{cursor:pointer;min-height:44px}
 .artist-originals a{display:inline-block;padding:10px 0}
 .artist-gallery .artist-artwork{ border-radius:0}
-.artist-gallery .artist-artwork img{background:var(--ivory-2)}
+.artist-gallery .artist-artwork img{background:var(--well)}
 .artist-gallery-feature .artist-artwork img{width:100%;height:auto;max-height:760px;object-fit:contain}

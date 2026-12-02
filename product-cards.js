@@ -17,7 +17,9 @@
   const metal=product.metal||{gold:'18K Gold',platinum:'Platinum',silver:'Silver'}[product.preset?.metal];
   const centreRing=product.mode==='custom'&&product.category==='Ring'&&product.preset.diamonds.length&&!window.VDDesignRules?.isPerStone(product)&&!/band|eternity|alternating/i.test(product.name);
   const stones=product.haloDesign?t('Centre stone · ','主石 · ')+product.preset.diamonds[0].carat+' ct · '+t('Hidden halo design','隱藏光環設計'):product.preset?.diamondPriceOptions?t('Diamond size option · ','鑽石大小選項 · ')+product.preset.diamonds[0].carat+' ct':centreRing?t('Centre stone · 1.00 ct','主石 · 1.00 ct'):(window.VDDiamondCatalogue?.products[product.id]?.diamonds||product.preset?.diamonds)?.filter((d,i)=>!window.VDDesignRules.isAccent(product,i)).map(d=>`${d.carat} ct × ${d.qty}`).join(' · ')||window.VDDesignRules.publicDetails(product).filter(d=>['centreStone','totalKarat'].includes(d.key)).map(d=>d.value).join(' · ');
-  const detail=stones?stones+(product.category.startsWith('Earring')?t(' · per pair',' · 每對'):''):metal;
+  const noCentre=window.VDDesignRules?.hasNoCentre(product),total=noCentre?window.VDDesignRules.totalWeight(product):null;
+  const weight=noCentre?(total&&t('Total weight · ','總重量 · ')+total):stones;
+  const detail=weight?weight+(product.category.startsWith('Earring')?t(' · per pair',' · 每對'):''):metal;
   if(detail)copy.append(element('p','vd-card__meta',detail));
   if(product.preset?.pendantOnly)copy.append(element('p','vd-card__note',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
   const value=price(product),priced=value!==null&&!enquiry,amount=element('p','vd-card__price');

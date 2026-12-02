@@ -92,7 +92,7 @@ a:hover { text-decoration-color: var(--gold); }
 label { font-size: var(--fs-small); color: var(--ink-2); }
 input[type='text'], input[type='email'], input[type='tel'], input[type='search'], input[type='number'], input[type='password'], select, textarea {
   width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem;
-  background: var(--white); border: 1px solid var(--line-2); border-radius: var(--r);
+  background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--r);
   font-size: 1rem; line-height: 1.4; color: var(--ink);
   transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }

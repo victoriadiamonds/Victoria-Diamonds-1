@@ -4,16 +4,22 @@
    ========================================================================== */
 :root {
   /* Colour */
-  --ivory: #fbf8f3;        /* page background */
-  --ivory-2: #f3eee6;      /* alternate section background */
+  --ivory: #f5eee2;        /* page background: warm beige */
+  --ivory-2: #ebe0cd;      /* alternate section background: sand */
+  --well: #faf6ee;          /* very light beige behind jewellery images so stones sparkle */
+  --sand: #ddcfb6;         /* deeper beige bands and image wells */
+  --paper: #fbf7ee;        /* raised surfaces: inputs, cards, panels */
   --white: #ffffff;
   --ink: #1b1a18;          /* primary text, primary buttons */
   --ink-2: #4e4a44;        /* secondary text (9:1 on ivory) */
-  --ink-3: #6b665d;        /* tertiary text (5.3:1 on ivory) */
-  --line: #e4ddd1;         /* hairlines */
-  --line-2: #cdc3b1;       /* stronger hairlines, input borders */
+  --ink-3: #625d54;        /* tertiary text (5.2:1 on ivory-2) */
+  --line: #dacdb6;         /* hairlines */
+  --line-2: #bfae91;       /* stronger hairlines, input borders */
   --gold: #a88532;         /* accent rules and active states */
-  --gold-ink: #77591a;     /* accent used for text (6.2:1 on ivory) */
+  --whatsapp: #1d7a46;      /* contact button */
+  --whatsapp-dark: #16603a;
+  --white: #ffffff;
+  --gold-ink: #6e5116;     /* accent used for text (5:1 on ivory-2) */
   --danger: #9b2c2c;
   --ok: #2f6b4a;
   --scrim: rgba(27, 26, 24, 0.52);

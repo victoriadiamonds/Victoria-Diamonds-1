@@ -44,8 +44,8 @@
 .care-guide .info-section { max-width: none; }
 .care-guide .info-section ol { max-width: 68ch; }
 .care-download { margin-top: var(--s-5); }
-.care-setting-image { display: block; width: 100%; max-width: 32rem; height: 15rem; margin: var(--s-4) 0 var(--s-5); object-fit: contain; background: var(--ivory-2); mix-blend-mode: multiply; }
-.certificate-page .page-hero__media { background: var(--white); }
+.care-setting-image { display: block; width: 100%; max-width: 32rem; height: 15rem; margin: var(--s-4) 0 var(--s-5); object-fit: contain; background: var(--well); mix-blend-mode: multiply; }
+.certificate-page .page-hero__media { background: var(--paper); }
 .certificate-page .page-hero__media img { object-fit: contain; mix-blend-mode: normal; }
 
 /* ---------- Legal pages ---------- */

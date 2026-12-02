@@ -14,7 +14,7 @@ test('every page shares one header and one footer, identical to the partials', (
 });
 
 test('pages load the single design-system stylesheet and no retired layers', () => {
-  const allowed = new Set(['vd.css', 'atelier-feedback.css']);
+  const allowed = new Set(['vd.css', 'atelier-feedback.css', 'customisation-process.css']);
   for (const page of pages) {
     const html = read(page);
     const sheets = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map(m => path.basename(m[0].match(/href="([^"?]+)/)[1]));

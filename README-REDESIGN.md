@@ -48,7 +48,7 @@ Scope: design, layout and structure only. **All copy and claims were left untouc
 - **All pieces** (`view-catalogue.html`, `catalogue-page.js`): one filterable grid built from the product registry. Filters are type, collection, price, search and sort, stored in the URL (`?type=&collection=&q=&max=`).
 - **Collections**: every collection page uses `.page-hero`, `#collectionHost` and `.collection-note`. This includes prism, white diamond, aura and the other collection pages.
 - **Product page** (`product.html`, `product-page.js`): moved to the shell. Breadcrumbs no longer contain literal slashes. The page reloads on language change.
-- **Customisation process**: replaced the Tailwind / three.js page with a static 8-step timeline.
+- **Customisation process**: restored the original interactive eight-stage dial with the 3D jeweller's loupe (`customisation-process.js`, `three.min.js`), inside the new header, footer and colours. The Tailwind runtime is gone: the utility classes it generated are baked into a scoped `customisation-process.css`. The loupe shows a single oval diamond; the cut-comparison controls were removed. The language follows the site toggle.
 - **Content pages**: info, legal, journal and FAQ pages, plus corporate and newsletter, are migrated to the shell and `content.css`.
 - **`404.html`** added.
 - **Product cards** (`product-cards.js`): `a.vd-card` with image, name, meta and "From £…". They open in the same tab.
