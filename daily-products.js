@@ -28,7 +28,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_aurelia-studio-20261027-960.webp"
@@ -46,7 +46,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_elara-studio-20261027-960.webp"
@@ -64,7 +64,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_raya-studio-20261027-960.webp"
@@ -82,7 +82,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_gianna-studio-20261027-960.webp"
@@ -100,7 +100,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_mirabelle-studio-20261027-960.webp"
@@ -118,7 +118,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_nova-studio-20261027-960.webp"
@@ -136,7 +136,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_solitaire-studio-20261027-960.webp"
@@ -154,7 +154,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_diamond_dust-studio-20261027-960.webp"
@@ -172,7 +172,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_solenne-studio-20261027-960.webp"
@@ -218,7 +218,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1467,
+      "price": 1760.4,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_timeless-studio-20261027-960.webp"
@@ -241,7 +241,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1751,
+      "price": 2101.2,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_princess-studio-20261027-960.webp"
@@ -259,7 +259,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_aurelle-studio-20261027-960.webp"
@@ -277,7 +277,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1516,
+      "price": 1819.2,
       "designFee": 0,
       "thumbnail": "products/ds_m_eternity-studio-20261027-960.webp"
     },
@@ -294,7 +294,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_m_splendor-studio-20261027-960.webp"
@@ -312,7 +312,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_cascade-studio-20261027-960.webp"
@@ -330,7 +330,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1375,
+      "price": 1650,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_nocturne-studio-20261027-960.webp"
@@ -348,7 +348,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1950,
+      "price": 2610,
       "designFee": 0,
       "thumbnail": "products/ds_l_luvia-studio-chain.webp",
       "pendantOnly": true
@@ -366,7 +366,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 2575,
+      "price": 3360,
       "designFee": 0,
       "thumbnail": "products/ds_l_virelle-studio-chain.webp",
       "pendantOnly": true
@@ -389,7 +389,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 2101,
+      "price": 2791.2,
       "designFee": 0,
       "thumbnail": "products/ds_l_serenity-studio-chain.webp",
       "pendantOnly": true
@@ -452,7 +452,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 2101,
+      "price": 2791.2,
       "designFee": 0,
       "thumbnail": "products/ds_m_aurora-studio-chain.webp",
       "pendantOnly": true
@@ -519,7 +519,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1625,
+      "price": 1950,
       "designFee": 0,
       "thumbnail": "products/ds_s_fiora-studio-20261027-960.webp",
       "lockDiamonds": true,
@@ -538,7 +538,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1625,
+      "price": 1950,
       "designFee": 0,
       "thumbnail": "products/ds_s_martini-studio-20261027-960.webp"
     },
@@ -580,7 +580,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": "premium",
-      "price": 5220,
+      "price": 6264,
       "designFee": 0,
       "thumbnail": "products/ds_m_solenne_bracelet-studio-20261027-960.webp",
       "lockBraceletTier": true,
@@ -605,7 +605,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": "premium",
-      "price": 5520,
+      "price": 6624,
       "designFee": 0,
       "thumbnail": "products/ds_m_liora_bracelet-studio-20261027-960.webp",
       "lockBraceletTier": true,
@@ -630,7 +630,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": "premium",
-      "price": 4920,
+      "price": 5904,
       "designFee": 0,
       "thumbnail": "products/ds_m_celeste_bracelet-studio-20261027-960.webp",
       "lockBraceletTier": true,

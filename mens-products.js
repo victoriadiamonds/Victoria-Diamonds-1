@@ -31,7 +31,7 @@ window.MensProducts = {
           "qty": 5
         }
       ],
-      "price": 1575,
+      "price": 1890,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_atlas_band-960.webp"
@@ -52,7 +52,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 825,
+      "price": 990,
       "needsReview": true,
       "needsStoneSelection": false,
       "designFee": 0,
@@ -74,7 +74,7 @@ window.MensProducts = {
           "qty": 3
         }
       ],
-      "price": 1575,
+      "price": 1890,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_sentinel_band-960.webp"
@@ -95,7 +95,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 1375,
+      "price": 1650,
       "needsReview": true,
       "needsStoneSelection": false,
       "designFee": 0,
@@ -122,7 +122,7 @@ window.MensProducts = {
           "qty": 2
         }
       ],
-      "price": 1613,
+      "price": 1935.6,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_current_band-960.webp"
@@ -143,7 +143,7 @@ window.MensProducts = {
           "qty": 13
         }
       ],
-      "price": 3075,
+      "price": 3690,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_regent_band-960.webp"
@@ -164,7 +164,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 1375,
+      "price": 1650,
       "needsReview": true,
       "needsStoneSelection": false,
       "designFee": 0,
@@ -186,7 +186,7 @@ window.MensProducts = {
           "qty": 3
         }
       ],
-      "price": 1875,
+      "price": 2250,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_citadel_band-960.webp"
@@ -207,7 +207,7 @@ window.MensProducts = {
           "qty": 3
         }
       ],
-      "price": 1575,
+      "price": 1890,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_axis_band-960.webp"
@@ -233,7 +233,7 @@ window.MensProducts = {
           "qty": 2
         }
       ],
-      "price": 1751,
+      "price": 2101.2,
       "needsReview": true,
       "needsStoneSelection": false,
       "designFee": 0,
@@ -257,7 +257,7 @@ window.MensProducts = {
       ],
       "braceletMetalTier": "premium",
       "minBraceletTier": "premium",
-      "price": 5220,
+      "price": 6264,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_apex_tennis_bracelet-960.webp",
@@ -288,7 +288,7 @@ window.MensProducts = {
       ],
       "braceletMetalTier": "supreme",
       "minBraceletTier": "supreme",
-      "price": 6732,
+      "price": 8078.4,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_pillar_tennis_bracelet-960.webp",
@@ -319,7 +319,7 @@ window.MensProducts = {
       ],
       "braceletMetalTier": "supreme",
       "minBraceletTier": "supreme",
-      "price": 6732,
+      "price": 8078.4,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_anchor_link_bracelet-960.webp",
@@ -350,7 +350,7 @@ window.MensProducts = {
       ],
       "braceletMetalTier": "supreme",
       "minBraceletTier": "supreme",
-      "price": 6732,
+      "price": 8078.4,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_vanguard_cuff-960.webp",
@@ -381,7 +381,7 @@ window.MensProducts = {
       ],
       "braceletMetalTier": "supreme",
       "minBraceletTier": "supreme",
-      "price": 6732,
+      "price": 8078.4,
       "needsReview": true,
       "designFee": 0,
       "thumbnail": "products/mens_foundry_link_bracelet-960.webp",
@@ -410,7 +410,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 1625,
+      "price": 2760,
       "needsReview": true,
       "details": [
         {
@@ -437,7 +437,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 1975,
+      "price": 3180,
       "needsReview": true,
       "details": [
         {
@@ -464,7 +464,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 1375,
+      "price": 2460,
       "needsReview": true,
       "details": [
         {
@@ -491,7 +491,7 @@ window.MensProducts = {
           "qty": 1
         }
       ],
-      "price": 1375,
+      "price": 2460,
       "needsReview": true,
       "details": [
         {
@@ -518,7 +518,7 @@ window.MensProducts = {
           "qty": 3
         }
       ],
-      "price": 1875,
+      "price": 3060,
       "needsReview": true,
       "details": [
         {

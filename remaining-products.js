@@ -33,7 +33,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_m_stellar-studio-20261028-960.webp"
     },
@@ -55,7 +55,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_m_elegance-studio-20261028-960.webp"
     },
@@ -77,7 +77,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": true,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_m_lumiere_eternity-studio-20261028-960.webp"
     },
@@ -104,7 +104,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1515,
+      "price": 1818,
       "designFee": 0,
       "thumbnail": "products/fb_m_endless-studio-20261028-960.webp"
     },
@@ -131,7 +131,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 2175,
+      "price": 2610,
       "designFee": 0,
       "thumbnail": "products/fb_m_luminous-studio-20261028-960.webp"
     },
@@ -163,7 +163,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 2955,
+      "price": 3546,
       "designFee": 0,
       "thumbnail": "products/fb_m_everlasting-studio-20261028-960.webp"
     },
@@ -185,7 +185,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_m_knot-studio-20261028-960.webp"
     },
@@ -212,7 +212,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1935,
+      "price": 2322,
       "designFee": 0,
       "thumbnail": "products/fb_m_eternal_connection-studio-20261028-960.webp"
     },
@@ -234,7 +234,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_s_eternal_promise-studio-20261028-960.webp"
     },
@@ -266,7 +266,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1955,
+      "price": 2346,
       "designFee": 0,
       "thumbnail": "products/fb_s_moment_to_shine-studio-20261028-960.webp"
     },
@@ -298,7 +298,7 @@ window.RemainingProducts = {
       "soldAsSet": true,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 8733,
+      "price": 10479.6,
       "designFee": 0,
       "thumbnail": "products/fb_s_unbreakable_hearts-studio-20261028-960.webp",
       "stackingSetMultiplier": 3
@@ -326,7 +326,7 @@ window.RemainingProducts = {
       "soldAsSet": true,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 8625,
+      "price": 10350,
       "designFee": 0,
       "thumbnail": "products/fb_s_bound_by_destiny-studio-20261028-960.webp",
       "stackingSetMultiplier": 3
@@ -354,7 +354,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1965,
+      "price": 2358,
       "designFee": 0,
       "thumbnail": "products/fb_l_ethereal_halo-studio-20261028-960.webp"
     },
@@ -376,7 +376,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_s_amour_eternel-studio-20261028-960.webp"
     },
@@ -398,7 +398,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1825,
+      "price": 2190,
       "designFee": 0,
       "thumbnail": "products/fb_l_celestial_embrace-studio-20261028-960.webp"
     },
@@ -425,7 +425,7 @@ window.RemainingProducts = {
       "soldAsSet": true,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1515,
+      "price": 1818,
       "designFee": 0,
       "thumbnail": "products/fb_m_destiny_couple-studio-20261028-960.webp"
     },
@@ -447,7 +447,7 @@ window.RemainingProducts = {
       "soldAsSet": true,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_m_eternal_harmony-studio-20261028-960.webp"
     },
@@ -469,7 +469,7 @@ window.RemainingProducts = {
       "soldAsSet": true,
       "needsStoneSelection": true,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_s_wedding_bands-studio-20261028-960.webp"
     },
@@ -491,7 +491,7 @@ window.RemainingProducts = {
       "soldAsSet": true,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/fb_l_eternal_promise_set-studio-20261028-960.webp"
     },
@@ -513,7 +513,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1825,
+      "price": 2190,
       "designFee": 0,
       "thumbnail": "products/fb_m_elysian-studio-20261028-960.webp"
     },
@@ -535,7 +535,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": true,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_curved_chevron_pave_band-960.webp"
     },
@@ -557,7 +557,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_cushion_bypass_swirl-960.webp"
     },
@@ -579,7 +579,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_marquise_bypass_pave-960.webp"
     },
@@ -606,7 +606,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1675,
+      "price": 2010,
       "designFee": 0,
       "thumbnail": "products/sl_r_marquise_crown_cluster-960-detail-restored.webp"
     },
@@ -628,7 +628,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_marquise_halo_infinity_twist-960.webp"
     },
@@ -655,7 +655,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1675,
+      "price": 2010,
       "designFee": 0,
       "thumbnail": "products/sl_r_marquise_pear_three_stone-960.webp"
     },
@@ -677,7 +677,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": true,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_marquise_round_alternating_band-960.webp"
     },
@@ -699,7 +699,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_oval_east_west_solitaire-960.webp"
     },
@@ -721,7 +721,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_oval_halo_pave-960.webp"
     },
@@ -743,7 +743,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_oval_halo_twist_petite-studio-20261027-960.webp"
     },
@@ -765,7 +765,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_pear_solitaire_chevron-960.webp"
     },
@@ -787,7 +787,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_pear_solitaire_tapered-960-detail-restored.webp"
     },
@@ -809,7 +809,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_round_nature_vine-960.webp"
     },
@@ -831,7 +831,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1375,
+      "price": 1650,
       "designFee": 0,
       "thumbnail": "products/sl_r_round_vintage_milgrain-960.webp"
     },
@@ -858,7 +858,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1675,
+      "price": 2010,
       "designFee": 0,
       "thumbnail": "products/sl_r_three_stone_round_classic_ii-960.webp"
     },
@@ -885,7 +885,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 1675,
+      "price": 2010,
       "designFee": 0,
       "thumbnail": "products/sl_r_three_stone_round_classic-960.webp"
     },
@@ -907,7 +907,7 @@ window.RemainingProducts = {
       "soldAsSet": false,
       "needsStoneSelection": false,
       "needsReview": true,
-      "price": 4720,
+      "price": 5664,
       "designFee": 0,
       "thumbnail": "products/sl_b_diamond_paperclip_link_bracelet-960.webp",
       "lockBraceletTier": true,
@@ -978,7 +978,7 @@ window.RemainingProducts = {
       ],
       "braceletMetalTier": "premium",
       "needsReview": true,
-      "price": 4920,
+      "price": 5904,
       "designFee": 0,
       "thumbnail": "products/ow_l_marquise_round_alternating_tennis-studio-20261028-960.webp",
       "lockBraceletTier": true,
@@ -1011,7 +1011,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1215,
+    "price": 1458,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1038,7 +1038,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1215,
+    "price": 1458,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1070,7 +1070,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1715,
+    "price": 2868,
     "designFee": 0,
     "needsStoneSelection": false
   },
@@ -1096,7 +1096,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1555,
+    "price": 2676,
     "designFee": 0,
     "needsStoneSelection": false
   },
@@ -1117,7 +1117,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1975,
+    "price": 3180,
     "designFee": 0,
     "needsStoneSelection": false
   },
@@ -1148,7 +1148,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1615,
+    "price": 2748,
     "designFee": 0,
     "needsStoneSelection": false
   },
@@ -1169,7 +1169,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": false,
-    "price": 1375,
+    "price": 2460,
     "designFee": 0,
     "needsStoneSelection": false
   },
@@ -1195,7 +1195,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": true,
-    "price": 2305,
+    "price": 2766,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true
@@ -1222,7 +1222,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": true,
-    "price": 2225,
+    "price": 2670,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true
@@ -1244,7 +1244,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": true,
-    "price": 2125,
+    "price": 2550,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true
@@ -1276,7 +1276,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": true,
-    "price": 2105,
+    "price": 2526,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true
@@ -1298,7 +1298,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "essential",
     "soldAsPair": true,
-    "price": 1425,
+    "price": 1710,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true
@@ -1325,7 +1325,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "supreme",
     "soldAsPair": false,
-    "price": 5882,
+    "price": 7058.4,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1353,7 +1353,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "premium",
     "soldAsPair": false,
-    "price": 4020,
+    "price": 4824,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1381,7 +1381,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "supreme",
     "soldAsPair": false,
-    "price": 5882,
+    "price": 7058.4,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1409,7 +1409,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "supreme",
     "soldAsPair": false,
-    "price": 5882,
+    "price": 7058.4,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1437,7 +1437,7 @@ window.RemainingProducts.products.push(...[
     ],
     "braceletMetalTier": "premium",
     "soldAsPair": false,
-    "price": 4020,
+    "price": 4824,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockDiamonds": true,
@@ -1473,7 +1473,7 @@ window.RemainingProducts.products.push(...[
     },
     "needsStoneSelection": false,
     "designFee": 0,
-    "price": 5520
+    "price": 6624
   },
   {
     "id": "tennis_princess_line",
@@ -1501,7 +1501,7 @@ window.RemainingProducts.products.push(...[
     },
     "needsStoneSelection": false,
     "designFee": 0,
-    "price": 5520
+    "price": 6624
   },
   {
     "id": "tennis_cushion_lumiere",
@@ -1529,7 +1529,7 @@ window.RemainingProducts.products.push(...[
     },
     "needsStoneSelection": false,
     "designFee": 0,
-    "price": 5520
+    "price": 6624
   },
   {
     "id": "tennis_asscher_avenue",
@@ -1557,7 +1557,7 @@ window.RemainingProducts.products.push(...[
     },
     "needsStoneSelection": false,
     "designFee": 0,
-    "price": 5520
+    "price": 6624
   },
   {
     "id": "tennis_round_bezel",
@@ -1585,7 +1585,7 @@ window.RemainingProducts.products.push(...[
     },
     "needsStoneSelection": false,
     "designFee": 0,
-    "price": 5520
+    "price": 6624
   }
 ]);
 
@@ -1614,7 +1614,7 @@ window.RemainingProducts.products.push(...[
     "defaultMetal": "gold",
     "defaultKarat": 18,
     "braceletMetalTier": "essential",
-    "price": 1900,
+    "price": 2280,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockStoneCounts": true,
@@ -1649,7 +1649,7 @@ window.RemainingProducts.products.push(...[
     "defaultMetal": "gold",
     "defaultKarat": 18,
     "braceletMetalTier": "essential",
-    "price": 1950,
+    "price": 2340,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockStoneCounts": true,
@@ -1684,7 +1684,7 @@ window.RemainingProducts.products.push(...[
     "defaultMetal": "gold",
     "defaultKarat": 18,
     "braceletMetalTier": "essential",
-    "price": 2000,
+    "price": 2400,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockStoneCounts": true,
@@ -1719,7 +1719,7 @@ window.RemainingProducts.products.push(...[
     "defaultMetal": "gold",
     "defaultKarat": 18,
     "braceletMetalTier": "essential",
-    "price": 1900,
+    "price": 2280,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockStoneCounts": true,
@@ -1754,7 +1754,7 @@ window.RemainingProducts.products.push(...[
     "defaultMetal": "gold",
     "defaultKarat": 18,
     "braceletMetalTier": "essential",
-    "price": 1925,
+    "price": 2310,
     "designFee": 0,
     "needsStoneSelection": false,
     "lockStoneCounts": true,
@@ -1772,8 +1772,8 @@ window.RemainingProducts.products.push(...[
 (()=>{const options={"ow_l_lumina":{"stoneCount":24,"prices":{"0.05":300.0,"0.10":552,"0.20":1500,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"ow_l_arabella":{"stoneCount":24,"prices":{"0.05":300.0,"0.10":552,"0.20":1500,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"ow_l_classic_round_tennis_gold":{"stoneCount":12,"prices":{"0.05":150.0,"0.10":276,"0.20":750,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"ow_l_emerald_cut_tennis":{"stoneCount":12,"prices":{"0.05":150.0,"0.10":276,"0.20":750,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"ow_l_marquise_round_alternating_tennis":{"stoneCount":24,"prices":{"0.05":300.0,"0.10":552,"0.20":1500,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"ow_l_pear_cut_tennis_gold":{"stoneCount":12,"prices":{"0.05":150.0,"0.10":276,"0.20":750,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"mens_apex_tennis_bracelet":{"stoneCount":29,"prices":{"0.05":362.5,"0.10":667,"0.20":1812.5,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"mens_pillar_tennis_bracelet":{"stoneCount":29,"prices":{"0.05":362.5,"0.10":667,"0.20":1812.5,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"tennis_oval_riviere":{"stoneCount":48,"prices":{"0.05":600.0,"0.10":1104,"0.20":3000}},"tennis_princess_line":{"stoneCount":48,"prices":{"0.05":600.0,"0.10":1104,"0.20":3000,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"tennis_cushion_lumiere":{"stoneCount":48,"prices":{"0.05":600.0,"0.10":1104,"0.20":3000,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"tennis_asscher_avenue":{"stoneCount":48,"prices":{"0.05":600.0,"0.10":1104,"0.20":3000,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}},"tennis_round_bezel":{"stoneCount":48,"prices":{"0.05":600.0,"0.10":1104,"0.20":3000,"0.25":2200,"0.50":2400,"0.75":2700,"1.00":3000}}};for(const p of window.RemainingProducts.products){const option=options[p.id];if(option){p.stoneCount=option.stoneCount;p.diamondPriceOptions=option.prices;}}})();
 
 // Approved tennis necklace designs.
-window.RemainingProducts.products.push(...[{"id":"tennis_necklace_round_classic","name":"Classic Round Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_round_classic.png","thumbnail":"products/tennis_necklace_round_classic.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Round","price":12263.4,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_oval_riviere","name":"Oval Riviere Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_oval_riviere.png","thumbnail":"products/tennis_necklace_oval_riviere.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Oval","price":10219.5,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_princess_line","name":"Princess Line Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_princess_line.png","thumbnail":"products/tennis_necklace_princess_line.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Princess","price":10219.5,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_pear_lumiere","name":"Pear Lumiere Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_pear_lumiere.png","thumbnail":"products/tennis_necklace_pear_lumiere.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Pear","price":10219.5,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_round_bezel","name":"Round Bezel Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_round_bezel.png","thumbnail":"products/tennis_necklace_round_bezel.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Round","price":10219.5,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}}]);
+window.RemainingProducts.products.push(...[{"id":"tennis_necklace_round_classic","name":"Classic Round Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_round_classic.png","thumbnail":"products/tennis_necklace_round_classic.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Round","price":12263.4,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_oval_riviere","name":"Oval Riviere Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_oval_riviere.png","thumbnail":"products/tennis_necklace_oval_riviere.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Oval","price":12263.4,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_princess_line","name":"Princess Line Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_princess_line.png","thumbnail":"products/tennis_necklace_princess_line.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Princess","price":12263.4,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_pear_lumiere","name":"Pear Lumiere Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_pear_lumiere.png","thumbnail":"products/tennis_necklace_pear_lumiere.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Pear","price":12263.4,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}},{"id":"tennis_necklace_round_bezel","name":"Round Bezel Tennis Necklace","type":"necklace","collection":"tennis","route":"tennis","image":"products/tennis_necklace_round_bezel.png","thumbnail":"products/tennis_necklace_round_bezel.png","defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"supreme","minBraceletTier":"supreme","lockBraceletTier":true,"necklaceLengths":[16,18,20],"stoneCount":99,"diamondShape":"Round","price":12263.4,"diamonds":[{"quality":"select","carat":"0.20","qty":1}],"diamondPriceOptions":{"0.05":1900,"0.10":2852,"0.15":3850,"0.20":6187.5}}]);
 
-window.RemainingProducts.products.push(...[{"id":"aura_laurel_diamond_band","name":"Laurel Diamond Band","type":"ring","collection":"singleLady","route":"aura","image":"products/aura_laurel_diamond_band.png","thumbnail":"products/aura_laurel_diamond_band.png","price":1575,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":5}]},{"id":"aura_pear_and_round_bypass_ring","name":"Pear and Round Bypass Ring","type":"ring","collection":"singleLady","route":"aura","image":"products/aura_pear_and_round_bypass_ring.png","thumbnail":"products/aura_pear_and_round_bypass_ring.png","price":1525,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"1.00","qty":1},{"quality":"select","carat":"0.50","qty":1}]},{"id":"aura_ribbon_diamond_ring","name":"Ribbon Diamond Ring","type":"ring","collection":"singleLady","route":"aura","image":"products/aura_ribbon_diamond_ring.png","thumbnail":"products/aura_ribbon_diamond_ring.png","price":1455,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_bow_pendant","name":"Diamond Bow Pendant","type":"pendant","collection":"singleLady","route":"aura","image":"products/aura_diamond_bow_pendant.png","thumbnail":"products/aura_diamond_bow_pendant.png","price":1455,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_leaf_circle_pendant","name":"Diamond Leaf Circle Pendant","type":"pendant","collection":"singleLady","route":"aura","image":"products/aura_diamond_leaf_circle_pendant.png","thumbnail":"products/aura_diamond_leaf_circle_pendant.png","price":1575,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":5}]},{"id":"aura_diamond_bow_stud_earrings","name":"Diamond Bow Stud Earrings","type":"earring","collection":"singleLady","route":"aura","image":"products/aura_diamond_bow_stud_earrings.png","thumbnail":"products/aura_diamond_bow_stud_earrings.png","price":1425,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"0.50","qty":2}]},{"id":"aura_pear_diamond_drop_earrings","name":"Pear Diamond Drop Earrings","type":"earring","collection":"singleLady","route":"aura","image":"products/aura_pear_diamond_drop_earrings.png","thumbnail":"products/aura_pear_diamond_drop_earrings.png","price":1805,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"1.00","qty":2},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_ribbon_bracelet","name":"Diamond Ribbon Bracelet","type":"bracelet","collection":"singleLady","route":"aura","image":"products/aura_diamond_ribbon_bracelet.png","thumbnail":"products/aura_diamond_ribbon_bracelet.png","price":1455,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_star_station_bracelet","name":"Diamond Star Station Bracelet","type":"bracelet","collection":"singleLady","route":"aura","image":"products/aura_diamond_star_station_bracelet.png","thumbnail":"products/aura_diamond_star_station_bracelet.png","price":1575,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":5}]},{"id":"christmas_solstice_crown_ring","name":"Solstice Crown Ring","type":"ring","collection":"christmas","route":"christmas","image":"products/christmas_solstice_crown_ring.png","thumbnail":"products/christmas_solstice_crown_ring.png","price":1673,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.75","qty":1},{"quality":"select","carat":"0.25","qty":4}]},{"id":"christmas_noelle_star_pendant","name":"Noelle Star Pendant","type":"pendant","collection":"christmas","route":"christmas","image":"products/christmas_noelle_star_pendant.png","thumbnail":"products/christmas_noelle_star_pendant.png","price":1275,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1}]},{"id":"christmas_noelle_wreath_drop_earrings","name":"Noelle Wreath Drop Earrings","type":"earring","collection":"christmas","route":"christmas","image":"products/christmas_noelle_wreath_drop_earrings.png","thumbnail":"products/christmas_noelle_wreath_drop_earrings.png","price":2205,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"0.25","qty":12}]},{"id":"christmas_winter_snowflake_earrings","name":"Winter Snowflake Earrings","type":"earring","collection":"christmas","route":"christmas","image":"products/christmas_winter_snowflake_earrings.png","thumbnail":"products/christmas_winter_snowflake_earrings.png","price":2505,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"0.50","qty":2},{"quality":"select","carat":"0.25","qty":12}]},{"id":"christmas_solstice_diamond_line_bracelet","name":"Solstice Diamond Line Bracelet","type":"bracelet","collection":"christmas","route":"christmas","image":"products/christmas_solstice_diamond_line_bracelet.png","thumbnail":"products/christmas_solstice_diamond_line_bracelet.png","price":4275,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":35}]},{"id":"christmas_winter_wreath_bracelet","name":"Winter Wreath Bracelet","type":"bracelet","collection":"christmas","route":"christmas","image":"products/christmas_winter_wreath_bracelet.png","thumbnail":"products/christmas_winter_wreath_bracelet.png","price":1665,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":6}]}]);
+window.RemainingProducts.products.push(...[{"id":"aura_laurel_diamond_band","name":"Laurel Diamond Band","type":"ring","collection":"singleLady","route":"aura","image":"products/aura_laurel_diamond_band.png","thumbnail":"products/aura_laurel_diamond_band.png","price":1890,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":5}]},{"id":"aura_pear_and_round_bypass_ring","name":"Pear and Round Bypass Ring","type":"ring","collection":"singleLady","route":"aura","image":"products/aura_pear_and_round_bypass_ring.png","thumbnail":"products/aura_pear_and_round_bypass_ring.png","price":1830,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"1.00","qty":1},{"quality":"select","carat":"0.50","qty":1}]},{"id":"aura_ribbon_diamond_ring","name":"Ribbon Diamond Ring","type":"ring","collection":"singleLady","route":"aura","image":"products/aura_ribbon_diamond_ring.png","thumbnail":"products/aura_ribbon_diamond_ring.png","price":1746,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_bow_pendant","name":"Diamond Bow Pendant","type":"pendant","collection":"singleLady","route":"aura","image":"products/aura_diamond_bow_pendant.png","thumbnail":"products/aura_diamond_bow_pendant.png","price":2556,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_leaf_circle_pendant","name":"Diamond Leaf Circle Pendant","type":"pendant","collection":"singleLady","route":"aura","image":"products/aura_diamond_leaf_circle_pendant.png","thumbnail":"products/aura_diamond_leaf_circle_pendant.png","price":2700,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":5}]},{"id":"aura_diamond_bow_stud_earrings","name":"Diamond Bow Stud Earrings","type":"earring","collection":"singleLady","route":"aura","image":"products/aura_diamond_bow_stud_earrings.png","thumbnail":"products/aura_diamond_bow_stud_earrings.png","price":1710,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"0.50","qty":2}]},{"id":"aura_pear_diamond_drop_earrings","name":"Pear Diamond Drop Earrings","type":"earring","collection":"singleLady","route":"aura","image":"products/aura_pear_diamond_drop_earrings.png","thumbnail":"products/aura_pear_diamond_drop_earrings.png","price":2166,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"1.00","qty":2},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_ribbon_bracelet","name":"Diamond Ribbon Bracelet","type":"bracelet","collection":"singleLady","route":"aura","image":"products/aura_diamond_ribbon_bracelet.png","thumbnail":"products/aura_diamond_ribbon_bracelet.png","price":1746,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1},{"quality":"select","carat":"0.25","qty":2}]},{"id":"aura_diamond_star_station_bracelet","name":"Diamond Star Station Bracelet","type":"bracelet","collection":"singleLady","route":"aura","image":"products/aura_diamond_star_station_bracelet.png","thumbnail":"products/aura_diamond_star_station_bracelet.png","price":1890,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":5}]},{"id":"christmas_solstice_crown_ring","name":"Solstice Crown Ring","type":"ring","collection":"christmas","route":"christmas","image":"products/christmas_solstice_crown_ring.png","thumbnail":"products/christmas_solstice_crown_ring.png","price":2007.6,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.75","qty":1},{"quality":"select","carat":"0.25","qty":4}]},{"id":"christmas_noelle_star_pendant","name":"Noelle Star Pendant","type":"pendant","collection":"christmas","route":"christmas","image":"products/christmas_noelle_star_pendant.png","thumbnail":"products/christmas_noelle_star_pendant.png","price":2340,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.50","qty":1}]},{"id":"christmas_noelle_wreath_drop_earrings","name":"Noelle Wreath Drop Earrings","type":"earring","collection":"christmas","route":"christmas","image":"products/christmas_noelle_wreath_drop_earrings.png","thumbnail":"products/christmas_noelle_wreath_drop_earrings.png","price":2646,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"0.25","qty":12}]},{"id":"christmas_winter_snowflake_earrings","name":"Winter Snowflake Earrings","type":"earring","collection":"christmas","route":"christmas","image":"products/christmas_winter_snowflake_earrings.png","thumbnail":"products/christmas_winter_snowflake_earrings.png","price":3006,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":true,"diamonds":[{"quality":"select","carat":"0.50","qty":2},{"quality":"select","carat":"0.25","qty":12}]},{"id":"christmas_solstice_diamond_line_bracelet","name":"Solstice Diamond Line Bracelet","type":"bracelet","collection":"christmas","route":"christmas","image":"products/christmas_solstice_diamond_line_bracelet.png","thumbnail":"products/christmas_solstice_diamond_line_bracelet.png","price":5130,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":35}]},{"id":"christmas_winter_wreath_bracelet","name":"Winter Wreath Bracelet","type":"bracelet","collection":"christmas","route":"christmas","image":"products/christmas_winter_wreath_bracelet.png","thumbnail":"products/christmas_winter_wreath_bracelet.png","price":1998,"defaultMetal":"gold","defaultKarat":18,"braceletMetalTier":"essential","minBraceletTier":"essential","lockBraceletTier":true,"lockDiamonds":true,"soldAsPair":false,"diamonds":[{"quality":"select","carat":"0.25","qty":6}]}]);
 
-window.RemainingProducts.products.push(...[{"id": "prism_aurelle_ring", "name": "Aurelle Colour Solitaire Ring", "type": "ring", "collection": "prism", "route": "prism", "image": "products/prism_aurelle_ring-pink-front.webp", "thumbnail": "products/prism_aurelle_ring-pink-front.webp", "price": 1665.0, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}, {"id": "prism_orbe_ring", "name": "Orbe Colour Bezel Ring", "type": "ring", "collection": "prism", "route": "prism", "image": "products/prism_orbe_ring-pink-front.webp", "thumbnail": "products/prism_orbe_ring-pink-front.webp", "price": 1665.0, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}, {"id": "prism_lien_bracelet", "name": "Lien Colour Solitaire Bracelet", "type": "bracelet", "collection": "prism", "route": "prism", "image": "products/prism_lien_bracelet-pink-front.webp", "thumbnail": "products/prism_lien_bracelet-pink-front.webp", "price": 1665.0, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}, {"id": "prism_lumiere_studs", "name": "Lumière Colour Stud Earrings", "type": "earring", "collection": "prism", "route": "prism", "image": "products/prism_lumiere_studs-pink-front.webp", "thumbnail": "products/prism_lumiere_studs-pink-front.webp", "price": 2205.0, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": true, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 2}]}, {"id": "prism_solene_necklace", "name": "Solène Colour Solitaire Pendant", "type": "pendant", "collection": "prism", "route": "prism", "image": "products/prism_solene_necklace-pink-front.webp", "thumbnail": "products/prism_solene_necklace-pink-front.webp", "price": 1665.0, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}]);
+window.RemainingProducts.products.push(...[{"id": "prism_aurelle_ring", "name": "Aurelle Colour Solitaire Ring", "type": "ring", "collection": "prism", "route": "prism", "image": "products/prism_aurelle_ring-pink-front.webp", "thumbnail": "products/prism_aurelle_ring-pink-front.webp", "price": 1998, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}, {"id": "prism_orbe_ring", "name": "Orbe Colour Bezel Ring", "type": "ring", "collection": "prism", "route": "prism", "image": "products/prism_orbe_ring-pink-front.webp", "thumbnail": "products/prism_orbe_ring-pink-front.webp", "price": 1998, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}, {"id": "prism_lien_bracelet", "name": "Lien Colour Solitaire Bracelet", "type": "bracelet", "collection": "prism", "route": "prism", "image": "products/prism_lien_bracelet-pink-front.webp", "thumbnail": "products/prism_lien_bracelet-pink-front.webp", "price": 1998, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}, {"id": "prism_lumiere_studs", "name": "Lumière Colour Stud Earrings", "type": "earring", "collection": "prism", "route": "prism", "image": "products/prism_lumiere_studs-pink-front.webp", "thumbnail": "products/prism_lumiere_studs-pink-front.webp", "price": 2646, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": true, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 2}]}, {"id": "prism_solene_necklace", "name": "Solène Colour Solitaire Pendant", "type": "pendant", "collection": "prism", "route": "prism", "image": "products/prism_solene_necklace-pink-front.webp", "thumbnail": "products/prism_solene_necklace-pink-front.webp", "price": 2808, "defaultMetal": "gold", "defaultKarat": 18, "braceletMetalTier": "essential", "lockBraceletTier": true, "prism": true, "labOnly": true, "allowedCarats": ["0.50", "0.75", "1.00", "2.00", "3.00", "4.00", "5.00"], "soldAsPair": false, "diamonds": [{"quality": "select", "carat": "0.50", "qty": 1}]}]);
