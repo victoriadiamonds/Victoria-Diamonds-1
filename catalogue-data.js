@@ -166,8 +166,8 @@ window.VDCatalogueGroups = [
     {name:'Diamond Paperclip Link Bracelet', image:'products/sl_b_diamond_paperclip_link_bracelet.webp', thumbnail:'products/sl_b_diamond_paperclip_link_bracelet-960.webp', metal:'18K Gold', price:4720, details:[{key:'eachDiamond', value:'0.25 x 7'},{key:'diamondPrice', value:'630 GBP'},{key:'metalPrice', value:'2520 GBP'},{key:'info', value:'Total price = 3150 GBP (diamond + metal)'}]}
 ]},
 {collection:"singleLady", category:"Necklace", items:[
-    {name:'Pear Cluster Drop Necklace', image:'products/sl_n_pear_cluster_drop_necklace.webp', thumbnail:'products/sl_n_pear_cluster_drop_necklace-960.webp', metal:'18K Gold', total:'10 ct', price:4275, details:[{key:'totalKarat', value:'10 ct'},{key:'diamondPrice', value:'2700 GBP'},{key:'metalPrice', value:'1575 GBP'}]},
-    {name:'Pear Drop Station Necklace', image:'products/sl_n_pear_drop_station_necklace.webp', thumbnail:'products/sl_n_pear_drop_station_necklace-960.webp', metal:'18K Gold', total:'15 ct', price:5325, details:[{key:'totalKarat', value:'15 ct'},{key:'diamondPrice', value:'3750 GBP'},{key:'metalPrice', value:'1575 GBP'}]}
+    {name:'Pear Cluster Drop Necklace', image:'products/sl_n_pear_cluster_drop_necklace.webp', thumbnail:'products/sl_n_pear_cluster_drop_necklace-960.webp', metal:'18K Gold', quoteOnRequest:true, details:[]},
+    {name:'Pear Drop Station Necklace', image:'products/sl_n_pear_drop_station_necklace.webp', thumbnail:'products/sl_n_pear_drop_station_necklace-960.webp', metal:'18K Gold', quoteOnRequest:true, details:[]}
 ]},
 {collection:"mensCollection", category:"Ring", items:[
     {name:'Atlas Band', image:'products/mens_atlas_band.webp', thumbnail:'products/mens_atlas_band-960.webp', metal:'18K Yellow Gold', price:1575, configurationPrice:true, details:[{key:'centreStone',value:'0.25 ct × 5'},{key:'totalKarat',value:'1.25 ct'},{key:'info',value:'Satin-finish 18K yellow gold with five flush-set round diamonds. Final weights to be confirmed in production.'}]},

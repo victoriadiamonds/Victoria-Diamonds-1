@@ -10,8 +10,8 @@
   mensCollection: ["Men’s Collection", 'mens-collection.html', '男士系列']
  };
  const collectionInfo=id=>window.VDProducts?.collections[id]||collections[id]||[id,'view-catalogue.html',id];
- const types = {'Collar Charm':['Collar charms','寵物項圈吊飾'],'Bracelet Charm':['Bracelet charms','手鏈吊飾'],'Key Ring':['Key rings','鑰匙圈'],'Key Charm':['Initial key charms','字母鑰匙吊飾'],Ring:['Rings','戒指'], Earring:['Earrings','耳環'], Necklace:['Necklaces','項鏈'], Bracelet:['Bracelets','手鏈'], Anklet:['Anklets','腳鏈'], Pendant:['Pendants','吊墜'], Brooch:['Brooches','胸針'], Tiara:['Tiaras','冠冕']};
- const typeOf = category => category === 'Earring Stud' ? 'Earring' : category;
+ const types = {'Collar Charm':['Collar charms','寵物項圈吊飾'],'Bracelet Charm':['Bracelet charms','手鏈吊飾'],'Key Ring':['Key rings','鑰匙圈'],'Key Charm':['Initial key charms','字母鑰匙吊飾'],Ring:['Rings','戒指'], Earring:['Earrings','耳環'], Necklace:['Pendants','吊墜'], Bracelet:['Bracelets','手鏈'], Anklet:['Anklets','腳鏈'], Pendant:['Pendants','吊墜'], Brooch:['Brooches','胸針'], Tiara:['Tiaras','冠冕']};
+ const typeOf = category => category === 'Earring Stud' ? 'Earring' : category === 'Pendant' ? 'Necklace' : category;
  const zh = () => document.documentElement.lang.startsWith('zh');
  const t = (en, cn) => zh() ? cn : en;
  const normal = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
