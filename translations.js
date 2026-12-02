@@ -580,7 +580,7 @@ Object.assign(translations['zh-HK'], {
   "silver-studio-shop": "選購純銀珠寶",
   "silver-studio-care": "了解純銀保養方法",
   "seo-home-title": "倫敦訂製珠寶 | Victoria Diamonds",
-  "seo-home-heading": "倫敦訂製珠寶工作室",
+  "seo-home-heading": "倫敦設計及手工鑲嵌的訂製鑽石珠寶",
   "seo-home-intro": "探索倫敦 Hatton Garden 工作室以培育或天然鑽石手工打造的訂製求婚戒指。",
   "seo-collections-heading": "手工珠寶系列",
   "seo-featured-heading": "手工 Solstice 鑽石項鏈",
