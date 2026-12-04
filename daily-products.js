@@ -178,7 +178,7 @@ window.DailyProducts = {
       "thumbnail": "products/ds_s_solenne-studio-20261027-960.webp"
     },
     {
-      "name": "Ã‰lan Ring",
+      "name": "Élan Ring",
       "id": "ds_s_elan",
       "image": "products/ds_s_elan-studio-20261027.webp",
       "type": "ring",
@@ -195,7 +195,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1515,
+      "price": 1818,
       "needsStoneSelection": false,
       "designFee": 0,
       "thumbnail": "products/ds_s_elan-studio-20261027-960.webp"
@@ -481,7 +481,7 @@ window.DailyProducts = {
       "pendantOnly": true
     },
     {
-      "name": "LuminÃ©a Earrings",
+      "name": "Lumin\u00e9a Earrings",
       "id": "ds_s_luminea",
       "soldAsPair": true,
       "image": "products/ds_s_luminea-studio-20261027.webp",
@@ -494,7 +494,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": null,
-      "price": 1263,
+      "price": 1515.6,
       "designFee": 0,
       "thumbnail": "products/ds_s_luminea-studio-20261027-960.webp",
       "lockDiamonds": true,
@@ -543,7 +543,7 @@ window.DailyProducts = {
       "thumbnail": "products/ds_s_martini-studio-20261027-960.webp"
     },
     {
-      "name": "AurÃ©a Bracelet",
+      "name": "Aur\u00e9a Bracelet",
       "id": "ds_m_aurea_bracelet",
       "image": "products/ds_m_aurea_bracelet-studio-20261027.webp",
       "type": "bracelet",
@@ -555,7 +555,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": "premium",
-      "price": 5520,
+      "price": 6624,
       "designFee": 0,
       "thumbnail": "products/ds_m_aurea_bracelet-studio-20261027-960.webp",
       "lockBraceletTier": true,
@@ -643,7 +643,7 @@ window.DailyProducts = {
       "needsStoneSelection": false
     },
     {
-      "name": "LumiÃ¨re Bracelet",
+      "name": "Lumi\u00e8re Bracelet",
       "id": "ds_m_lumiere_bracelet",
       "image": "products/ds_m_lumiere_bracelet-studio-20261027.webp",
       "type": "bracelet",
@@ -655,7 +655,7 @@ window.DailyProducts = {
         }
       ],
       "braceletMetalTier": "premium",
-      "price": 4720,
+      "price": 5664,
       "designFee": 0,
       "thumbnail": "products/ds_m_lumiere_bracelet-studio-20261027-960.webp",
       "lockBraceletTier": true,
