@@ -8,17 +8,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const button=(text,cls)=>{const b=node('button',cls,text);b.type='button';return b;};
- const order=document.getElementById('order'),toolbar=node('div','diamond-origin-toolbar'),caption=node('span','',t('Choose your diamonds','選擇您的鑽石')),change=button(t('Change diamond type','更改鑽石種類'),'origin-change');toolbar.append(caption,change);order.before(toolbar);
+ const order=document.getElementById('order');
+ const toolbar=node('div','diamond-origin-toolbar');
+ toolbar.setAttribute('role','group');
+ toolbar.setAttribute('aria-label',t('Diamond type','鑽石種類'));
+ const lab=button(t('Lab-grown','培育鑽石'),'origin-option');
+ const natural=button(t('Natural','天然鑽石'),'origin-option');
+ toolbar.append(node('span','origin-label',t('Diamonds','鑽石')),lab,natural);
+ order.before(toolbar);
  const panel=node('section','natural-shopping');panel.hidden=true;panel.setAttribute('aria-label',t('Natural diamond selection','天然鑽石選擇'));order.before(panel);
- const modal=node('dialog','diamond-origin-dialog');modal.setAttribute('aria-labelledby','diamondOriginTitle');
- const close=button('×','origin-close');close.setAttribute('aria-label',t('Close diamond selection','關閉鑽石選擇'));
- const heading=node('h2','',t('Choose your diamonds.','選擇您的鑽石。'));heading.id='diamondOriginTitle';
- const intro=node('p','',t('Choose lab-grown or natural diamonds for your '+p.name+'.','為您的 '+p.name+' 選擇培育或天然鑽石。'));
- const choices=node('div','origin-choice-grid');
- const lab=button('','origin-choice'),natural=button('','origin-choice');
- lab.append(node('span','origin-index','01'),node('strong','',t('Shop lab-grown diamonds','選購培育鑽石')),node('span','',p.mode==='silver'?t('The listed lab-grown design in Sterling 925. Full payment online.','列明的培育鑽石設計，925 純銀材質，網上全額付款。'):p.mode==='enquiry'?t('Discover this design with our atelier, by appointment.','預約與我們的工作室一起探索此設計。'):t('Our Select and Luxe diamonds, with the customisation you already know.','Select 及 Luxe 培育鑽石，延續熟悉的訂製體驗。')),node('b','',record? t('From ','由 ')+money(record.lab):p.mode==='silver'?money(p.price):t('By appointment','預約諮詢')));
- natural.append(node('span','origin-index','02'),node('strong','',t('Shop natural diamonds','選購天然鑽石')),node('span','',record?.natural!=null?t(p.collection==='tennisCollection'?'Choose shape and carat per stone. Matching grades and quantities are calculated for you.':'Explore shape, carat, colour, clarity and cut. Every stone is natural.','探索形狀、克拉、顏色、淨度及切工，每顆均為天然鑽石。'):t('An online price is unavailable for this design. Ask the atelier for a complete natural-diamond quote.','請預約諮詢，為此設計所需的每顆天然鑽石提供完整報價。')),node('b','',record?.natural!=null?t('From ','由 ')+money(record.natural):t('By appointment','預約諮詢')));
- choices.append(lab,natural);modal.append(close,node('p','eyebrow',t('YOUR PIECE, YOUR DIAMONDS','您的珠寶，您的鑽石')),heading,intro,choices,node('p','origin-note',t(p.collection==='tennisCollection'?'Lab starting prices use Select diamonds. Natural starting prices use the automatic mid-range grade for the listed stone weights. Your complete price is confirmed before ordering.':'Starting prices use the lowest priced grades for the listed stone weights and starting metal. Your final selection is confirmed before ordering.','起價按原定鑽石重量、起始金屬及最低價級別計算，最終價格於下單前確認。')));document.body.append(modal);
  let origin=null,active=0,groups=[],page=0,selectedShape='Round',groupFilters={};const size=6;
  const design=record?.naturalDesign||[];
  const halo=p.collection==='haloCollection';
@@ -26,14 +24,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  const cheapest=carat=>data.items.filter(d=>d.carat===Number(carat)).sort((a,b)=>a.price-b.price)[0];
  const allowed=p.mode==='custom'&&record?.natural!=null;
  const controls=document.getElementById('dailyControls')||document.getElementById('fixedControls');
- if(controls)new MutationObserver(()=>{const locked=controls.disabled||!!document.querySelector('#dailyForm[hidden],#fixedForm[hidden]');panel.inert=locked;change.disabled=locked;}).observe(controls,{attributes:true,attributeFilter:['disabled']});
+ if(controls)new MutationObserver(()=>{const locked=controls.disabled||!!document.querySelector('#dailyForm[hidden],#fixedForm[hidden]');panel.inert=locked;lab.disabled=natural.disabled=locked;}).observe(controls,{attributes:true,attributeFilter:['disabled']});
  function quote(){window.VDCheckout?.setOrigin(origin,groups.map((g,i)=>({naturalId:g.id,qty:window.VDDesignRules.hasFixedRingCounts(p)?design[i].qty:g.qty})));}
- function setOrigin(value){origin=value;caption.textContent=t(value==='natural'?'Natural diamonds':'Lab-grown diamonds',value==='natural'?'天然鑽石':'培育鑽石');panel.hidden=value!=='natural';
+ function setOrigin(value){origin=value;lab.setAttribute('aria-pressed',String(value==='lab'));natural.setAttribute('aria-pressed',String(value==='natural'));panel.hidden=value!=='natural';
   if(value==='natural'){
    if(!allowed){if(p.mode==='custom')window.VDCheckout?.setOrigin('natural',[]);if(p.mode==='silver')document.querySelector('.product-price').textContent=t('Natural diamonds by appointment','天然鑽石版本請預約諮詢');document.getElementById('productCheckout').hidden=true;renderUnavailable();}
    else{document.getElementById('productCheckout').hidden=false;if(!groups.length)groups=design.map(g=>{const stone=cheapest(g.carat);return stone?{...stone,qty:g.qty}:null;});if(!groups.length||groups.some(g=>!g)){groups=[];document.getElementById('productCheckout').hidden=true;window.VDCheckout?.setOrigin('natural',[]);renderUnavailable();}else{active=0;selectedShape=p.collection==='tennisCollection'?'Round':groups[0].shape;render();quote();}}
   }else{document.getElementById('productCheckout').hidden=false;if(p.mode==='custom')quote();if(p.mode==='silver')document.querySelector('.product-price').textContent=money(p.price)+' GBP';}
-  modal.close();change.focus();
+
  }
  function renderUnavailable(){panel.replaceChildren(node('h2','',t('Let’s select every stone together.','讓我們一起挑選每一顆鑽石。')),node('p','',t(p.mode==='silver'||record?.labOnly?'This fixed design is currently available online with its listed lab-grown diamonds. Please contact the atelier for a natural-diamond version.':'A complete natural-diamond price is not available for every required stone size in this design. We will not mix in lab-grown accents or quote an incomplete piece.','此設計未能為所有天然鑽石提供完整網上報價，請預約諮詢。')));const a=node('a','enquiry-button',t('Book a natural-diamond appointment','預約天然鑽石諮詢'));a.href='https://calendly.com/general-victoria-diamonds/30min?utm_content='+encodeURIComponent(p.id);a.target='_blank';a.rel='noopener';panel.append(a);}
  function renderTennis(){
@@ -69,5 +67,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   renderResults();panel.append(node('p','natural-disclosure',t('Every selected group is natural. Stone counts follow this design; your complete metal, diamond and payment total appears below. Catalogue combinations do not represent reserved inventory.','每組所選鑽石均為天然，數量依此設計設定。完整金屬、鑽石及付款總額於下方顯示；目錄組合並不代表已預留庫存。')));
  }
- lab.onclick=()=>setOrigin('lab');natural.onclick=()=>setOrigin('natural');change.onclick=()=>modal.showModal();close.onclick=()=>{if(!origin)setOrigin('lab');else modal.close();};modal.addEventListener('cancel',e=>{e.preventDefault();if(!origin)setOrigin('lab');else modal.close();});modal.showModal();
+ lab.onclick=()=>setOrigin('lab');
+ natural.onclick=()=>setOrigin('natural');
+ setOrigin('lab');
 });
