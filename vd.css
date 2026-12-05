@@ -1288,3 +1288,10 @@ thead th { border-bottom: 1px solid var(--ink); font-size: var(--fs-micro); font
   .stats { gap: var(--s-3); }
   .stats .stat__n { font-size: 2rem; }
 }
+
+/* The product configurator opens a native dialog for the diamond choice. */
+dialog.diamond-origin-dialog[open] { display: block; position: fixed; inset: 0; margin: auto; width: min(38rem, 92vw); max-height: 85dvh; overflow: auto; padding: clamp(1rem, 3vw, 2rem); background: var(--ivory, #fbf8f3); color: var(--ink, #211e1a); border: 1px solid #cfc3b2; }
+.diamond-origin-dialog::backdrop { background: rgb(30 25 21 / 55%); }
+.diamond-origin-dialog .origin-close { float: right; padding: .4rem .8rem; }
+.diamond-origin-dialog .origin-choice-grid { display: grid; gap: .75rem; margin: 1rem 0; }
+.diamond-origin-dialog .origin-choice { display: grid; gap: .35rem; text-align: left; padding: 1rem; background: white; border: 1px solid #cfc3b2; }

@@ -9,11 +9,8 @@
  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
  const translate=(key,fallback)=>zh&&typeof translations!=='undefined'?translations['zh-HK']?.[key]||fallback:fallback;
  window.getProductName=name=>translate('product-'+name,name);
- const select=document.getElementById('productLanguage');select.value=zh?'zh-HK':'en';
- select.onchange=()=>{const url=new URL(location.href);url.searchParams.set('lang',select.value);try{localStorage.setItem('victoriaLanguage',select.value);localStorage.setItem('vd-lang',select.value);}catch{}location.replace(url.href);};
- document.getElementById('browse').textContent=t('Collections','系列');document.getElementById('appointment').textContent=t('Book appointment','預約諮詢');
- document.querySelector('.skip').textContent=t('Skip to ordering','跳至訂購');
- document.getElementById('careLink').textContent=t('Jewelry Care','珠寶保養');document.getElementById('termsLink').textContent=t('Terms & Conditions','條款及細則');document.getElementById('termsLink').href=zh?'T&C-zh-HK.pdf':'T&C.pdf';document.getElementById('privacyLink').textContent=t('Privacy','私隱政策');
+ // The shared shell owns the language control; rebuild this page when the language changes.
+ new MutationObserver(()=>{if(document.documentElement.lang.toLowerCase().startsWith('zh')!==!!zh)location.reload();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  const p=window.VDProducts.products.find(p=>p.id===params.get('item')),main=document.getElementById('productMain');
  if(!p){document.title=t('Piece not found','找不到作品')+' | Victoria Diamonds';main.innerHTML=`<div class="error-page"><h1>${t('Let’s find your piece.','尋找您的珠寶作品。')}</h1><p>${t('This piece could not be found. Explore the collections to continue.','找不到此作品，請瀏覽系列繼續探索。')}</p><a href="view-catalogue.html">${t('Browse all pieces →','瀏覽所有作品 →')}</a></div>`;const meta=document.createElement('meta');meta.name='robots';meta.content='noindex';document.head.append(meta);return;}
  const name=getProductName(p.name),collection=VDProducts.collections[p.collection];
@@ -29,7 +26,7 @@
  const originalDetails=centreRing?[{key:'centreStone',value:'1.00 ct'}]:window.VDDesignRules.publicDetails(p).map(detail=>window.VDDesignRules?.isPerStone(p)&&detail.key==='centreStone'?{...detail,key:'eachDiamond'}:detail);
  const details=originalDetails.map(d=>`<dt>${esc(labels[d.key]||translate(d.key,d.key))}</dt><dd>${esc(d.value)}</dd>`).join('');
  const enquiry='https://wa.me/447594442577?text='+encodeURIComponent('Hello Victoria Diamonds, I would like to enquire about '+p.name+' from '+collection[0]+'. '+canonical.href);
- main.innerHTML=`<nav class="breadcrumb" aria-label="${t('Breadcrumb','導覽路徑')}"><a href="view-catalogue.html">${t('Collections','系列')}</a> / <a href="${collection[1]}${zh?'?lang=zh-HK':''}">${esc(collection[zh?2:0])}</a></nav>
+ main.innerHTML=`<nav class="breadcrumb" aria-label="${t('Breadcrumb','導覽路徑')}"><a href="view-catalogue.html">${t('Collections','系列')}</a><a href="${collection[1]}${zh?'?lang=zh-HK':''}">${esc(collection[zh?2:0])}</a></nav>
  <div class="product-layout"><div class="gallery"><a href="images/${esc(p.image)}" target="_blank" rel="noopener" aria-label="${esc(t('Open full image of ','開啟完整圖片：')+name)}"><img src="images/${esc(p.image)}" alt="${esc(window.VDProducts.imageAlt(p))}" fetchpriority="high"></a><p>${t('Select the photograph to view it in full. Original design shown.','點選照片檢視完整圖片。圖片為原始設計。')}</p></div>
  <div><section class="product-intro"><p class="eyebrow">${esc(collection[zh?2:0])} · ${esc(zh?categoryNames[p.category]||p.category:p.category)}</p><h1>${esc(name)}</h1>${p.mode==='silver'?'':`<p>${t('Hand-set in Hatton Garden, UK','英國倫敦 Hatton Garden 手工鑲嵌')}</p>`}<p>${p.mode==='custom'?t('Make this piece your own. Choose your materials and diamonds below, with a confirmed price before you order.','打造專屬珠寶。於下方選擇材質及鑽石，下單前確認報價。'):p.mode==='silver'?t('Your everyday silver piece, ready to order online.','日常純銀珠寶，可於網上訂購。'):t('A piece to discover with our atelier. Contact us to discuss the design and your requirements.','與我們的工作室一起探索此作品，聯絡我們討論設計與需求。')}</p>${p.mode==='silver'?`<p class="product-price">${money(p.price)} <small>GBP</small></p>`:''}</section>
  <section id="order" aria-label="${t('Order your piece','訂購作品')}" tabindex="-1"><div id="productCheckout" class="daily-checkout inline-checkout"></div></section>
