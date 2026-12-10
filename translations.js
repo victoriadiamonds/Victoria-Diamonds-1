@@ -101,7 +101,7 @@ const translations = {
         'mens-count': '20 件作品',
         'mens-price-note': '所示價格為計算器的起始規格。自選配置會在結帳前報價；部分設計的重量及鑽石數量須於生產前確認。',
         'page-title-aura': '光華系列 — 維多利亞鑽石',
-        'aura-hero-description': '光華系列精選作品 — 最新款式、詳情及價格，歡迎查詢。',
+        'aura-hero-description': '探索光華系列的鑽石戒指、耳環及吊墜，查看每款設計的鑲嵌方式及選項。',
         'aura-collection-description': '精選最新光華系列作品。歡迎聯絡我們了解詳情及訂製服務。',
         'collection-forever-bond': '永恆之約',
         'collection-pieces': '件作品',

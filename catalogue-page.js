@@ -11,34 +11,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const zh = () => document.documentElement.lang.toLowerCase().startsWith('zh');
   const t = (en, cn) => (zh() ? cn : en);
   const normalize = value => String(value).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const typeOf = category => (category === 'Earring Stud' ? 'Earring' : category==='Pendant'?'Necklace':category);
+  const typeOf = cards.typeOf;
   const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; };
   const silverCollections = new Set(['silverCollection', 'keepsakeCollection', 'petLoverCollection', 'christmasCollection']);
-  const typeOrder = ['Ring', 'Earring', 'Necklace', 'Pendant', 'Bracelet', 'Anklet'];
+  const typeOrder = ['Ring', 'Earring', 'Pendant', 'TennisNecklace', 'Bracelet', 'Anklet', 'Brooch', 'Tiara', 'Chain'];
 
   const params = new URLSearchParams(location.search);
-  const state = { q: params.get('q') || '', type: typeOf(params.get('type')) || '', collection: params.get('collection') || '', max: params.get('max') || '', sort: 'default', shown: PAGE };
+  const state = { q: params.get('q') || '', type: ({Necklace:'Pendant','Earring Stud':'Earring'})[params.get('type')] || params.get('type') || '', collection: ({tennis:'tennisCollection',men:'mensCollection'})[params.get('collection')] || params.get('collection') || '', max: params.get('max') || '', sort: 'default', shown: PAGE };
 
   const inventory = registry.products.filter(product => registry.activeProduct(product));
-  const types = typeOrder.filter(type => inventory.some(product => typeOf(product.category) === type));
+  const types = typeOrder.filter(type => inventory.some(product => typeOf(product) === type));
 
   const collectionOptions = () => [
     ['', t('All collections', '所有系列')],
-    ...registry.navigationGroups.map(group => [group.id, t(group.en, group.zh)]),
+    ...registry.navigationGroups.filter(group=>!['tennis','men'].includes(group.id)).map(group => [group.id, t(group.en, group.zh)]),
     ...Object.entries(registry.collections).filter(([key]) => !silverCollections.has(key) || key === 'silverCollection').map(([key, info]) => [key, t(info[0], info[2] || info[0])]),
   ];
 
   function matches(product) {
     const silver = registry.silverFamily(product);
     const wantsSilver = silverCollections.has(state.collection);
-    if (silver && !wantsSilver) return false;
+    if (silver && !wantsSilver && (state.collection || !state.type)) return false;
     if (state.collection) {
       const group = registry.navigationGroups.some(item => item.id === state.collection);
       const inCollection = group ? registry.shoppingGroups(product).includes(state.collection)
         : state.collection === 'silverCollection' ? silver : product.collection === state.collection;
       if (!inCollection) return false;
     }
-    if (state.type && typeOf(product.category) !== state.type) return false;
+    if (state.type && typeOf(product) !== state.type) return false;
     if (state.max) {
       const price = cards.price(product);
       if (price === null || !Number.isFinite(price) || price > Number(state.max)) return false;
@@ -102,6 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function render() {
     const found = inventory.filter(matches);
+    const collectionTitle=collectionOptions().find(([key])=>key===state.collection)?.[1];
+    document.querySelector('main h1').textContent=[state.type&&cards.categoryName(state.type),state.collection&&collectionTitle].filter(Boolean).join(' · ')||t('Our Collections','我們的系列');
     if (state.sort !== 'default') {
       found.sort((a, b) => {
         const pa = cards.price(a), pb = cards.price(b);
@@ -110,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return state.sort === 'asc' ? pa - pb : pb - pa;
       });
     }
-    results.replaceChildren(...found.slice(0, state.shown).map(product => cards.create(product)));
+    results.replaceChildren(...found.slice(0, state.shown).map((product,index) => cards.create(product,index<4)));
     status.textContent = t(`${found.length} ${found.length === 1 ? 'piece' : 'pieces'}`, `${found.length} 件作品`);
     more.hidden = found.length <= state.shown;
     empty.hidden = found.length !== 0;

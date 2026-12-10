@@ -2095,7 +2095,7 @@ window.VDCatalogueGroups.push({
       "details": [
         {
           "key": "centreStone",
-          "value": "Oval · 2.00 ct Lab / 1.00 ct Natural reference"
+          "value": "Oval · Lab-grown from 2.00 ct · Natural from 1.00 ct by appointment"
         },
         {
           "key": "hiddenHalo",
@@ -2159,7 +2159,7 @@ window.VDCatalogueGroups.push({
       "details": [
         {
           "key": "centreStone",
-          "value": "Oval · 2.00 ct Lab / 1.00 ct Natural reference"
+          "value": "Oval · Lab-grown from 2.00 ct · Natural from 1.00 ct by appointment"
         },
         {
           "key": "hiddenHalo",
@@ -2223,7 +2223,7 @@ window.VDCatalogueGroups.push({
       "details": [
         {
           "key": "centreStone",
-          "value": "Oval · 2.00 ct Lab / 1.00 ct Natural reference"
+          "value": "Oval · Lab-grown from 2.00 ct · Natural from 1.00 ct by appointment"
         },
         {
           "key": "hiddenHalo",
@@ -2287,7 +2287,7 @@ window.VDCatalogueGroups.push({
       "details": [
         {
           "key": "centreStone",
-          "value": "Oval · 2.00 ct Lab / 1.00 ct Natural reference"
+          "value": "Oval · Lab-grown from 2.00 ct · Natural from 1.00 ct by appointment"
         },
         {
           "key": "hiddenHalo",
@@ -2351,7 +2351,7 @@ window.VDCatalogueGroups.push({
       "details": [
         {
           "key": "centreStone",
-          "value": "Oval · 2.00 ct Lab / 1.00 ct Natural reference"
+          "value": "Oval · Lab-grown from 2.00 ct · Natural from 1.00 ct by appointment"
         },
         {
           "key": "hiddenHalo",

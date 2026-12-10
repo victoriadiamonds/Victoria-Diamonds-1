@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   collection==='silverCollection'&&Object.hasOwn(silverSubcollections,product.collection))&&
   (product.collection!=='christmasCollection'||product.mode==='silver'))
   .map(p=>collection==='petLoverCollection'?{...p,jewelleryCategory:p.category,category:p.petAudience}:p);
- const sectionOf=product=>collection==='silverCollection'&&Object.hasOwn(silverSubcollections,product.collection)?product.collection:product.category;
+ const sectionOf=product=>collection==='silverCollection'&&Object.hasOwn(silverSubcollections,product.collection)?product.collection:window.VDProductCards.typeOf(product);
  const categories=[...new Set(inventory.map(sectionOf))];
  const t=(en,zh)=>document.documentElement.lang.startsWith('zh')?zh:en;
  const translated=window.VDProductCards.name;
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
    const section=element('section','showcase-category');section.id=categoryId(category);
    const heading=element('h2','',categoryName(category));heading.id=section.id+'-title';section.setAttribute('aria-labelledby',heading.id);section.append(heading);
    const grid=element('div','showcase-grid');
-   products.forEach(product=>grid.append(window.VDProductCards.create(product)));
+   products.forEach((product,index)=>grid.append(window.VDProductCards.create(product,count===products.length&&index<4)));
 section.append(grid);results.append(section);
   });
   status.textContent=t(`${count} ${count===1?'piece':'pieces'}`,`${count} 件作品`);empty.hidden=count!==0;

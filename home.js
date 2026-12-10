@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!registry || !cards || !rail) return;
   const ids = ['ds_s_aurelia', 'fb_m_lumiere_eternity', 'aura_amelie_heart_pendant', 'aura_oriana_oval_earrings', 'fb_m_luminous', 'sl_b_diamond_paperclip_link_bracelet', 'mens_foundry_link_bracelet', 'tennis_oval_riviere'];
   const render = () => {
-    rail.replaceChildren(...ids.map(id => registry.products.find(product => product.id === id)).filter(Boolean).map(product => {
-      const card = cards.create(product);
+    rail.replaceChildren(...ids.map(id => registry.products.find(product => product.id === id)).filter(Boolean).map((product,index) => {
+      const card = cards.create(product,index<4);
       card.classList.add('rail__item');
       return card;
     }));
