@@ -22,8 +22,8 @@
  const structured=document.getElementById('productStructuredData')||document.createElement('script');structured.id='productStructuredData';structured.type='application/ld+json';structured.textContent=JSON.stringify(window.VDProductSchema.create(p,starting));if(!structured.isConnected)document.head.append(structured);
  const labels={hiddenHalo:t('Hidden halo','隱藏光環'),paveBand:t('Pavé band','密鑲戒臂'),stoneCount:t('Diamond count','鑽石數量'),mainSide:t('Main side stones','主要配石'),secondarySide:t('Secondary side stones','次要配石'),finishingSide:t('Finishing stones','點綴鑽石'),centreStone:t('Centre stone','主石'),sideStone:t('Side stones','配石'),totalKarat:t('Total carat weight','總克拉重量'),eachDiamond:t('Each diamond','每顆鑽石'),diamondPrice:t('Diamond price','鑽石價格'),metalPrice:t('Metal price','金屬價格'),info:t('Details','詳情')};
  const centreRing=!p.haloDesign&&p.mode==='custom'&&p.category==='Ring'&&p.preset.diamonds.length&&!window.VDDesignRules?.isPerStone(p)&&!/band|eternity|alternating/i.test(p.name);
- const originalMetal=p.metal||(centreRing?'18K White Gold':null);
- const originalDetails=centreRing?[{key:'centreStone',value:'1.00 ct'}]:window.VDDesignRules.publicDetails(p).map(detail=>window.VDDesignRules?.isPerStone(p)&&detail.key==='centreStone'?{...detail,key:'eachDiamond'}:detail);
+ const originalMetal=p.metal;
+ const originalDetails=window.VDDesignRules.publicDetails(p).map(detail=>window.VDDesignRules?.isPerStone(p)&&detail.key==='centreStone'?{...detail,key:'eachDiamond'}:detail);
  const details=originalDetails.map(d=>`<dt>${esc(labels[d.key]||translate(d.key,d.key))}</dt><dd>${esc(d.value)}</dd>`).join('');
  const enquiry='https://wa.me/447594442577?text='+encodeURIComponent('Hello Victoria Diamonds, I would like to enquire about '+p.name+' from '+collection[0]+'. '+canonical.href);
  main.innerHTML=`<nav class="breadcrumb" aria-label="${t('Breadcrumb','導覽路徑')}"><a href="view-catalogue.html">${t('Collections','系列')}</a><a href="${collection[1]}${zh?'?lang=zh-HK':''}">${esc(collection[zh?2:0])}</a></nav>
@@ -34,6 +34,11 @@
  <a class="order-help" href="${enquiry}" target="_blank" rel="noopener">${t('Need help choosing? Ask us about this piece','需要協助選擇？查詢此作品')}</a>
  <section class="product-details"><details><summary>${t('Original design details','原始設計詳情')}</summary><dl>${originalMetal?`<dt>${t('Metal','材質')}</dt><dd>${esc(originalMetal)}</dd>`:''}${details}</dl>${p.mode==='custom'&&!centreRing?`<p>${t('These are the catalogue details of the original design. Your configured stone total and price above apply to your custom order; starting selections may differ from the photograph.','以上為原始設計的目錄資料。訂製訂單以您於上方選擇的鑽石總重及價格為準；初始選項可能與圖片不同。')}</p>`:''}</details><details><summary>${t('Ordering & payment','訂購及付款')}</summary><p>${p.mode==='enquiry'?t('Contact the atelier for a personalised quotation before ordering.','訂購前請聯絡工作室索取個人化報價。'):t('Enter your name and email to receive a secure payment link. You will complete payment through the link in your email. Submitting this form does not charge your card.','輸入姓名及電郵以接收安全付款連結，並透過電郵中的連結完成付款。提交此表格不會扣款。')}</p><p>${t('Please confirm sizing and delivery requirements with us. See our','請與我們確認尺寸及配送需求。請參閱')} <a href="${zh?'T&C-zh-HK.pdf':'T&C.pdf'}" target="_blank" rel="noopener">${t('terms and conditions','條款及細則')}</a>.</p></details><details><summary>${t('Caring for your jewellery','珠寶保養')}</summary><p><a href="Jewelry-Care.pdf" target="_blank" rel="noopener">${t('Read our jewellery care guide','閱讀珠寶保養指南')}</a></p></details></section></div></div>`;
  if(p.preset?.lockDiamonds)document.querySelector('.product-intro > p:not(.eyebrow)').textContent=t('Choose your preferred metal below. The diamond sizes, quality and stone counts are fixed for this design.','於下方選擇喜愛的金屬材質，此設計的鑽石大小、級別及數量已固定。');
+ if(p.id==='ow_s_amour'){
+  const note=document.createElement('p');
+  note.textContent=t('Original band: 24 diamonds of 0.50 ct each, 12 ct total. The online starting price is for the 1 × 1.00 ct configuration. Enquire with the atelier for the original band.','原款戒圈鑲有 24 顆各 0.50 克拉的鑽石，共 12 克拉。網上起價適用於一顆 1.00 克拉鑽石的配置。原款戒圈請向工作室查詢。');
+  document.querySelector('.product-intro').append(note);
+ }
  if(p.description){const description=document.createElement('p');description.textContent=p.description;document.querySelector('.product-intro').append(description);}
 
  if(p.designVisualisation)document.querySelector('.gallery > p').textContent=t('Design visualisation. Confirm final dimensions and construction with the atelier.','設計示意圖。請與工作室確認最終尺寸及結構。');

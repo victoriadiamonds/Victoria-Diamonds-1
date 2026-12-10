@@ -15,15 +15,21 @@
   if(enquiry)frame.append(element('span','vd-card__tag',t('By appointment','僅限預約')));
   const copy=element('div','vd-card__body');copy.append(element('h3','vd-card__name',name(product)));
   const metal=product.metal||{gold:'18K Gold',platinum:'Platinum',silver:'Silver'}[product.preset?.metal];
-  const centreRing=product.mode==='custom'&&product.category==='Ring'&&product.preset.diamonds.length&&!window.VDDesignRules?.isPerStone(product)&&!/band|eternity|alternating/i.test(product.name);
-  const stones=product.haloDesign?t('Centre stone · ','主石 · ')+product.preset.diamonds[0].carat+' ct · '+t('Hidden halo design','隱藏光環設計'):product.preset?.diamondPriceOptions?t('Diamond size option · ','鑽石大小選項 · ')+product.preset.diamonds[0].carat+' ct':centreRing?t('Centre stone · 1.00 ct','主石 · 1.00 ct'):(window.VDDiamondCatalogue?.products[product.id]?.diamonds||product.preset?.diamonds)?.filter((d,i)=>!window.VDDesignRules.isAccent(product,i)).map(d=>`${d.carat} ct × ${d.qty}`).join(' · ')||window.VDDesignRules.publicDetails(product).filter(d=>['centreStone','totalKarat'].includes(d.key)).map(d=>d.value).join(' · ');
-  const noCentre=window.VDDesignRules?.hasNoCentre?.(product),total=noCentre?window.VDDesignRules.totalWeight(product):null;
-  const weight=noCentre?(total&&t('Total weight · ','總重量 · ')+total):stones;
-  const detail=weight?weight+(product.category.startsWith('Earring')?t(' · per pair',' · 每對'):''):metal;
-  if(detail&&!product.quoteOnRequest)copy.append(element('p','vd-card__meta',detail));
+  const facts=window.VDDesignRules.publicDetails(product);
+  const weight=facts.find(d=>d.key==='totalKarat')?.value||product.totalWeight;
+  const each=facts.find(d=>d.key==='eachDiamond')?.value;
+  const centre=facts.find(d=>d.key==='centreStone')?.value;
+  const preset=product.preset;
+  const configured=(preset?.diamonds||[]).filter((d,i)=>!window.VDDesignRules.isAccent(product,i))
+   .map(d=>d.carat+' ct × '+d.qty).join(' · ');
+  const stoneText=[each,weight&&t('Total weight · ','總重量 · ')+weight].filter(Boolean).join(' · ')||
+   (centre?t('Centre stone · ','主石 · ')+centre:product.stone)||
+   (configured&&t('Starting configuration · ','起始配置 · ')+configured);
+  if(metal)copy.append(element('p','vd-card__meta',metal));
+  if(stoneText&&!product.quoteOnRequest)copy.append(element('p','vd-card__meta',stoneText));
   if(product.preset?.pendantOnly || (['Pendant','Necklace'].includes(product.category)&&!/tennis|simple chain/i.test(product.name)))copy.append(element('p','vd-card__note',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
   const value=price(product),priced=value!==null&&!enquiry,amount=element('p','vd-card__price');
-  if(priced){if(product.mode!=='silver')amount.append(element('span','',t('From','起價')));amount.append(document.createTextNode(money(value)));}else amount.textContent=t('Price on consultation','價格請洽詢');
+  if(priced){if(product.mode!=='silver')amount.append(element('span','',(product.id==='ow_s_amour'?t('1 × 1.00 ct configuration from','1 × 1.00 ct 配置起價'):t('From','起價'))));amount.append(document.createTextNode(money(value)));}else amount.textContent=t('Price on consultation','價格請洽詢');
   copy.append(amount);link.append(frame,copy);return link;
  }
  window.VDProductCards={create,name,price,categoryName};
