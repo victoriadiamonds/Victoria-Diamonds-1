@@ -8,12 +8,15 @@
  const price=product=>{const start=window.VDDiamondCatalogue?.products[product.id];return product.mode==='enquiry'?null:start?Math.min(start.lab,start.natural??Infinity):Number(product.preset?.price??product.price);};
  const money=amount=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:Number.isInteger(amount)?0:2,maximumFractionDigits:2}).format(amount);
  const element=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
+ let nextDetailId=0;
  function create(product){
-  const link=element('a','vd-card showcase-card');link.href=window.VDProducts.url(product);link.dataset.productId=product.id;
-  const frame=element('div','vd-card__media'),img=element('img');img.src='images/'+(product.thumbnail||product.image);img.alt=window.VDProducts.imageAlt(product);img.loading='lazy';img.decoding='async';img.width=960;img.height=960;frame.append(img);
+  const card=element('article','vd-card showcase-card');card.dataset.productId=product.id;
+  const url=window.VDProducts.url(product);
+  const frame=element('a','vd-card__media'),img=element('img');img.src='images/'+(product.thumbnail||product.image);img.alt=window.VDProducts.imageAlt(product);img.loading='lazy';img.decoding='async';img.width=960;img.height=960;frame.href=url;frame.append(img);
   const enquiry=product.mode==='enquiry';
   if(enquiry)frame.append(element('span','vd-card__tag',t('By appointment','僅限預約')));
-  const copy=element('div','vd-card__body');copy.append(element('h3','vd-card__name',name(product)));
+  const copy=element('div','vd-card__body');const specs=element('div','vd-card__specs');
+  const title=element('h3','vd-card__name'),link=element('a','',name(product));link.href=url;title.append(link);
   const metal=product.metal||{gold:'18K Gold',platinum:'Platinum',silver:'Silver'}[product.preset?.metal];
   const facts=window.VDDesignRules.publicDetails(product);
   const weight=facts.find(d=>d.key==='totalKarat')?.value||product.totalWeight;
@@ -25,12 +28,26 @@
   const stoneText=[each,weight&&t('Total weight · ','總重量 · ')+weight].filter(Boolean).join(' · ')||
    (centre?t('Centre stone · ','主石 · ')+centre:product.stone)||
    (configured&&t('Starting configuration · ','起始配置 · ')+configured);
-  if(metal)copy.append(element('p','vd-card__meta',metal));
-  if(stoneText&&!product.quoteOnRequest)copy.append(element('p','vd-card__meta',stoneText));
+  if(metal)specs.append(element('p','vd-card__meta',metal));
+  if(stoneText&&!product.quoteOnRequest)specs.append(element('p','vd-card__meta',stoneText));
   if(product.preset?.pendantOnly || (['Pendant','Necklace'].includes(product.category)&&!/tennis|simple chain/i.test(product.name)))copy.append(element('p','vd-card__note',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
   const value=price(product),priced=value!==null&&!enquiry,amount=element('p','vd-card__price');
   if(priced){if(product.mode!=='silver')amount.append(element('span','',(product.id==='ow_s_amour'?t('1 × 1.00 ct configuration from','1 × 1.00 ct 配置起價'):t('From','起價'))));amount.append(document.createTextNode(money(value)));}else amount.textContent=t('Price on consultation','價格請洽詢');
-  copy.append(amount);link.append(frame,copy);return link;
+  if(!specs.childElementCount&&product.description)specs.append(element('p','vd-card__meta',product.description));
+  copy.prepend(specs);
+  copy.append(title,amount);
+  if(specs.childElementCount){
+   specs.id='piece-specs-'+(++nextDetailId);
+   const toggle=element('button','vd-card__toggle',t('Details','詳情'));
+   toggle.type='button';toggle.setAttribute('aria-controls',specs.id);toggle.setAttribute('aria-expanded','false');
+   toggle.onclick=()=>{
+    const open=card.classList.toggle('is-expanded');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?t('Hide details','收起詳情'):t('Details','詳情');
+   };
+   copy.append(toggle);
+  }
+  card.append(frame,copy);return card;
  }
  window.VDProductCards={create,name,price,categoryName};
 })();
