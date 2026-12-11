@@ -1338,3 +1338,11 @@ dialog.diamond-origin-dialog[open] { display: block; position: fixed; inset: 0; 
 .journal-card img[src*="/products/"] { object-fit:contain; padding:6%; mix-blend-mode:multiply; }
 /* These two studio portraits include wider margins around the bracelet. */
 .showcase-card:is([data-product-id="mens_apex_tennis_bracelet"],[data-product-id="mens_pillar_tennis_bracelet"]) .vd-card__media img { scale:1.5; }
+
+/* Small screens and touch devices show the specifications in reading order. */
+@media (max-width:560px), (hover:none) {
+  .showcase-card .vd-card__toggle { display:none; }
+  .showcase-card .vd-card__specs { opacity:1; margin-bottom:4px; }
+  .showcase-card .vd-card__specs .vd-card__meta,
+  .showcase-card .vd-card__note { font-size:.75rem; line-height:1.45; overflow-wrap:anywhere; }
+}
