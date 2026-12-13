@@ -44,11 +44,11 @@
  for(const metal of ['18K yellow gold','18K white gold','18K rose gold','Platinum','Sterling silver','Other'])metalChoice.add(new Option(metal,metal));
  metalChoice.onchange=()=>request.querySelector('a').href=enquiry+encodeURIComponent(' Please quote this design in '+metalChoice.value+'.');
  metalChoice.onchange();
- document.getElementById('order').after(request);
+ if(!p.preset?.weddingBand)document.getElementById('order').after(request);
  if(p.preset?.lockDiamonds)document.querySelector('.product-intro > p:not(.eyebrow)').textContent=t('Choose your preferred metal below. The diamond sizes, quality and stone counts are fixed for this design.','於下方選擇喜愛的金屬材質，此設計的鑽石大小、級別及數量已固定。');
  if(p.id==='ow_s_amour'){
   const note=document.createElement('p');
-  note.textContent=t('Original band: 24 diamonds of 0.50 ct each, 12 ct total. The online starting price is for the 1 × 1.00 ct configuration. Enquire with the atelier for the original band.','原款戒圈鑲有 24 顆各 0.50 克拉的鑽石，共 12 克拉。網上起價適用於一顆 1.00 克拉鑽石的配置。原款戒圈請向工作室查詢。');
+  note.textContent=t('Original band · 12 ct total. The online price reflects your selected configuration.','原款戒指共 12 克拉。網上價格按所選配置計算。');
   document.querySelector('.product-intro').append(note);
  }
  if(p.description){const description=document.createElement('p');description.textContent=p.description;document.querySelector('.product-intro').append(description);}

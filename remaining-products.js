@@ -451,6 +451,16 @@ window.RemainingProducts = {
       "designFee": 0,
       "thumbnail": "products/fb_m_eternal_harmony-studio-20261028-960.webp"
     },
+    {"name": "Ember Trio", "id": "fb_s_ember_trio", "image": "band-ember-trio.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.1", "qty": 3}], "defaultMetal": "rose-gold", "lockDiamonds": true, "weddingBand": true, "price": 1432.8},
+    {"name": "Sunlit Trio", "id": "fb_s_sunlit_trio", "image": "band-sunlit-trio.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.1", "qty": 3}], "defaultMetal": "gold", "lockDiamonds": true, "weddingBand": true, "price": 1432.8},
+    {"name": "Frost Trio", "id": "fb_s_frost_trio", "image": "band-frost-trio.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.1", "qty": 3}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 772.8},
+    {"name": "Twin Meridian", "id": "fb_s_twin_meridian", "image": "band-twin-meridian.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.05", "qty": 18}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 960.0},
+    {"name": "Blue Interval", "id": "fb_s_blue_interval", "image": "band-blue-interval.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.05", "qty": 7}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 885.0},
+    {"name": "Offset Meridian", "id": "fb_s_offset_meridian", "image": "band-offset-meridian.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.05", "qty": 11}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 855.0},
+    {"name": "Golden Arc", "id": "fb_s_golden_arc", "image": "band-golden-arc.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.05", "qty": 15}], "defaultMetal": "gold", "lockDiamonds": true, "weddingBand": true, "price": 1575.0},
+    {"name": "Frosted Pair", "id": "fb_s_frosted_pair", "image": "band-frosted-pair.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.1", "qty": 2}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 745.2},
+    {"name": "Glacier Half", "id": "fb_s_glacier_half", "image": "band-glacier-half.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.05", "qty": 19}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 975.0},
+    {"name": "Bright Interval", "id": "fb_s_bright_interval", "image": "band-bright-interval.webp", "type": "ring", "collection": "foreverBond", "route": "forever-bond", "diamonds": [{"quality": "select", "carat": "0.05", "qty": 9}], "defaultMetal": "platinum", "lockDiamonds": true, "weddingBand": true, "price": 825.0},
     {
       "name": "Wedding Bands",
       "id": "fb_s_wedding_bands",

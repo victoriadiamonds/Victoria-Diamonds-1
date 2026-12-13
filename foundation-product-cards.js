@@ -43,7 +43,7 @@
   if(stoneText&&!product.quoteOnRequest)specs.append(element('p','vd-card__meta',carats(stoneText)));
   if(product.preset?.pendantOnly || (['Pendant','Necklace'].includes(product.category)&&!/tennis|simple chain/i.test(product.name)))copy.append(element('p','vd-card__note',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
   const value=price(product),priced=value!==null&&!enquiry,amount=element('p','vd-card__price');
-  if(priced){if(product.mode!=='silver')amount.append(element('span','',(product.id==='ow_s_amour'?t('1 × 1.00 ct configuration from','1 × 1.00 ct 配置起價'):t('From','起價'))));amount.append(document.createTextNode(money(value)));}else amount.textContent=t('Price on consultation','價格請洽詢');
+  if(priced){if(product.mode!=='silver'&&!product.preset?.weddingBand)amount.append(element('span','',(product.id==='ow_s_amour'?t('1 × 1.00 ct configuration from','1 × 1.00 ct 配置起價'):t('From','起價'))));amount.append(document.createTextNode(money(value)));}else amount.textContent=t('Price on consultation','價格請洽詢');
   if(!specs.childElementCount&&product.description)specs.append(element('p','vd-card__meta',product.description));
   copy.prepend(specs);
   copy.append(title,amount);
