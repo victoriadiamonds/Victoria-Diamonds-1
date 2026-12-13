@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const item=new URLSearchParams(location.search).get('item'),p=window.VDProducts?.products.find(p=>p.id===item);
- if(p?.prism||p?.preset?.weddingBand){window.VDCheckout?.setOrigin('lab');return;}
+ if(p?.prism){window.VDCheckout?.setOrigin('lab');return;}
  if(!p||p.subcollection==='petLover'||!document.getElementById('productMain'))return;
  const data=window.VDDiamondCatalogue,record=data?.products[p.id],t=(en,zh)=>document.documentElement.lang.startsWith('zh')?zh:en;
  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
@@ -18,11 +18,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  order.before(toolbar);
  const panel=node('section','natural-shopping');panel.hidden=true;panel.setAttribute('aria-label',t('Natural diamond selection','天然鑽石選擇'));order.before(panel);
  let origin=null,active=0,groups=[],page=0,selectedShape='Round',groupFilters={};const size=6;
- const design=record?.naturalDesign||[];
+ const band=p.preset?.weddingBand;
+ const blueBand=p.id==='fb_s_blue_interval';
+ const design=band?p.preset.diamonds:record?.naturalDesign||[];
  const halo=p.collection==='haloCollection';
  const selectableItems=halo?data.items.filter(stone=>stone.carat>=0.25):data?.items||[];
- const cheapest=carat=>data.items.filter(d=>d.carat===Number(carat)).sort((a,b)=>a.price-b.price)[0];
- const allowed=p.mode==='custom'&&record?.natural!=null;
+ const cheapest=carat=>data.items.filter(d=>d.carat===Number(carat)&&(!band||d.shape==='Round')).sort((a,b)=>a.price-b.price)[0];
+ const allowed=p.mode==='custom'&&(band?!blueBand:record?.natural!=null);
  const controls=document.getElementById('dailyControls')||document.getElementById('fixedControls');
  if(controls)new MutationObserver(()=>{const locked=controls.disabled||!!document.querySelector('#dailyForm[hidden],#fixedForm[hidden]');panel.inert=locked;lab.disabled=natural.disabled=locked;}).observe(controls,{attributes:true,attributeFilter:['disabled']});
  function quote(){window.VDCheckout?.setOrigin(origin,groups.map((g,i)=>({naturalId:g.id,qty:window.VDDesignRules.hasFixedRingCounts(p)?design[i].qty:g.qty})));}
@@ -33,7 +35,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }else{document.getElementById('productCheckout').hidden=false;if(p.mode==='custom')quote();if(p.mode==='silver')document.querySelector('.product-price').textContent=money(p.price)+' GBP';}
 
  }
- function renderUnavailable(){panel.replaceChildren(node('h2','',t('Let’s select every stone together.','讓我們一起挑選每一顆鑽石。')),node('p','',t(p.mode==='silver'||record?.labOnly?'This fixed design is currently available online with its listed lab-grown diamonds. Please contact the atelier for a natural-diamond version.':'A complete natural-diamond price is not available for every required stone size in this design. We will not mix in lab-grown accents or quote an incomplete piece.','此設計未能為所有天然鑽石提供完整網上報價，請預約諮詢。')));const a=node('a','enquiry-button',t('Book a natural-diamond appointment','預約天然鑽石諮詢'));a.href='https://calendly.com/general-victoria-diamonds/30min?utm_content='+encodeURIComponent(p.id);a.target='_blank';a.rel='noopener';panel.append(a);}
+ function renderUnavailable(){panel.replaceChildren(node('h2','',t('Let’s select every stone together.','讓我們一起挑選每一顆鑽石。')),node('p','',blueBand?t('Natural blue diamonds for Blue Interval require an individual quote. Book an appointment or select Lab-grown to order online.','Blue Interval 的天然藍鑽需個別報價。請預約諮詢，或選擇培育鑽石於網上訂購。'):t(p.mode==='silver'||record?.labOnly?'This fixed design is currently available online with its listed lab-grown diamonds. Please contact the atelier for a natural-diamond version.':'A complete natural-diamond price is not available for every required stone size in this design. We will not mix in lab-grown accents or quote an incomplete piece.','此設計未能為所有天然鑽石提供完整網上報價，請預約諮詢。')));const a=node('a','enquiry-button',t('Book a natural-diamond appointment','預約天然鑽石諮詢'));a.href='https://calendly.com/general-victoria-diamonds/30min?utm_content='+encodeURIComponent(p.id);a.target='_blank';a.rel='noopener';panel.append(a);}
  function renderTennis(){
   const rules=window.VDTennisNatural,total=rules.totalCarat(p,record),current=groups[0];
   panel.replaceChildren(node('h2','',t('Choose your bracelet diamonds.','選擇手鏈鑽石。')),node('p','natural-intro',t('Choose a shape and total diamond weight.','選擇形狀及鑽石總重。')));
@@ -47,7 +49,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function choose(carat){let stone=rules.select(data.items,selectedShape,carat,p.preset.stoneCount?Number(carat)*p.preset.stoneCount:total);if(!stone)stone=sizes.map(c=>rules.select(data.items,selectedShape,c,p.preset.stoneCount?c*p.preset.stoneCount:total)).find(Boolean);groups=stone?[stone]:[];renderTennis();quote();}
  }
  function render(){
-  if(p.preset?.fixedGraduated){
+  if(band||p.preset?.fixedGraduated){
    panel.replaceChildren(node('h2','',t('Fixed natural diamond arrangement','固定天然鑽石配置')),node('p','natural-current',groups.reduce((sum,g)=>sum+g.qty*g.carat,0).toFixed(2)+' ct '+t('total','總重')));return;
   }
   if(p.collection==='tennisCollection'&&window.VDTennisNatural){const total=window.VDTennisNatural.totalCarat(p,record),stone=window.VDTennisNatural.select(data.items,selectedShape,groups[0]?.carat,p.preset.stoneCount?Number(groups[0]?.carat)*p.preset.stoneCount:total);groups=stone?[stone]:[];renderTennis();return;}
