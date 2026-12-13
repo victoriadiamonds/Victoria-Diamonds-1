@@ -45,7 +45,10 @@
  metalChoice.onchange=()=>request.querySelector('a').href=enquiry+encodeURIComponent(' Please quote this design in '+metalChoice.value+'.');
  metalChoice.onchange();
  if(!p.preset?.weddingBand)document.getElementById('order').after(request);
- if(p.preset?.lockDiamonds)document.querySelector('.product-intro > p:not(.eyebrow)').textContent=t('Choose your preferred metal below. The diamond sizes, quality and stone counts are fixed for this design.','於下方選擇喜愛的金屬材質，此設計的鑽石大小、級別及數量已固定。');
+ if(p.preset?.weddingBand){
+  const intro=document.querySelector('.product-intro');
+  intro.querySelector('p:last-child').textContent=t('Choose your metal for this fixed lab-grown diamond design.','請為這款固定培育鑽石設計選擇金屬。');
+ }else if(p.preset?.lockDiamonds)document.querySelector('.product-intro > p:not(.eyebrow)').textContent=t('Choose your preferred metal below. The diamond sizes, quality and stone counts are fixed for this design.','於下方選擇喜愛的金屬材質，此設計的鑽石大小、級別及數量已固定。');
  if(p.id==='ow_s_amour'){
   const note=document.createElement('p');
   note.textContent=t('Original band · 12 ct total. The online price reflects your selected configuration.','原款戒指共 12 克拉。網上價格按所選配置計算。');
