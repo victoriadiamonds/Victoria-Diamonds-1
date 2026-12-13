@@ -10,7 +10,21 @@
   return Boolean(p.haloDesign||p.lockAccentSize||p.preset?.lockAccentSize)||carat<=0.20||(carat<=0.25&&stone.qty>=10);
  };
  const hasAccents=p=>diamonds(p).some((d,i)=>isAccent(p,i));
- const publicDetails=p=>(p.details||[]).filter(d=>!['hiddenHalo','paveBand','secondarySide','finishingSide'].includes(d.key)&&!(hasAccents(p)&&['sideStone','mainSide','stoneCount','totalKarat','info'].includes(d.key)));
+ const smallTotal=p=>{
+  const rows=diamonds(p),facts=p.details||[],preset=p.preset||p;
+  const each=facts.find(d=>d.key==='eachDiamond')?.value;
+  const match=String(each||'').match(/^([0-9.]+)\s*(?:ct\s*)?[x×(]\s*(\d+)/i);
+  const total=parseFloat(facts.find(d=>d.key==='totalKarat')?.value||p.totalWeight||p.total);
+  if(parseFloat(each)<1&&(total||match))return total||Number(match[1])*Number(match[2]);
+  if(!rows.length||!rows.every(d=>Number(d.carat)<1))return 0;
+  return total||rows.reduce((sum,d,i)=>sum+Number(d.carat)*(i===0&&preset.stoneCount||d.qty||1),0)*(preset.stackingSetMultiplier||1);
+ };
+ const publicDetails=p=>{
+  const weight=smallTotal(p);
+  if(weight)return [{key:'totalKarat',value:weight.toFixed(2)+' ct'}];
+  return originalFacts(p).filter(d=>!['diamondPrice','metalPrice'].includes(d.key));
+ };
+ const originalFacts=p=>(p.details||[]).filter(d=>!['hiddenHalo','paveBand','secondarySide','finishingSide'].includes(d.key)&&!(hasAccents(p)&&['sideStone','mainSide','stoneCount','totalKarat','info'].includes(d.key)));
  const hasFixedRingCounts=p=>String(p.preset?.type||p.type).toLowerCase()==='ring';
- window.VDDesignRules={hasFixedRingCounts,isPerStone:p=>perStone.has(p.id),isAccent,hasAccents,publicDetails};
+ window.VDDesignRules={smallTotal,hasFixedRingCounts,isPerStone:p=>perStone.has(p.id),isAccent,hasAccents,publicDetails};
 })();

@@ -58,13 +58,20 @@
   quote=null;version++;controller?.abort();field('dailySubmit').disabled=true;totals(null);field('dailyRetry').hidden=true;
   status(t('Checking your price…','正在核對價格…'),false,diamondOrigin!==null&&(diamondOrigin!=='natural'||naturalGroups.length>0));
   field('dailyCaratTotal').textContent=(read().diamonds.reduce((sum,d)=>sum+Number(d.carat??window.VDDiamondCatalogue?.items?.find(stone=>stone.id===d.naturalId)?.carat??0)*d.qty,0)*(selected.stackingSetMultiplier||1)).toFixed(2)+' ct';
-  const count=field('dailyBraceletStoneCount');if(count){const carat=Number(field('dailyCarat0').value),qty=selected.necklaceLengths?Math.round((Number(field('dailyNecklaceLength').value)*25.4-10)/(({'0.05':2.4,'0.10':3,'0.15':3.4,'0.20':3.8})[carat.toFixed(2)]+0.2)):selected.id==='tennis_oval_riviere'?Math.round(selected.stoneCount*Number(field('dailyBraceletSize').value.split('|')[1]||6.5)/6.5):selected.stoneCount,total=qty*carat;count.hidden=diamondOrigin==='natural';count.textContent=Number.isInteger(qty)?(selected.necklaceLengths?t('Estimated diamonds per necklace: ','每條項鏈估計鑽石數量：'):t('Configured diamonds per bracelet: ','每條手鏈設定鑽石數量：'))+qty+' × '+carat.toFixed(2)+' ct · '+total.toFixed(2)+' ct '+t('total. Final fit and construction require atelier confirmation.','總重。最終尺寸及結構須由工作室確認。'):t('Stone count requires atelier confirmation.','鑽石數量須由工作室確認。');const legend=field('dailyCarat0').closest('.configuration-options')?.querySelector('legend');if(legend)legend.textContent=t('Carat per stone · Total: ','每顆克拉 · 總重：')+total.toFixed(2)+' ct';}
+  const count=field('dailyBraceletStoneCount');if(count){const carat=Number(field('dailyCarat0').value),qty=designCount(carat),total=qty*carat;count.hidden=diamondOrigin==='natural';count.textContent=Number.isInteger(qty)?total.toFixed(2)+' ct '+t('total','總重'):'';}
   field('dailyKaratWrap').hidden=!['gold','white-gold'].includes(field('dailyMetal').value);field('dailyPurityWrap').hidden=field('dailyMetal').value!=='silver';
   syncChoices();
   clearTimeout(timer);timer=setTimeout(refreshQuote,250);
  }
+ function designCount(carat){
+  return selected.necklaceLengths?Math.round((Number(field('dailyNecklaceLength').value)*25.4-10)/(({'0.05':2.4,'0.10':3,'0.15':3.4,'0.20':3.8})[carat.toFixed(2)]+0.2)):selected.id==='tennis_oval_riviere'?Math.round(selected.stoneCount*Number(field('dailyBraceletSize').value.split('|')[1]||6.5)/6.5):selected.stoneCount;
+ }
  function syncChoices(){
   dialog.querySelectorAll('.configuration-choice input').forEach(input=>{input.checked=field(input.dataset.select).value===input.value;});
+  dialog.querySelectorAll('input[data-select="dailyCarat0"]').forEach(input=>{
+   const carat=Number(input.value),qty=designCount(carat);
+   if(carat&&qty)input.nextElementSibling.querySelector('.weight-label').textContent=(qty*carat).toFixed(2)+' ct';
+  });
   const gold=dialog.querySelectorAll('[data-metal-badge="gold"], [data-metal-badge="white-gold"]'),silver=dialog.querySelector('[data-metal-badge="silver"]');
   gold.forEach(badge=>{badge.textContent=field('dailyKarat').value+'K';});
   if(silver)silver.textContent=field('dailyPurity').value;
@@ -89,10 +96,16 @@
     if(metal){const swatch=document.createElement('span');swatch.className='metal-swatch metal-'+option.value;swatch.setAttribute('aria-hidden','true');const badge=document.createElement('span');badge.dataset.metalBadge=option.value;badge.textContent=option.value==='platinum'?'Pt':['gold','white-gold'].includes(option.value)?field('dailyKarat').value+'K':field('dailyPurity').value;swatch.append(badge);face.append(swatch);}
     if(diamond&&Number(option.value)>0){const illustration=document.createElement('span');illustration.className='diamond-size';illustration.setAttribute('aria-hidden','true');const size=43*Math.cbrt(Number(option.value));illustration.style.setProperty('--stone-size',size+'px');illustration.innerHTML=window.VDDiamondVisuals.icon(selected.haloDesign&&select.id==='dailyCarat0'?'Oval':'Round');face.append(illustration);}
     const text=document.createElement('span');text.textContent=metal?{gold:t('Yellow gold','黃金'),'white-gold':t('White gold','白金'),silver:t('Silver','白銀'),platinum:t('Platinum','鉑金')}[option.value]:option.textContent;
+    if(diamond&&Number(option.value)>0){
+     text.className='weight-label';
+     const index=Number(select.id.slice('dailyCarat'.length));
+     const qty=selected.stoneCount||Number(field('dailyQty'+index).value)||1;
+     legend.textContent=t('Total diamond weight','鑽石總重');
+     text.textContent=(Number(option.value)*qty*(selected.stackingSetMultiplier||1)).toFixed(2)+' ct';
+    }
     face.append(text);
-    if(diamond&&Number(option.value)>0&&['bracelet','necklace'].includes(selected.type)){const width=document.createElement('small');width.className='stone-width-guide';width.textContent=t('Approx. width guide ≈ ','參考闊度約 ')+(6.5*Math.cbrt(Number(option.value))).toFixed(1)+t(' mm (round stone; setting varies)',' 毫米（圓形鑽石；鑲座尺寸或有不同）');face.append(width);}
 
-    if(selected.diamondPriceOptions&&!selected.necklaceLengths&&selected.id!=='tennis_oval_riviere'&&select.id==='dailyCarat0'){const price=document.createElement('small');price.textContent=money(selected.diamondPriceOptions[option.value]);face.append(price);}
+
     if(select.id==='dailyKarat'){const purity=document.createElement('small');purity.textContent=({9:'375',14:'585',18:'750',22:'916'})[option.value]+' '+t('purity','純度');face.append(purity);}
     label.append(input,face);
     if(select.id.startsWith('dailyQuality')){
@@ -112,7 +125,7 @@
     input.addEventListener('change',()=>{if(input.checked){select.value=input.value;select.dispatchEvent(new Event('input',{bubbles:true}));}});
    });
    select.hidden=true;group.append(select,choices);original.replaceWith(group);
-   if(diamond){const note=document.createElement('p');note.className='choice-note';note.textContent=t('Approximate stone diameters are round-equivalent guides, not finished jewellery widths. Shape, cut and setting affect the finished width; confirm with the atelier. Carat is the weight of each stone.','相對大小僅供參考，並非實際尺寸。克拉為每顆鑽石的重量；此設計的切工固定。');group.append(note);}
+
   });
  }
  function open(p){
@@ -121,11 +134,11 @@
   const options=(p.diamondPriceOptions?Object.keys(p.diamondPriceOptions):(p.allowedCarats||catalogue.carats)).map(c=>`<option value="${c}">${c} ct</option>`).join('');
   const tierNames=['essential','signature','atelier','premium','supreme'],minimumTier=tierNames.indexOf(p.minBraceletTier||'essential');
   const tierOptions=tierNames.map((tier,index)=>`<option value="${tier}" ${index<minimumTier?'disabled':''}>${tier[0].toUpperCase()+tier.slice(1)}</option>`).join('');
-  const diamond=i=>`<fieldset class="daily-diamond"><legend>${i===0?t('Main diamonds','主鑽'):t('Diamond specification ','鑽石規格 ')+(i+1)}</legend><div class="daily-fields"><label>${t('Quality','級別')}<select id="dailyQuality${i}"><option value="select">Select</option><option value="luxe">Luxe</option></select></label><label>${t('Carat per stone','每顆克拉')}<select id="dailyCarat${i}">${i||['foreverBond','singleLady'].includes(p.collection)?`<option value="0">${t('None','無')}</option>`:''}${options}</select></label><label>${t('Number of stones','鑽石數量')}<input id="dailyQty${i}" type="number" min="1" max="100" step="1" value="1" required></label></div></fieldset>`;
+  const diamond=i=>`<fieldset class="daily-diamond"><legend>${i===0?t('Main diamonds','主鑽'):t('Diamond specification ','鑽石規格 ')+(i+1)}</legend><div class="daily-fields"><label>${t('Quality','級別')}<select id="dailyQuality${i}"><option value="select">Select</option><option value="luxe">Luxe</option></select></label><label>${t('Total diamond weight','鑽石總重')}<select id="dailyCarat${i}">${i||['foreverBond','singleLady'].includes(p.collection)?`<option value="0">${t('None','無')}</option>`:''}${options}</select></label><label>${t('Number of stones','鑽石數量')}<input id="dailyQty${i}" type="number" min="1" max="100" step="1" value="1" required></label></div></fieldset>`;
   dialog.innerHTML=`<button type="button" class="daily-close" aria-label="${t('Close customization','關閉訂製')}" id="dailyClose">×</button>
    <div class="daily-heading"><img src="images/${esc(p.thumbnail||p.image)}" alt="${esc(name(p)+' — original jewellery design by Victoria Diamonds')}"><div><p class="daily-eyebrow">${selected.collection==='occasionWear'?t('HIGH NOTE · CUSTOMISE & BUY','華麗樂章 · 訂製及購買'):selected.collection==='mens'?t('MEN’S COLLECTION · CUSTOMISE & BUY','男士系列 · 訂製及購買'):t('DAILY SPARKLE · CUSTOMISE & BUY','日常閃耀 · 訂製及購買')}</p><h2 id="dailyCheckoutTitle">${esc(name(p))}</h2><p>${t('Choose your materials and diamonds. The photograph shows the original design; your selections define your order.','選擇材質及鑽石。照片展示原始設計，訂單以您所選的規格為準。')}</p></div></div>
    <form id="dailyForm"><fieldset id="dailyControls"><legend class="daily-sr">${t('Your configuration','您的訂製規格')}</legend>
-   <h3>${t('Precious metal','貴金屬')}</h3><div class="daily-fields"><label>${t('Metal','材質')}<select id="dailyMetal"><option value="gold">${t('Gold','黃金')}</option>${p.prism?`<option value="white-gold">${t('White gold','白金')}</option>`:''}<option value="platinum">${t('Platinum','鉑金')}</option></select></label><label id="dailyKaratWrap">${t('Gold karat','黃金純度')}<select id="dailyKarat"><option value="9">9K</option><option value="14">14K</option><option value="18" selected>18K</option><option value="22">22K</option></select></label><label id="dailyPurityWrap" hidden>${t('Silver purity','白銀純度')}<select id="dailyPurity"><option value="925">Sterling 925</option></select></label><label ${p.type!=='bracelet'?'hidden':''}>${t('Bracelet specification','手鏈規格')}<select id="dailyTier">${tierOptions}</select></label></div>
+   <h3>${t('Precious metal','貴金屬')}</h3><div class="daily-fields"><label>${t('Metal','材質')}<select id="dailyMetal"><option value="gold">${t('Gold','黃金')}</option>${p.prism?`<option value="white-gold">${t('White gold','白金')}</option>`:''}<option value="silver">${t('Sterling silver 925','925 純銀')}</option><option value="platinum">${t('Platinum','鉑金')}</option></select></label><label id="dailyKaratWrap">${t('Gold karat','黃金純度')}<select id="dailyKarat"><option value="9">9K</option><option value="14">14K</option><option value="18" selected>18K</option><option value="22">22K</option></select></label><label id="dailyPurityWrap" hidden>${t('Silver purity','白銀純度')}<select id="dailyPurity"><option value="925">Sterling 925</option></select></label><label ${p.type!=='bracelet'?'hidden':''}>${t('Bracelet specification','手鏈規格')}<select id="dailyTier">${tierOptions}</select></label></div>
    ${p.type==='bracelet'?`<div class="daily-fields"><label>${t('Bracelet size','手鏈尺寸')}<select id="dailyBraceletSize" required><option value="2.5|6.5">2.5 mm × 6.5 in</option><option value="2.5|7">2.5 mm × 7 in</option><option value="3|6.5">3 mm × 6.5 in</option><option value="3|7">3 mm × 7 in</option></select></label></div><p class="daily-note">${t('Requested width and length; final fit and construction are confirmed by our atelier.','所選闊度及長度須由工作室確認。')}</p>`:''}
    ${p.necklaceLengths?`<div class="daily-fields"><label>${t('Necklace length','項鏈長度')}<select id="dailyNecklaceLength">${p.necklaceLengths.map(length=>`<option value="${length}">${length} inches · ${(length*2.54).toFixed(2)} cm</option>`).join('')}</select></label></div><p class="daily-note">Diamond counts and total carat weight are estimated from length and stone size; final construction is confirmed by our atelier.</p>`:''}<h3>${t('Diamonds','鑽石')}</h3>${diamond(0)}<details id="dailyAdditional"><summary>${t('Other principal diamonds','其他主要鑽石')}</summary>${diamond(1)+diamond(2)+diamond(3)}</details>
    <div class="daily-fields daily-order"><label>${p.soldAsPair?t('Order quantity · complete pairs (1–10)','訂購數量 · 完整對數（1–10）'):p.soldAsSet?t('Order quantity · complete sets (1–10)','訂購數量 · 完整套數（1–10）'):t('Order quantity · complete pieces (1–10)','訂購數量 · 完整件數（1–10）')}<input id="dailyQuantity" type="number" min="1" max="10" step="1" value="1" required></label><label>${t('Payment option','付款方式')}<select id="dailyPayment"><option value="50" selected>${t('50% down payment','50% 訂金')}</option><option value="100">${t('Pay in full','全額付款')}</option></select></label></div>
@@ -148,28 +161,28 @@
    dialog.querySelectorAll('.daily-diamond input,.daily-diamond select').forEach(control=>control.disabled=true);
    dialog.querySelectorAll('.daily-diamond').forEach(group=>group.hidden=true);
    field('dailyAdditional').hidden=true;
-   const note=document.createElement('p');note.className='daily-note lab-design-note';note.textContent=t('Fixed diamond design: ','固定鑽石設計：')+p.diamonds.map(d=>`${d.carat} ct × ${d.qty}`).join(' · ')+t(p.soldAsPair?' per pair. Diamond sizes, quantities and quality are predetermined. You can choose your metal.':' per piece. Diamond sizes, quantities and quality are predetermined. You can choose your metal.','（每對）。鑽石大小、數量及級別已固定，您可選擇金屬材質。');field('dailyAdditional').before(note);
+   const note=document.createElement('p');note.className='daily-note lab-design-note';note.textContent=t('Total diamond weight · ','鑽石總重 · ')+(p.diamonds.reduce((sum,d)=>sum+d.carat*d.qty,0)*(p.stackingSetMultiplier||1)).toFixed(2)+' ct';field('dailyAdditional').before(note);
   }
   if(p.lockBraceletTier){field('dailyTier').disabled=true;field('dailyTier').parentElement.hidden=true;}
 
   if(p.diamondPriceOptions){
    const first=field('dailyCarat0').closest('.daily-diamond');first.querySelector('legend').textContent=p.necklaceLengths?t('Necklace diamond size option','項鏈鑽石大小選項'):t('Bracelet diamond size option','手鏈鑽石大小選項');
    const total=window.VDProducts?.products.find(product=>product.id===p.id)?.details?.find(detail=>detail.key==='totalKarat')?.value;
-   field('dailyCarat0').parentElement.firstChild.textContent=t('Carat per stone','每顆克拉');
+   field('dailyCarat0').parentElement.firstChild.textContent=t('Total diamond weight','鑽石總重');
    [field('dailyQuality0'),field('dailyQty0')].forEach(control=>{control.disabled=true;control.parentElement.hidden=true;});
    field('dailyAdditional').hidden=true;caratSummary.hidden=true;
    const count=document.createElement('p');count.id='dailyBraceletStoneCount';count.className='daily-note lab-design-note';count.setAttribute('aria-live','polite');first.after(count);
-   const note=document.createElement('p');note.className='daily-note lab-design-note';note.textContent=t('Choose the diamond carat option for this bracelet. The diamond portion is added to your selected metal price. The bracelet design and specification are fixed.','選擇此手鏈的鑽石克拉選項。鑽石部分價格加上所選金屬價格，手鏈設計及規格已固定。');first.before(note);
+
   }
   if(window.VDDesignRules?.isPerStone(p)){
    dialog.querySelectorAll('.daily-diamond').forEach((group,i)=>{
     group.hidden=i>=p.diamonds.length;
-    group.querySelector('legend').textContent=t('Diamond size per stone','每顆鑽石大小')+(p.diamonds.length>1?' · '+(i+1):'');
+    group.querySelector('legend').textContent=t('Diamond weight','鑽石重量');
     const quantity=field('dailyQty'+i);quantity.disabled=true;quantity.parentElement.hidden=false;quantity.parentElement.firstChild.textContent=t('Diamonds per ring · fixed count','每枚戒指鑽石數量 · 固定');
     if(i<p.diamonds.length)field('dailyCarat'+i).querySelector('option[value="0"]')?.remove();
    });
    field('dailyAdditional').hidden=p.diamonds.length<2;field('dailyAdditional').open=true;
-   const note=document.createElement('p');note.className='daily-note';note.textContent=t('Carat is the weight of each stone. The configured stone count is fixed for this design.','克拉為每顆鑽石的重量，此設計的鑽石數量已固定。');field('dailyAdditional').before(note);
+
   }
   if(p.lockStoneCounts){
    p.diamonds.forEach((d,i)=>{const qty=field('dailyQty'+i);qty.disabled=true;qty.parentElement.hidden=false;qty.parentElement.firstChild.textContent=i===0?t('Centre stones · fixed count','主石數量 · 固定'):t('Halo and band stones · fixed count','光環及戒臂鑽石數量 · 固定');if(i>0&&p.lockAccentSize){field('dailyCarat'+i).disabled=true;field('dailyCarat'+i).parentElement.hidden=true;const size=document.createElement('p');size.className='daily-note';size.textContent=t('Fixed round accents: 0.05 ct per stone','固定圓形配石：每顆 0.05 ct');field('dailyQty'+i).parentElement.before(size);}});
@@ -207,6 +220,7 @@
     group.hidden=true;group.dataset.labHidden='true';
     group.querySelectorAll('input,select').forEach(control=>control.disabled=true);
    }else if(!group.hidden)visibleGroups.push(i);
+  dialog.querySelectorAll('[id^=dailyQty]').forEach(input=>{input.parentElement.hidden=true;});
   });
   field('dailyAdditional').hidden=!visibleGroups.some(i=>i>0);
   if(!field('dailyAdditional').hidden)field('dailyAdditional').querySelector('summary').textContent=t('Other principal diamonds','其他主要鑽石');

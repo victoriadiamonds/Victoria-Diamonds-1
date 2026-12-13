@@ -33,6 +33,18 @@
  <p class="shipping-assurance">${t('Protected shipping. Free shipping on all orders over £1,000.','受保障配送。所有超過 £1,000 的訂單免運費。')}</p>
  <a class="order-help" href="${enquiry}" target="_blank" rel="noopener">${t('Need help choosing? Ask us about this piece','需要協助選擇？查詢此作品')}</a>
  <section class="product-details"><details><summary>${t('Original design details','原始設計詳情')}</summary><dl>${originalMetal?`<dt>${t('Metal','材質')}</dt><dd>${esc(originalMetal)}</dd>`:''}${details}</dl>${p.mode==='custom'&&!centreRing?`<p>${t('These are the catalogue details of the original design. Your configured stone total and price above apply to your custom order; starting selections may differ from the photograph.','以上為原始設計的目錄資料。訂製訂單以您於上方選擇的鑽石總重及價格為準；初始選項可能與圖片不同。')}</p>`:''}</details><details><summary>${t('Ordering & payment','訂購及付款')}</summary><p>${p.mode==='enquiry'?t('Contact the atelier for a personalised quotation before ordering.','訂購前請聯絡工作室索取個人化報價。'):t('Enter your name and email to receive a secure payment link. You will complete payment through the link in your email. Submitting this form does not charge your card.','輸入姓名及電郵以接收安全付款連結，並透過電郵中的連結完成付款。提交此表格不會扣款。')}</p><p>${t('Please confirm sizing and delivery requirements with us. See our','請與我們確認尺寸及配送需求。請參閱')} <a href="${zh?'T&C-zh-HK.pdf':'T&C.pdf'}" target="_blank" rel="noopener">${t('terms and conditions','條款及細則')}</a>.</p></details><details><summary>${t('Caring for your jewellery','珠寶保養')}</summary><p><a href="Jewelry-Care.pdf" target="_blank" rel="noopener">${t('Read our jewellery care guide','閱讀珠寶保養指南')}</a></p></details></section></div></div>`;
+ // Bespoke requests never change the payment configuration.
+ const request=document.createElement('details');
+ request.className='product-details';
+ request.innerHTML=`<summary>${t('Request another metal','查詢其他金屬')}</summary>
+ <label>${t('Metal for atelier quotation','訂製金屬報價')} <select></select></label>
+ <p>${t('The online price applies to the checkout selection only.','網上價格僅適用於結帳時所選的金屬。')}</p>
+ <a class="order-help" target="_blank" rel="noopener">${t('Request a quote on WhatsApp','透過 WhatsApp 查詢報價')}</a>`;
+ const metalChoice=request.querySelector('select');
+ for(const metal of ['18K yellow gold','18K white gold','18K rose gold','Platinum','Sterling silver','Other'])metalChoice.add(new Option(metal,metal));
+ metalChoice.onchange=()=>request.querySelector('a').href=enquiry+encodeURIComponent(' Please quote this design in '+metalChoice.value+'.');
+ metalChoice.onchange();
+ document.getElementById('order').after(request);
  if(p.preset?.lockDiamonds)document.querySelector('.product-intro > p:not(.eyebrow)').textContent=t('Choose your preferred metal below. The diamond sizes, quality and stone counts are fixed for this design.','於下方選擇喜愛的金屬材質，此設計的鑽石大小、級別及數量已固定。');
  if(p.id==='ow_s_amour'){
   const note=document.createElement('p');

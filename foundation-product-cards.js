@@ -35,7 +35,8 @@
   const preset=product.preset;
   const configured=(preset?.diamonds||[]).filter((d,i)=>!window.VDDesignRules.isAccent(product,i))
    .map(d=>d.carat+' ct × '+d.qty).join(' · ');
-  const stoneText=[each,weight&&t('Total weight · ','總重量 · ')+weight].filter(Boolean).join(' · ')||
+  const small=window.VDDesignRules.smallTotal(product);
+  const stoneText=small?t('Total weight · ','總重量 · ')+small.toFixed(2)+' ct':[each,weight&&t('Total weight · ','總重量 · ')+weight].filter(Boolean).join(' · ')||
    (centre?t('Centre stone · ','主石 · ')+centre:product.stone)||
    (configured&&t('Starting configuration · ','起始配置 · ')+configured);
   if(metal)specs.append(element('p','vd-card__meta',/^Sterling 925(?: silver)?$/i.test(metal)?'Sterling 925 Silver':metal));
