@@ -57,58 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
        cut();ellipse(216,139,56,11);ellipse(87,152,57,12);
        ellipse(221,161,8);ellipse(85,178,8);
      },
-     ds_m_eternity(){
-       band(150,150,115,38,[150,151,100,20]);
-       path('M33 139 C55 183 245 183 267 139 V191 H33Z');
-     },
-     ds_m_splendor(){
-       path('M36 126 C36 85 264 85 264 126 L263 157 C260 198 40 198 37 157Z');
-       cut();ellipse(150,139,96,10);
-       path('M35 122 C55 156 245 156 265 122 V139 C238 174 62 174 35 139Z M35 147 C64 177 236 177 265 147 V190 H35Z');
-       path('M150 131 C107 182 121 210 150 210 C179 210 193 182 150 131Z');
-     },
-     ow_s_tranquility(){
-       path('M29 133 C32 85 269 85 272 133 Q277 168 244 167 L195 176 H106 L55 167 Q23 168 29 133');
-       cut();ellipse(150,139,102,20);ellipse(150,173,36);
-       for(const x of [67,84,104,196,216,233])ellipse(x,x===84||x===216?154:162,9);
-       row([92,208],171,9);
-     },
-     ow_m_athena(){
-       path('M19 136 C19 90 279 82 282 136 Q282 177 220 167 Q190 160 178 116 Q158 94 123 102 L124 118 Q59 117 37 137 L98 160 Q100 140 108 144 Q133 198 177 183 L178 201 Q142 200 20 147Z');
-       cut();ellipse(151,148,44,42);
-       path('M40 136 Q56 116 124 118 L103 161Z M207 119 Q254 121 262 137 L222 147Z');
-     },
-     ow_m_fae(){
-       path('M27 135 C31 87 270 87 273 135 L248 151 Q150 106 52 151Z');
-       cut();ellipse(150,142,101,22);ellipse(150,175,41);
-     },
-     ow_m_skylar(){
-       path('M22 126 C24 71 276 71 278 126 L274 155 L213 178 L150 165 L87 178 L26 155Z');
-       cut();ellipse(150,127,106,21);ellipse(150,171,38);
-       for(const [x,y,r] of [[36,145,9],[59,155,11],[86,162,13]]) {
-         ellipse(x,y,r,r+1);ellipse(300-x,y,r,r+1);
-       }
-     },
-     ow_m_celestia(){
-       path('M23 141 C23 85 277 85 277 141 L263 155 Q150 124 37 155Z');
-       cut();ellipse(150,139,105,18);ellipse(150,168,44);
-       for(const x of [55,76,96,204,224,245])ellipse(x,160,15,19);
-     },
-     fb_m_eternal_connection(){
-       path('M12 137 C12 100 155 100 155 137 L154 160 C154 185 12 185 12 160Z M157 146 C157 112 290 112 290 146 L289 159 Q222 188 157 159Z');
-       cut();ellipse(83,141,59,10);ellipse(222,145,54,10);
-       ellipse(83,165,11);ellipse(222,172,22);ellipse(170,158,9,12);ellipse(276,158,9,12);
-     },
-     fb_s_moment_to_shine(){
-       path('M27 130 C30 85 270 85 273 130 L249 141 Q150 115 51 141Z');
-       cut();ellipse(150,136,104,13);ellipse(150,165,52,55);
-     },
-     fb_m_destiny_couple(){
-       ellipse(198,158,82,46);ellipse(86,136,74,25,-.35);
-       cut();ellipse(86,133,62,13,-.35);
-       path('M150 140 Q227 122 269 145 Q243 176 153 162 L128 155Z');
-       row([177,191,205],189,7.5);ellipse(89,154,72,8,-.34);
-     },
      fb_s_frost_trio(){cut();row([98,202],173,17,18);ellipse(150,174,21);},
      fb_s_frosted_pair(){cut();row([111,189],172,15);},
      fb_s_bright_interval(){
@@ -116,9 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
        for(const [x,y,r] of [[57,166,10],[85,168,12],[116,170,13]]) {
          ellipse(x,y,r);ellipse(305-x,y,r);
        }
-     },
-     fb_s_twin_meridian(){
-       cut();for(const y of [143,176])row([44,64,87,112,138,164,190,215,238,258],y,12,14);
      },
      fb_s_blue_interval(){
        cut();row([25,52,82,116,151,187,221,251,278],155,17,19);
@@ -130,20 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
      fb_s_glacier_half(){
        cut();for(const x of [24,35,50,71,95,122,150,178,205,229,250,265,276])
          ellipse(x,173-.0011*(x-150)**2,Math.min(13,5+(126-Math.abs(x-150))*.25),14);
-     },
-     sl_r_cushion_bypass_swirl(){
-       path('M57 155 Q96 82 146 145 Q170 153 206 142 Q240 134 244 164 L228 180 Q150 208 69 178Z');
-       cut();path('M71 165 Q96 119 132 153 Q160 186 222 165 Q185 187 71 165Z M57 154 Q92 80 149 145 Q160 158 229 140 L244 157 Q211 151 176 165 Q147 166 126 144 Q96 116 57 154Z');
-       pen.fillRect(132,105,45,47);
-     },
-     sl_r_marquise_crown_cluster(){
-       path('M34 164 Q40 148 92 148 L133 179 H167 L206 148 Q266 148 266 164 L264 176 Q150 211 35 176Z');
-       cut();ellipse(150,173,88,5);ellipse(150,150,29,55);
-       ellipse(111,158,14,31,-.75);ellipse(186,158,14,31,.75);
-     },
-     sl_r_pear_solitaire_tapered(){
-       path('M31 155 C31 132 269 132 269 155 L266 168 Q150 184 33 168Z');
-       cut();ellipse(150,157,95,4);ellipse(150,160,40,58);
      },
      mens_sterling_signet_ring(){
        pen.fillRect(73,108,154,81);cut();pen.fillRect(113,131,74,53);
@@ -169,25 +100,29 @@ document.addEventListener('DOMContentLoaded', () => {
    };
    if(!w)return Object.hasOwn(masks,id);
    if(!Object.hasOwn(masks,id))return null;
-   if(/^fb_s_(frost_trio|frosted_pair|bright_interval|twin_meridian|blue_interval|offset_meridian|glacier_half)$/.test(id))pen.fillRect(0,0,300,300);
+   if(/^fb_s_(frost_trio|frosted_pair|bright_interval|blue_interval|offset_meridian|glacier_half)$/.test(id))pen.fillRect(0,0,300,300);
    masks[id]();
-   // Restore the metal tips that overlap the silhouettes of centre stones.
-   const tips={
-     ow_s_tranquility:[[121,146],[178,146],[121,199],[178,199]],
-     ow_m_fae:[[150,132],[150,215],[112,151],[188,151],[112,195],[188,195]],
-     ow_m_skylar:[[150,133],[150,210],[114,150],[187,150],[114,191],[187,191]],
-     ow_m_celestia:[[118,136],[182,136],[118,197],[182,197]],
-     ds_m_splendor:[[151,132,4],[126,198],[174,198]],
-     sl_r_pear_solitaire_tapered:[[150,92,7],[116,196,7],[184,196,7]],
-     sl_r_cushion_bypass_swirl:[[137,113,4],[170,112,4],[139,151,4],[173,148,4]],
-     sl_r_marquise_crown_cluster:[[149,94,5],[90,140,5],[205,140,5]]
-   };
-   pen.globalCompositeOperation='source-over';
-   for(const [x,y,r=6] of tips[id]||[])ellipse(x,y,r);
+
    return pen.getImageData(0,0,w,h).data;
  }
- const hasMask=metalMask(0,0);
- const nativeFinish=id==='fb_s_ember_trio'?'rose':
+ const studio = [
+   'ds_m_eternity',
+   'ds_m_splendor',
+   'ow_s_tranquility',
+   'ow_m_athena',
+   'ow_m_fae',
+   'ow_m_skylar',
+   'ow_m_celestia',
+   'fb_m_eternal_connection',
+   'fb_s_moment_to_shine',
+   'fb_m_destiny_couple',
+   'fb_s_twin_meridian',
+   'sl_r_cushion_bypass_swirl',
+   'sl_r_marquise_crown_cluster',
+   'sl_r_pear_solitaire_tapered'
+ ].includes(id);
+ const hasMask=!studio && metalMask(0,0);
+ const nativeFinish=studio?'silver':id==='fb_s_ember_trio'?'rose':
    ['fb_s_wedding_bands','fb_l_eternal_promise_set'].includes(id)?'original':hasMask?'white':'gold';
  // Recompute from the master every time so switching finishes never compounds colour.
  function render(image, key) {
@@ -237,12 +172,15 @@ document.addEventListener('DOMContentLoaded', () => {
    if(key!=='original' && key!==nativeFinish) {
      try {
        const image=new Image();
-       image.src=source;
+       image.src=studio ? 'images/metals/'+id+'-'+key+'.webp' : source;
        await image.decode();
        if(current!==revision) return;
-       const blob=await render(image,key);
-       if(current!==revision) return;
-       next=URL.createObjectURL(blob);
+       if(studio) next=image.src;
+       else {
+         const blob=await render(image,key);
+         if(current!==revision) return;
+         next=URL.createObjectURL(blob);
+       }
      } catch {
        if(current!==revision) return;
        show('original');
@@ -256,11 +194,11 @@ document.addEventListener('DOMContentLoaded', () => {
    photo.alt=url ? product.name+' — '+labels[keys.indexOf(key)] : alt;
    const thumb=document.querySelector('#productCheckout .daily-heading img');
    if(thumb){thumb.src=photo.src;thumb.alt=photo.alt;}
-   if(previous) URL.revokeObjectURL(previous);
+   if(previous?.startsWith('blob:')) URL.revokeObjectURL(previous);
    if(caption && !product.wearingImage) caption.hidden=!!url;
  }
  // Prism changes the master when the customer changes stone colour or view.
- new MutationObserver(()=>{
+ if(!studio) new MutationObserver(()=>{
    if(photo.src===url || photo.src===source) return;
    source=photo.src;
    alt=photo.alt;
