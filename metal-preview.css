@@ -1,0 +1,10 @@
+.finish-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.finish-preview button{display:grid;justify-items:center;align-content:center;flex:1 0 70px;gap:5px;padding:7px 3px;background:white;border:1px solid #dfd9d2;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+.finish-preview button[aria-pressed=true]{border-color:#846632;box-shadow:inset 0 0 0 1px #846632}
+.finish-preview button:before{content:"";width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;background:linear-gradient(130deg,var(--metal),white 40%,var(--metal) 75%,white)}
+.finish-preview [data-finish=original]:before{background:linear-gradient(130deg,#e6c172 50%,#c0c2c6 50%)}
+.finish-preview [data-finish=gold]{--metal:#dca639}
+.finish-preview [data-finish=rose]{--metal:#cf876c}
+.finish-preview [data-finish=platinum]{--metal:#868d99}
+.finish-preview [data-finish=silver]{--metal:#c3cad2}
+.finish-preview [data-finish=white]{--metal:#c3baaa}
