@@ -1346,3 +1346,19 @@ dialog.diamond-origin-dialog[open] { display: block; position: fixed; inset: 0; 
   .showcase-card .vd-card__specs .vd-card__meta,
   .showcase-card .vd-card__note { font-size:.75rem; line-height:1.45; overflow-wrap:anywhere; }
 }
+
+@font-face { font-family: Ever; src: url(ever.woff2) format('woff2'); font-display: swap; }
+.vd-ever { display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; font: 36px/1 Ever,serif; letter-spacing:-.06em; color:var(--ink); }
+.vd-ever:hover { color:var(--gold); text-decoration:none; }
+@media (min-width:1024px) and (max-width:1370px) {
+  .vd-header:has(.vd-ever) :is(.vd-actions,.vd-header__row,.vd-nav) { gap:clamp(8px,1vw,14px); }
+  .vd-header:has(.vd-ever) .vd-book { padding-inline:10px; }
+}
+@media (max-width:599px) {
+  .vd-actions:has(.vd-ever) { gap:3px; }
+  .vd-ever { font-size:29px; }
+  .vd-header:has(.vd-ever) .vd-logo { left:43%; font-size:clamp(14px,4vw,19px); }
+}
+@media (max-width:389px) {
+  .vd-header:has(.vd-ever) .vd-logo { display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:15px;left:42%; }
+}
