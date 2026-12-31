@@ -12,7 +12,7 @@ test('three stacking sets charge the whole finished configuration three times, i
    const body={productId:id,metal,karat:18,purity:925,diamonds:p.diamonds,quantity,paymentPercentage};
    const q=quoteDaily(body,collection),r=pricing.computePricing(q.params);
    assert.equal(r.stackingSetMultiplier,3);
-   assert.equal(q.total,Math.round((r.jewelleryPrice+r.diamondPrice+r.designFee)*3*quantity*100)/100);
+   assert.equal(q.total,require('./calculator-root.cjs').selling((r.jewelleryPrice+r.diamondPrice+r.designFee)*3*quantity));
    assert.equal(q.due,Math.round(q.total*paymentPercentage)/100);
    assert.equal(quoteDaily({...body,stackingSetMultiplier:1,price:1},collection).total,q.total);
    if(metal==='gold'&&quantity===1)assert.equal(p.price,q.total);

@@ -31,7 +31,7 @@ test('all products, metals, qualities and payment choices agree with server pric
  for(const p of products)for(const metal of ['gold','silver','platinum'])for(const quality of ['select','luxe'])for(const paymentPercentage of [50,100]){
   const input={...body(p),metal,karat:14,paymentPercentage,diamonds:[{carat:p.diamondPriceOptions?'0.25':'0.05',qty:3,quality}],quantity:2};
   const q=quoteDaily(input),computed=pricing.computePricing(q.params);
-  assert.equal(q.total,Math.round(computed.finalTotal*100)/100);assert.equal(q.due,Math.round(q.total*paymentPercentage)/100);assert.equal(Math.round((q.due+q.balance)*100),Math.round(q.total*100));
+  assert.equal(q.total,require('./calculator-root.cjs').selling(computed.finalTotal));assert.equal(q.due,Math.round(q.total*paymentPercentage)/100);assert.equal(Math.round((q.due+q.balance)*100),Math.round(q.total*100));
  }
 });
 test('every offered diamond size and gold karat matches the calculator frontend',()=>{
@@ -51,7 +51,7 @@ test('bracelet specification stays fixed despite a changed request tier',()=>{
  for(const tier of Object.keys(pricing.PRICING_PACKAGE_MATRIX)){
   const q=quoteDaily({...body(p),braceletMetalTier:tier});
   assert.equal(pricing.computePricing(q.params).packageKey,p.braceletMetalTier);
-  assert.equal(q.total,pricing.PRICING_PACKAGE_MATRIX[p.braceletMetalTier]['18K']+pricing.computePricing(q.params).diamondPrice);
+  assert.equal(q.total,require('./calculator-root.cjs').selling(pricing.PRICING_PACKAGE_MATRIX[p.braceletMetalTier]['18K']+pricing.computePricing(q.params).diamondPrice));
  }
 });
 test('tampered prices and internal discounts cannot change customer quote',()=>{
