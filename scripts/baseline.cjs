@@ -4,7 +4,7 @@
 //   node scripts/baseline.cjs compare            # exit 1 if anything differs from .baseline/
 //   node scripts/baseline.cjs compare --no-screens
 //
-// Records: script errors and failed local requests per page, the full product registry (window.VDProducts), fingerprints of generated release files,
+// Records: page titles, script errors and failed local requests per page, the full product registry (window.VDProducts), fingerprints of generated release files,
 // and full-page screenshots of representative pages (mobile and desktop, English and Traditional
 // Chinese) taken with the local Google Chrome in headless mode. Pages are served from this folder;
 // every request to another origin is blocked, so nothing reaches the live calculator.
@@ -86,24 +86,25 @@ async function screenshot(browser,origin,page,viewport,language){
   scrollTo(0,0);await wait(300);
   await Promise.all([...document.images].map(i=>i.complete&&i.naturalWidth?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,5000);})));
   await wait(800);})()`,awaitPromise:true});
+ const {result:{value:title}}=await s('Runtime.evaluate',{expression:'document.title'});
  const {cssContentSize}=await s('Page.getLayoutMetrics');
  const height=Math.min(Math.ceil(cssContentSize.height),16000);
  const {data}=await s('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:viewport.width,height,scale:1}});
  await browser.send('Target.closeTarget',{targetId});
- return {png:Buffer.from(data,'base64'),problems:[...new Set(problems)].sort()};
+ return {png:Buffer.from(data,'base64'),title,problems:[...new Set(problems)].sort()};
 }
 
 async function screens(dir){
  fs.mkdirSync(dir,{recursive:true});
- const server=await serve(),origin='http://127.0.0.1:'+server.address().port,browser=await chrome(),names=[],errors={};
+ const server=await serve(),origin='http://127.0.0.1:'+server.address().port,browser=await chrome(),names=[],errors={},titles={};
  try{
   for(const page of PAGES)for(const [vname,viewport] of Object.entries(VIEWPORTS))for(const language of LANGUAGES){
    const name=page.replace(/[^a-z0-9]+/gi,'_')+'.'+vname+'.'+language+'.png';
    const shot=await screenshot(browser,origin,page,viewport,language);
-   fs.writeFileSync(path.join(dir,name),shot.png);names.push(name);if(shot.problems.length)errors[name]=shot.problems;process.stdout.write('.');
+   fs.writeFileSync(path.join(dir,name),shot.png);names.push(name);if(shot.problems.length)errors[name]=shot.problems;titles[name]=shot.title;process.stdout.write('.');
   }
  }finally{browser.close();server.close();}
- process.stdout.write('\n');fs.writeFileSync(path.join(dir,'errors.json'),JSON.stringify(errors,null,1));return names;
+ process.stdout.write('\n');fs.writeFileSync(path.join(dir,'errors.json'),JSON.stringify(errors,null,1));fs.writeFileSync(path.join(dir,'titles.json'),JSON.stringify(titles,null,1));return names;
 }
 
 async function main(){
@@ -112,7 +113,7 @@ async function main(){
   fs.rmSync(base,{recursive:true,force:true});fs.mkdirSync(base,{recursive:true});
   fs.writeFileSync(path.join(base,'products.json'),products());fs.writeFileSync(path.join(base,'fingerprints.json'),fingerprints());
   if(withScreens)console.log('Captured',(await screens(path.join(base,'screens'))).length,'screenshots.');
-  return console.log('Baseline written to .baseline/');
+  return console.log('Baseline written to '+path.relative(root,base)||base+'.');
  }
  if(mode!=='compare')return console.error('Usage: node scripts/baseline.cjs capture|compare [--no-screens]'),process.exit(2);
  if(!fs.existsSync(base))return console.error('No baseline: run capture first.'),process.exit(2);
@@ -129,6 +130,8 @@ async function main(){
   // Script errors and failed local requests (blocked other origins are not counted) must not get worse.
   const before=JSON.parse(fs.readFileSync(path.join(base,'screens','errors.json'),'utf8')),after=JSON.parse(fs.readFileSync(path.join(current,'errors.json'),'utf8'));
   for(const name of Object.keys(after))for(const e of after[name])if(!(before[name]||[]).includes(e))problems.push('new error on '+name+': '+e);
+  const titlesBefore=JSON.parse(fs.readFileSync(path.join(base,'screens','titles.json'),'utf8')),titlesAfter=JSON.parse(fs.readFileSync(path.join(current,'titles.json'),'utf8'));
+  for(const name of Object.keys(titlesAfter))if(titlesBefore[name]!==titlesAfter[name])problems.push('title of '+name+': '+JSON.stringify(titlesBefore[name])+' -> '+JSON.stringify(titlesAfter[name]));
  }
  if(problems.length){console.log(problems.join('\n'));process.exit(1);}
  console.log('No differences from the baseline.');
