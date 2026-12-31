@@ -4,7 +4,7 @@
 //   node scripts/baseline.cjs compare            # exit 1 if anything differs from .baseline/
 //   node scripts/baseline.cjs compare --no-screens
 //
-// Records: the full product registry (window.VDProducts), fingerprints of generated release files,
+// Records: script errors and failed local requests per page, the full product registry (window.VDProducts), fingerprints of generated release files,
 // and full-page screenshots of representative pages (mobile and desktop, English and Traditional
 // Chinese) taken with the local Google Chrome in headless mode. Pages are served from this folder;
 // every request to another origin is blocked, so nothing reaches the live calculator.
@@ -66,6 +66,11 @@ async function screenshot(browser,origin,page,viewport,language){
  const s=(m,p)=>browser.send(m,p,sessionId);
  const onEvent=(name,test=()=>true)=>new Promise(resolve=>{const fn=m=>{if(m.sessionId===sessionId&&m.method===name&&test(m.params)){browser.listeners.splice(browser.listeners.indexOf(fn),1);resolve(m.params);}};browser.listeners.push(fn);});
  browser.listeners.push(m=>{if(m.sessionId===sessionId&&m.method==='Fetch.requestPaused'){const local=m.params.request.url.startsWith(origin);s(local?'Fetch.continueRequest':'Fetch.failRequest',local?{requestId:m.params.requestId}:{requestId:m.params.requestId,errorReason:'BlockedByClient'}).catch(()=>{});}});
+ const problems=[];
+ browser.listeners.push(m=>{if(m.sessionId!==sessionId)return;
+  if(m.method==='Runtime.exceptionThrown')problems.push('exception: '+(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text).split('\n')[0]);
+  if(m.method==='Network.responseReceived'&&m.params.response.url.startsWith(origin)&&m.params.response.status>=400)problems.push('HTTP '+m.params.response.status+' '+m.params.response.url.slice(origin.length));});
+ await s('Runtime.enable');await s('Network.enable');
  await s('Fetch.enable',{patterns:[{urlPattern:'*'}]});
  await s('Page.enable');
  await s('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
@@ -84,19 +89,20 @@ async function screenshot(browser,origin,page,viewport,language){
  const height=Math.min(Math.ceil(cssContentSize.height),16000);
  const {data}=await s('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:viewport.width,height,scale:1}});
  await browser.send('Target.closeTarget',{targetId});
- return Buffer.from(data,'base64');
+ return {png:Buffer.from(data,'base64'),problems:[...new Set(problems)].sort()};
 }
 
 async function screens(dir){
  fs.mkdirSync(dir,{recursive:true});
- const server=await serve(),origin='http://127.0.0.1:'+server.address().port,browser=await chrome(),names=[];
+ const server=await serve(),origin='http://127.0.0.1:'+server.address().port,browser=await chrome(),names=[],errors={};
  try{
   for(const page of PAGES)for(const [vname,viewport] of Object.entries(VIEWPORTS))for(const language of LANGUAGES){
    const name=page.replace(/[^a-z0-9]+/gi,'_')+'.'+vname+'.'+language+'.png';
-   fs.writeFileSync(path.join(dir,name),await screenshot(browser,origin,page,viewport,language));names.push(name);process.stdout.write('.');
+   const shot=await screenshot(browser,origin,page,viewport,language);
+   fs.writeFileSync(path.join(dir,name),shot.png);names.push(name);if(shot.problems.length)errors[name]=shot.problems;process.stdout.write('.');
   }
  }finally{browser.close();server.close();}
- process.stdout.write('\n');return names;
+ process.stdout.write('\n');fs.writeFileSync(path.join(dir,'errors.json'),JSON.stringify(errors,null,1));return names;
 }
 
 async function main(){
@@ -119,6 +125,9 @@ async function main(){
    const old=path.join(base,'screens',name);
    if(!fs.existsSync(old)||!fs.readFileSync(old).equals(fs.readFileSync(path.join(current,name))))problems.push('screen '+name+' differs (see .baseline/current/)');
   }
+  // Script errors and failed local requests (blocked other origins are not counted) must not get worse.
+  const before=JSON.parse(fs.readFileSync(path.join(base,'screens','errors.json'),'utf8')),after=JSON.parse(fs.readFileSync(path.join(current,'errors.json'),'utf8'));
+  for(const name of Object.keys(after))for(const e of after[name])if(!(before[name]||[]).includes(e))problems.push('new error on '+name+': '+e);
  }
  if(problems.length){console.log(problems.join('\n'));process.exit(1);}
  console.log('No differences from the baseline.');
