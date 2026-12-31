@@ -10,15 +10,16 @@ Static, hand-written HTML/CSS/JS storefront for Victoria Diamonds (UK bespoke di
 
 ```sh
 node scripts/prepare-release.cjs          # release gate: regenerates product HTML, _redirects, _headers, sitemap.xml, then runs tests/seo-release.test.cjs
-node --test tests/                        # all tests
+node --test "tests/*.test.cjs"            # all tests (a bare directory argument does not work on Node 22)
 node --test tests/product-pages.test.cjs  # one test file
 node --test --test-name-pattern="unique stable links" tests/product-pages.test.cjs   # one test
 node scripts/sync-calculator-prices.cjs   # refresh published price snapshot after calculator pricing changes
 ```
 
-- Netlify runs `prepare-release.cjs` as the build command; GitHub Actions (`.github/workflows/seo-checks.yml`) runs it too and then fails if `_redirects`, `_headers` or `sitemap.xml` differ from what's committed. **After adding, removing or renaming a product or public page, run the gate and commit the regenerated files with the source change.**
+- Netlify runs `prepare-release.cjs` as the build command; GitHub Actions (`.github/workflows/seo-checks.yml`) runs it plus the full test suite, and fails if `_redirects`, `_headers` or `sitemap.xml` differ from what's committed. **After adding, removing or renaming a product or public page, run the gate and commit the regenerated files with the source change.**
 - `_generated/` is disposable build output (gitignored).
-- About half the tests (`grep -l calculator tests/*`) `require()` the separate **calculator** repo (expected at `../../calculator` or `../calculator` relative to this repo). It isn't checked out here, so those tests fail locally. The SEO release test doesn't need it.
+- Checkout tests need the separate **calculator** repo, found by `tests/calculator-root.cjs` at `../calculator` (or `CALCULATOR_ROOT`). Without it they are skipped, not failed (as in CI). Its checkout totals include a 20% selling-price adjustment (`delivery-pricing.js`); compare with `selling()` from that helper, never the raw `computePricing().finalTotal`.
+- Expected values in tests should follow a deliberate calculator or site commit; cite it in a comment when updating one. Unconfirmed redesign removals are kept as `todo` tests.
 
 ## Architecture
 
