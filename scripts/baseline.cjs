@@ -111,7 +111,7 @@ async function screens(dir){
 async function main(){
  const [mode,...flags]=process.argv.slice(2),withScreens=!flags.includes('--no-screens');
  if(mode==='capture'){
-  fs.rmSync(base,{recursive:true,force:true});fs.mkdirSync(base,{recursive:true});
+  if(withScreens)fs.rmSync(base,{recursive:true,force:true});fs.mkdirSync(base,{recursive:true});
   fs.writeFileSync(path.join(base,'products.json'),products());fs.writeFileSync(path.join(base,'fingerprints.json'),fingerprints());
   if(withScreens)console.log('Captured',(await screens(path.join(base,'screens'))).length,'screenshots.');
   return console.log('Baseline written to '+path.relative(root,base)||base+'.');

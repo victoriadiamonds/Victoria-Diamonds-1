@@ -18,16 +18,6 @@
       const next = zh ? node.dataset.zh : node.dataset.en;
       if (node.textContent !== next) node.textContent = next;
     });
-    // Pages that still carry data-i18n keys (translations.js) are translated here as well.
-    const dictionary = typeof translations !== 'undefined' ? translations['zh-HK'] : null;
-    if (dictionary) {
-      doc.querySelectorAll('[data-i18n]').forEach(node => {
-        if (node.dataset.i18nEn === undefined) node.dataset.i18nEn = node.innerHTML;
-        const key = node.getAttribute('data-i18n');
-        const next = zh && dictionary[key] ? dictionary[key] : node.dataset.i18nEn;
-        if (node.innerHTML !== next) node.innerHTML = next;
-      });
-    }
     attrPairs.forEach(([zhAttr, target, enAttr]) => {
       doc.querySelectorAll('[' + zhAttr + ']').forEach(node => {
         if (!node.hasAttribute(enAttr)) node.setAttribute(enAttr, node.getAttribute(target) || '');
