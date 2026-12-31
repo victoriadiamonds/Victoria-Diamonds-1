@@ -30,3 +30,12 @@ test('legacy collection requests stay compatible; invalid options cannot reach p
 test('collection is crawlable, self-canonical and connected from homepage',()=>{
  const html=fs.readFileSync(root+'/tennis-collection.html','utf8');assert.match(html,/rel="canonical" href="https:\/\/victoria-diamonds.com\/tennis-collection.html"/);assert.match(html,/"@type":"CollectionPage"/);for(const p of tennis)assert(html.includes('product.html?item='+p.id));assert(fs.readFileSync(root+'/index.html','utf8').includes('href="tennis-collection.html"'));
 });
+test('the one website tennis schedule offers exactly the stone sizes and budgets the calculator accepts',()=>{
+ const c={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'remaining-products.js'),'utf8'),c);
+ const rules=require(require('./calculator-root.cjs').resolve('order-configuration-rules.json'));
+ for(const [id,option] of Object.entries(c.window.VDTennisOptions)){
+  assert.deepEqual(Object.keys(option.prices).sort(),Object.keys(rules[id].diamondPriceOptions).sort(),id+' sizes');
+  for(const [carat,price] of Object.entries(option.prices))assert.equal(price,rules[id].diamondPriceOptions[carat],id+' '+carat);
+  if(rules[id].stoneCount)assert.equal(option.stoneCount,rules[id].stoneCount,id+' stone count');
+ }
+});
