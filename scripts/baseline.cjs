@@ -8,7 +8,6 @@
 // and full-page screenshots of representative pages (mobile and desktop, English and Traditional
 // Chinese) taken with the local Google Chrome in headless mode. Pages are served from this folder;
 // every request to another origin is blocked, so nothing reaches the live calculator.
-// Run `node scripts/prepare-release.cjs` first so the generated files are current.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),http=require('node:http'),crypto=require('node:crypto'),os=require('node:os');
 const {spawn}=require('node:child_process');
@@ -29,6 +28,8 @@ function products(){
 }
 const hash=data=>crypto.createHash('sha256').update(data).digest('hex');
 function fingerprints(){
+ // Regenerate first: _generated/ is gitignored, so it would otherwise reflect whatever ran last.
+ require('node:child_process').execFileSync(process.execPath,['scripts/generate-product-html.cjs'],{cwd:root,stdio:'ignore'});
  const out={};
  for(const f of ['_redirects','_headers','sitemap.xml'])out[f]=hash(fs.readFileSync(path.join(root,f)));
  const generated=path.join(root,'_generated/product-pages.mjs');
