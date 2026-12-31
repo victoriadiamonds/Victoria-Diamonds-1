@@ -16,8 +16,10 @@ const CHROME=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS
 // BASELINE_PAGES=a.html,b.html limits a run to some pages (for spot checks).
 const PAGES=process.env.BASELINE_PAGES?process.env.BASELINE_PAGES.split(','):['index.html','view-catalogue.html','daily-sparkle.html','silver-collection.html','prism-collection.html','tennis-collection.html','halo-collection.html','pet-lover-collection.html','journal.html','journal-diamond-shapes.html','faq.html','returns-policy.html','customisation-process.html',
  ...['ds_s_luminea','silver_link_charm','occasionalWear-celestia-broche','tennis_oval_riviere','prism_aurelle_ring','halo_oh01','pet_d01m','fb_s_ember_trio'].map(id=>'product.html?item='+id)];
-const VIEWPORTS={mobile:{width:390,height:844,mobile:true},desktop:{width:1440,height:900,mobile:false}};
-const LANGUAGES=['en','zh-HK'];
+const ALL_VIEWPORTS={mobile:{width:390,height:844,mobile:true},desktop:{width:1440,height:900,mobile:false}};
+// BASELINE_VIEWPORTS=mobile and BASELINE_LANGUAGES=en narrow a spot check; BASELINE_REQUESTS=file logs every local request.
+const VIEWPORTS=Object.fromEntries(Object.entries(ALL_VIEWPORTS).filter(([k])=>!process.env.BASELINE_VIEWPORTS||process.env.BASELINE_VIEWPORTS.split(',').includes(k)));
+const LANGUAGES=process.env.BASELINE_LANGUAGES?process.env.BASELINE_LANGUAGES.split(','):['en','zh-HK'];
 
 function products(){
  const c={window:{},document:{documentElement:{lang:'en'}}};
@@ -73,6 +75,7 @@ async function screenshot(browser,origin,page,viewport,language){
  const problems=[];
  browser.listeners.push(m=>{if(m.sessionId!==sessionId)return;
   if(m.method==='Runtime.exceptionThrown')problems.push('exception: '+(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text).split('\n')[0]);
+  if(m.method==='Network.requestWillBeSent'&&process.env.BASELINE_REQUESTS&&m.params.request.url.startsWith(origin))fs.appendFileSync(process.env.BASELINE_REQUESTS,m.params.request.url.slice(origin.length)+'\n');
   if(m.method==='Network.responseReceived'&&m.params.response.url.startsWith(origin)&&m.params.response.status>=400)problems.push('HTTP '+m.params.response.status+' '+m.params.response.url.slice(origin.length));});
  await s('Runtime.enable');await s('Network.enable');
  await s('Fetch.enable',{patterns:[{urlPattern:'*'}]});
