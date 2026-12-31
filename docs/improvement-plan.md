@@ -1,6 +1,6 @@
 # Improvement plan: website + calculator
 
-Status: **proposed, 2026-12-31.** Nothing below has been implemented yet.
+Status: **Phase 0 done (branch `phase-0/safety-net`), 2026-12-31.** Later phases are proposed.
 Scope: `Victoria-Diamonds-1` (this repo) and `../calculator`.
 Principles: **no visible UI change** unless a step says so; unify and refactor existing work; in the calculator, change as few internals as possible and focus on correctness and privacy.
 
@@ -14,7 +14,7 @@ Every phase ships on its own branch and pull request, and must leave tests and t
 1. Both GitHub repos are **public**: `victoriadiamonds/calculator` holds the full pricing engine (package matrices, diamond costs, tiers), and `victoriadiamonds/Victoria-Diamonds-1` holds the business notes.
 2. The **staff calculator UI** (`index.html`, 150 KB) is served to anyone at the Render root. It embeds the pricing tables and the discount, profit-margin and design-fee controls.
 3. Render also serves `natural-diamonds-data.js` publicly. Its header names the owner's source workbook and the supplier price list, and states the 10% reduction.
-4. **The staff UI has drifted from the server.** Prices agree, but the staff UI keeps its own inline copies of `PRODUCTS_BY_COLLECTION`, `DIAMOND_CARATS`, `TIERS`, `TIER_TO_PACKAGE`, `TYPE_LABELS` and `COLLECTION_TIERS`. For example, the 10 Forever Bond bands added in `874be58` / `eafa946` are missing from the staff UI.
+4. **The staff UI keeps its own copies of the pricing tables.** It holds inline copies of `PRODUCTS_BY_COLLECTION`, `DIAMOND_CARATS`, `TIERS`, `TIER_TO_PACKAGE`, `TYPE_LABELS` and `COLLECTION_TIERS`. Diamond and package prices agree, and the staff quote adds the 20% adjustment correctly (`computeSellingQuote`). However, a rough scan suggests the inline product list lacks the 10 Forever Bond bands (`874be58` / `eafa946`). Phase 0's parity test covers Daily Sparkle only; Phase 1c widens it to every collection before acting on this.
 5. The staff UI's card-payment path calls `POST /create-payment-intent`, which **no longer exists** on the server (removed in `a69aa10`), so it always fails. `test-server.js` still tests that route.
 6. CORS and CSP still allow `victoriadiamonds.github.io`, an old origin.
 7. No CI. Orders are held in process memory, so a restart loses receipt lookups (already documented in `SECURITY.md`).
@@ -34,12 +34,28 @@ Every phase ships on its own branch and pull request, and must leave tests and t
 
 ---
 
-## Phase 0: Safety net (prerequisite, small)
+## Phase 0: Safety net — done
 
-- [ ] Install Node 22 (`brew install node@22`), run `npm ci` in `../calculator`.
-- [ ] Fix the calculator path in the website tests (`../../calculator` → `../calculator`). Make the dependent tests **skip with a clear message**, rather than fail, when the calculator isn't present (CI, and once the calculator repo is private).
-- [ ] Record baselines: both test suites, the release gate output, and the `VDProducts` output as a JSON snapshot.
-- [ ] Add a **visual regression baseline**: screenshots of ~12 representative pages (home, one collection of each kind, product page in each mode, journal, a policy page) at mobile and desktop widths, in EN and zh-HK. Later phases must reproduce these pixel-for-pixel, which is how "minimal UI change" gets verified.
+What was done (7 commits on `phase-0/safety-net`):
+- Node 22.24.0 installed from the official nodejs.org package in `~/.local/node22` (no Homebrew build), and calculator dependencies installed. The calculator's own suite passes (45/45).
+- Website tests now find the calculator at `../calculator` through `tests/calculator-root.cjs`, and skip with a clear reason when it is absent. **Website suite: 90 pass, 0 fail, 2 todo** (41 pass and 17 skipped without the calculator). CI now runs the whole suite.
+- 36 stale tests were updated. Each update cites the deliberate commit behind it: the 20% selling-price adjustment (`92c0620`), Prism hue pricing (`2487db1`), natural halo accents (`319cff8`), pendants at Atelier (`3912d8f`), UK-only delivery (`32edfe5`), and the December redesign (`8e51042`).
+- `scripts/baseline.cjs` records the product registry, generated files and 84 screenshots, and its comparison is deterministic.
+
+Real bugs the revived tests found, both fixed:
+- **Oval Rivière** offered 0.25–1.00 ct sizes that checkout rejects. The cause was a duplicate tennis schedule in `product-registry.js`.
+- **The ten new Forever Bond bands** had no published starting price, so their structured data had no offer (fixed with `sync-calculator-prices.cjs`).
+
+Needs the owner's confirmation (kept as `todo` tests):
+- The December redesign removed the **Back control** from every page; `page-back.js` is now unused.
+- It also removed the **For Furmom / For Furbaby** sections from the pet-lover page.
+
+Original checklist:
+
+- [x] Install Node 22, run `npm ci` in `../calculator`.
+- [x] Fix the calculator path in the website tests (`../../calculator` → `../calculator`). Make the dependent tests **skip with a clear message**, rather than fail, when the calculator isn't present (CI, and once the calculator repo is private).
+- [x] Record baselines: both test suites, the release gate output, and the `VDProducts` output as a JSON snapshot.
+- [x] Add a **visual regression baseline**: screenshots of ~12 representative pages (home, one collection of each kind, product page in each mode, journal, a policy page) at mobile and desktop widths, in EN and zh-HK. Later phases must reproduce these pixel-for-pixel, which is how "minimal UI change" gets verified.
 
 ## Phase 1: Calculator privacy and correctness (highest business value)
 
@@ -61,7 +77,8 @@ Every phase ships on its own branch and pull request, and must leave tests and t
 
 **1c. One source of pricing truth.**
 - [ ] A build step generates `dist/staff/pricing-data.js` from `pricing.js` and the JSON rule files. The inline copies in `index.html` are removed. This fixes the drift in finding 4 permanently, and `pricing.js` itself doesn't change.
-- [ ] A parity test: the staff UI and `quoteDaily` produce the same total for every product × metal combination.
+- [ ] A parity test: the staff UI and `quoteDaily` produce the same total for every product × metal combination. (Phase 0 revived this for Daily Sparkle; extend it to every collection.)
+- [ ] Remove the duplicate tennis option schedule in `product-registry.js` / `remaining-products.js`, the root cause of the Oval Rivière bug, as part of 2d.
 
 **1d. Correctness fixes (small).**
 - [ ] Remove or repair the dead `/create-payment-intent` card path (see Decisions), and delete `test-server.js`, which tests it.
