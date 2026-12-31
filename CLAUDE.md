@@ -16,6 +16,7 @@ node --test --test-name-pattern="unique stable links" tests/product-pages.test.c
 node scripts/sync-calculator-prices.cjs   # refresh published price snapshot after calculator pricing changes
 node scripts/baseline.cjs capture         # before a refactor: record products, generated files, 84 screenshots (.baseline/, gitignored)
 node scripts/baseline.cjs compare         # after: must report no differences (needs Google Chrome; --no-screens to skip)
+# baseline options: BASELINE_PAGES=a.html,b.html  BASELINE_LANGUAGES=en  BASELINE_VIEWPORTS=mobile  BASELINE_DIR=<dir>  SITE_DIR=_site (serve the built site)
 ```
 
 - Netlify runs `prepare-release.cjs` as the build command; GitHub Actions (`.github/workflows/seo-checks.yml`) runs it plus the full test suite, and fails if `_redirects`, `_headers` or `sitemap.xml` differ from what's committed. **After adding, removing or renaming a product or public page, run the gate and commit the regenerated files with the source change.**
