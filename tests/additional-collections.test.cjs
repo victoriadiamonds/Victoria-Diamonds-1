@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),calculator=path.resolve(root,'../../calculator'),pricing=require(path.join(calculator,'pricing')),{quoteDaily}=require(path.join(calculator,'daily-checkout'));
+const root=path.resolve(__dirname,'..'),calculator=require('./calculator-root.cjs').root,pricing=require(path.join(calculator,'pricing')),{quoteDaily}=require(path.join(calculator,'daily-checkout'));
 const c={window:{},document:{documentElement:{lang:'en'}}};for(const f of ['catalogue-data.js','daily-products.js','high-note-products.js','remaining-products.js','mens-products.js','product-registry.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),c);
 const products=c.window.VDProducts.products,newProducts=products.filter(p=>/^(aura_|silver_new_|keepsake_)/.test(p.id));
 test('document additions have correct collections, prices, pair quantities and product assets',()=>{

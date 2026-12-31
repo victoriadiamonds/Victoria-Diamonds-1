@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),{quoteDaily}=require(path.resolve(root,'../../calculator/daily-checkout'));
+const root=path.resolve(__dirname,'..'),{quoteDaily}=require(require('./calculator-root.cjs').resolve('daily-checkout'));
 const c={window:{},document:{documentElement:{lang:'en'}}};for(const file of ['catalogue-data.js','daily-products.js','high-note-products.js','remaining-products.js','mens-products.js','product-registry.js','diamond-catalogue.js','tennis-natural-rules.js'])vm.runInNewContext(fs.readFileSync(root+'/'+file,'utf8'),c);
 const {products}=c.window.VDProducts,data=c.window.VDDiamondCatalogue,rules=c.window.VDTennisNatural;
 test('every available natural tennis size uses whole stone counts and a server-priced midpoint grade',()=>{

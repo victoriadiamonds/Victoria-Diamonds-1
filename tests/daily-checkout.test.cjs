@@ -1,7 +1,8 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const path=require('node:path');
 const site=path.resolve(__dirname,'..');
-const calculator=process.env.CALCULATOR_ROOT||path.resolve(site,'../../calculator');
+const calculator=require('./calculator-root.cjs').root;
 const pricing=require(path.join(calculator,'pricing'));
 const {quoteDaily}=require(path.join(calculator,'daily-checkout'));
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(site,'daily-products.js'),'utf8'),context);

@@ -13,8 +13,8 @@ test('same-named pieces keep their collection and checkout identity',()=>{
  assert.equal(find('silverCollection','Link Charm Bracelet').price,113);assert.equal(find('silverCollection','Link Charm Bracelet II').price,159);
  assert.notEqual(find('foreverBond','Eternal Promise').id,find('foreverBond','Eternal Promise Ring Set').id);
 });
-test('every customizable piece quotes correctly for all metals and payment options',()=>{
- const {quoteDaily}=require(path.resolve(root,'../../calculator/daily-checkout'));
+test('every customizable piece quotes correctly for all metals and payment options',{skip:require('./calculator-root.cjs').skip},()=>{
+ const {quoteDaily}=require(require('./calculator-root.cjs').resolve('daily-checkout'));
  for(const p of products.filter(p=>p.mode==='custom'))for(const metal of ['gold','silver','platinum'])for(const paymentPercentage of [50,100]){
   const preset=p.preset,body={productId:p.id,metal,karat:18,purity:925,quantity:1,diamonds:preset.diamonds,braceletMetalTier:preset.braceletMetalTier,paymentPercentage,...(preset.initialRequired?{initial:'A'}:{})};
   const q=quoteDaily(body,preset.collection);assert.ok(q.total>0,p.name);assert.equal(q.due,Math.round(q.total*paymentPercentage)/100);assert.equal(Math.round((q.due+q.balance)*100),Math.round(q.total*100));
@@ -24,8 +24,8 @@ test('every customizable piece quotes correctly for all metals and payment optio
  const bands=find('foreverBond','Wedding Bands');assert.ok(quoteDaily({productId:bands.id,metal:'gold',karat:18,purity:925,quantity:1,diamonds:[],paymentPercentage:100},'foreverBond').total>0);
  for(const p of products.filter(p=>p.mode==='enquiry'))assert.equal(p.collection,'occasionalWear');
 });
-test('Silver catalogue prices agree with server-owned fixed prices',()=>{
- const pricing=require(path.resolve(root,'../../calculator/pricing'));
+test('Silver catalogue prices agree with server-owned fixed prices',{skip:require('./calculator-root.cjs').skip},()=>{
+ const pricing=require(require('./calculator-root.cjs').resolve('pricing'));
  for(const p of products.filter(p=>p.mode==='silver')){
   const quote=pricing.computePricing({productId:p.id,collection:'silver',metal:'silver',quantity:1,paymentPercentage:100});
   assert.equal(quote.finalTotal,p.price,p.name);

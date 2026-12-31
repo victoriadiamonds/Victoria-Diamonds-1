@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),calculator=path.resolve(root,'../../calculator');
+const root=path.resolve(__dirname,'..'),calculator=require('./calculator-root.cjs').root;
 const pricing=require(path.join(calculator,'pricing')),fees=require(path.join(calculator,'ring-design-fees')), {quoteDaily}=require(path.join(calculator,'daily-checkout'));
 test('removed automatic ring charges stay zero and customer requests cannot alter quotes',()=>{
  let checked=0;

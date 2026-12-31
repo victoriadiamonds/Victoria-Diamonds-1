@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),calculator=path.resolve(root,'../../calculator'),{quoteDaily}=require(path.join(calculator,'daily-checkout')),c={window:{},document:{documentElement:{lang:'en'}}};
+const root=path.resolve(__dirname,'..'),calculator=require('./calculator-root.cjs').root,{quoteDaily}=require(path.join(calculator,'daily-checkout')),c={window:{},document:{documentElement:{lang:'en'}}};
 for(const file of ['catalogue-data.js','daily-products.js','high-note-products.js','remaining-products.js','mens-products.js','product-registry.js','diamond-catalogue.js','design-rules.js','tennis-natural-rules.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),c);
 vm.runInNewContext(fs.readFileSync(path.join(root,'product-cards.js'),'utf8'),c);
 const {items,products}=c.window.VDDiamondCatalogue;

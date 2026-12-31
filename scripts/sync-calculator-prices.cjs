@@ -1,6 +1,6 @@
 // Refresh public starting prices from the local calculator, without exposing internal pricing data.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),calculator=process.env.CALCULATOR_ROOT||path.resolve(root,'../../calculator');
+const root=path.resolve(__dirname,'..'),calculator=process.env.CALCULATOR_ROOT||path.resolve(root,'../calculator');
 const {quoteDaily}=require(path.join(calculator,'daily-checkout'));
 const natural=require(path.join(calculator,'natural-diamonds-data')),rules=require(path.join(calculator,'order-configuration-rules.json'));
 const context={window:{},document:{documentElement:{lang:'en'}}};

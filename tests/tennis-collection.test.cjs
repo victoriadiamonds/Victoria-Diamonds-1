@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),calculator=process.env.CALCULATOR_ROOT||path.resolve(root,'../../calculator'),{quoteDaily}=require(calculator+'/daily-checkout'),pricing=require(calculator+'/pricing');
+const root=path.resolve(__dirname,'..'),calculator=require('./calculator-root.cjs').root,{quoteDaily}=require(calculator+'/daily-checkout'),pricing=require(calculator+'/pricing');
 const c={window:{},document:{documentElement:{lang:'en'}}};for(const f of ['catalogue-data.js','daily-products.js','high-note-products.js','remaining-products.js','mens-products.js','product-registry.js','diamond-prices.js'])vm.runInNewContext(fs.readFileSync(root+'/'+f,'utf8'),c);
 const products=c.window.VDProducts.products,tennis=products.filter(p=>p.collection==='tennisCollection');
 test('moving existing tennis bracelets preserves every original starting price and specification',()=>{

@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),pricing=require(path.resolve(root,'../../calculator/pricing')),{quoteDaily}=require(path.resolve(root,'../../calculator/daily-checkout'));
+const root=path.resolve(__dirname,'..'),pricing=require(require('./calculator-root.cjs').resolve('pricing')),{quoteDaily}=require(require('./calculator-root.cjs').resolve('daily-checkout'));
 const context={window:{}};
 for(const file of ['high-note-products.js','remaining-products.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const all=[...context.window.HighNoteProducts.products,...context.window.RemainingProducts.products];

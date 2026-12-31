@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),calc=path.resolve(root,'../../calculator'),pricing=require(path.join(calc,'pricing')),{quoteDaily}=require(path.join(calc,'daily-checkout'));
+const root=path.resolve(__dirname,'..'),calc=require('./calculator-root.cjs').root,pricing=require(path.join(calc,'pricing')),{quoteDaily}=require(path.join(calc,'daily-checkout'));
 const designs=require('../prism-designs.json'),rules=require(path.join(calc,'order-configuration-rules.json'));
 const body=p=>({productId:p.id,metal:'gold',karat:18,purity:925,quantity:1,paymentPercentage:100,braceletMetalTier:'essential',diamondOrigin:'lab',diamondColour:'pink',diamonds:[{quality:'select',carat:'1.00',qty:p.stoneCount}]});
 test('five Prism designs have all 70 complete image variants and lab-only presets',()=>{
