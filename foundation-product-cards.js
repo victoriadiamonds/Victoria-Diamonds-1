@@ -39,7 +39,9 @@
   const stoneText=small?t('Total weight · ','總重量 · ')+small.toFixed(2)+' ct':[each,weight&&t('Total weight · ','總重量 · ')+weight].filter(Boolean).join(' · ')||
    (centre?t('Centre stone · ','主石 · ')+centre:product.stone)||
    (configured&&t('Starting configuration · ','起始配置 · ')+configured);
-  if(metal)specs.append(element('p','vd-card__meta',/^Sterling 925(?: silver)?$/i.test(metal)?'Sterling 925 Silver':metal));
+  // Chinese uses the checkout's metal terms; unknown labels stay as written.
+  const metalLabel=/^Sterling 925(?: silver)?$/i.test(metal||'')?t('Sterling 925 Silver','925 純銀'):metal&&t(metal,{'18k yellow gold':'18K 黃金','18k white gold':'18K 白金','18k rose gold':'18K 玫瑰金','18k gold':'18K 金',platinum:'鉑金'}[metal.toLowerCase()]||metal);
+  if(metal)specs.append(element('p','vd-card__meta',metalLabel));
   if(stoneText&&!product.quoteOnRequest)specs.append(element('p','vd-card__meta',carats(stoneText)));
   if(product.preset?.pendantOnly || (['Pendant','Necklace'].includes(product.category)&&!/tennis|simple chain/i.test(product.name)))copy.append(element('p','vd-card__note',t('Pendant only. Chain available separately on enquiry.','只包括吊墜。頸鏈可另行查詢訂購。')));
   const value=price(product),priced=value!==null&&!enquiry,amount=element('p','vd-card__price');
