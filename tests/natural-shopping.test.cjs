@@ -2,7 +2,7 @@ if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),calculator=require('./calculator-root.cjs').root,{quoteDaily}=require(path.join(calculator,'daily-checkout')),c={window:{},document:{documentElement:{lang:'en'}}};
 for(const file of ['catalogue-data.js','daily-products.js','high-note-products.js','remaining-products.js','mens-products.js','product-registry.js','diamond-catalogue.js','design-rules.js','tennis-natural-rules.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),c);
-vm.runInNewContext(fs.readFileSync(path.join(root,'product-cards.js'),'utf8'),c);
+vm.runInNewContext(fs.readFileSync(path.join(root,'foundation-product-cards.js'),'utf8'),c);
 const {items,products}=c.window.VDDiamondCatalogue;
 test('public natural catalogue exactly matches calculator IDs, grades and prices without internal source fields',()=>{const source=require(path.join(calculator,'natural-diamonds-data')).items;assert.equal(items.length,source.length);for(const item of items){const original=source.find(d=>d.id===item.id);for(const key of ['shape','carat','colour','clarity','cut','price'])assert.equal(item[key],original[key]);assert.equal(item.source,undefined);}});
 test('all displayed starting prices match full-piece server quotes for the listed stone weights',()=>{

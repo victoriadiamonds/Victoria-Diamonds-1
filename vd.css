@@ -1055,7 +1055,6 @@ thead th { border-bottom: 1px solid var(--ink); font-size: var(--fs-micro); font
    ========================================================================== */
 /* --- from artist.css --- */
 .artist-page{--artist-rule:rgba(196,181,165,.65)}
-.artist-header .page-back-bar{padding:0;flex:none;margin:0}
 .artist-header .wordmark{margin-right:auto;white-space:nowrap}
 .artist-nav a{text-decoration:none;padding:10px 0}
 .artist-nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:7px}
@@ -1110,7 +1109,6 @@ thead th { border-bottom: 1px solid var(--ink); font-size: var(--fs-micro); font
 .artist-intro{gap:6%}}
 @media(max-width:800px){.artist-header .wordmark{font-size:clamp(22px,5.6vw,30px);white-space:normal;line-height:1.05}
 .artist-header .artist-nav{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%}
-.artist-header .page-back-link{font-size:12px;min-height:44px;padding:8px 12px}
 
 .artist-page .breadcrumb{font-size:11px;gap:8px}
 .artist-intro{grid-template-columns:1fr;gap:28px;padding:0 0 40px}

@@ -12,9 +12,10 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),http=require('node:http'),crypto=require('node:crypto'),os=require('node:os');
 const {spawn}=require('node:child_process');
-const root=path.resolve(__dirname,'..'),base=path.join(root,'.baseline');
+const root=path.resolve(__dirname,'..'),base=process.env.BASELINE_DIR||path.join(root,'.baseline');
 const CHROME=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const PAGES=['index.html','view-catalogue.html','daily-sparkle.html','silver-collection.html','prism-collection.html','tennis-collection.html','halo-collection.html','pet-lover-collection.html','journal.html','journal-diamond-shapes.html','faq.html','returns-policy.html','customisation-process.html',
+// BASELINE_PAGES=a.html,b.html limits a run to some pages (for spot checks).
+const PAGES=process.env.BASELINE_PAGES?process.env.BASELINE_PAGES.split(','):['index.html','view-catalogue.html','daily-sparkle.html','silver-collection.html','prism-collection.html','tennis-collection.html','halo-collection.html','pet-lover-collection.html','journal.html','journal-diamond-shapes.html','faq.html','returns-policy.html','customisation-process.html',
  ...['ds_s_luminea','silver_link_charm','occasionalWear-celestia-broche','tennis_oval_riviere','prism_aurelle_ring','halo_oh01','pet_d01m','fb_s_ember_trio'].map(id=>'product.html?item='+id)];
 const VIEWPORTS={mobile:{width:390,height:844,mobile:true},desktop:{width:1440,height:900,mobile:false}};
 const LANGUAGES=['en','zh-HK'];

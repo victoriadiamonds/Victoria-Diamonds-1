@@ -32,7 +32,7 @@ test('halo public facts omit accent counts, sizes and calculated total',()=>{
 });
 test('browser and first-response product facts share the same disclosure policy',()=>{
  for(const f of ['product-page.js','scripts/generate-product-html.cjs'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/VDDesignRules.publicDetails\(p\)/);
- for(const f of ['daily-checkout.js','product-cards.js'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/VDDesignRules.isAccent/);
+ for(const f of ['daily-checkout.js','foundation-product-cards.js'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/VDDesignRules.isAccent/);
  assert.doesNotMatch(fs.readFileSync(path.join(root,'natural-shopping.js'),'utf8'),/Stone group/);
 });
 
