@@ -7,9 +7,11 @@ const pricing=require(path.join(calculator,'pricing'));
 const {quoteDaily}=require(path.join(calculator,'daily-checkout'));
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(site,'daily-products.js'),'utf8'),context);
 const products=JSON.parse(JSON.stringify(context.window.DailyProducts.products));
+// Minimal stand-in for the staff calculator's DOM controls; tests set .value and read results.
+const element=()=>({value:'',options:[],style:{},dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false;}},add(){},appendChild(){},append(){},remove(){},setAttribute(){},removeAttribute(){},addEventListener(){},querySelector(){return element();},querySelectorAll(){return [];},innerHTML:'',textContent:''});
 const body=p=>({productId:p.id,metal:'gold',karat:18,purity:925,braceletMetalTier:p.braceletMetalTier||'essential',quantity:1,paymentPercentage:50,diamonds:p.diamonds});
 test('confirmed earring pair presets load every stone group and match website checkout',()=>{
- const controls={},ctx=vm.createContext({document:{addEventListener(){},getElementById(id){return controls[id]||(controls[id]={value:''});}},window:{},console});
+ const controls={},ctx=vm.createContext({document:{addEventListener(){},getElementById(id){return controls[id]||(controls[id]=element());},querySelector(){return element();},querySelectorAll(){return [];},createElement(){return element();}},window:{},console,Option:function(text,value){this.text=text;this.value=value;}});
  for(const m of fs.readFileSync(path.join(calculator,'index.html'),'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(m[1],ctx);
  vm.runInContext('updateLiveTotal = function(){}',ctx);
  for(const [id,ct] of [['ds_s_luminea',0.6],['ds_s_fiora',1.6]]){
@@ -35,14 +37,16 @@ test('all products, metals, qualities and payment choices agree with server pric
  }
 });
 test('every offered diamond size and gold karat matches the calculator frontend',()=>{
- const controls={},context=vm.createContext({document:{addEventListener(){},getElementById(id){return controls[id]||(controls[id]={value:''});}},window:{},console});
+ const controls={},context=vm.createContext({document:{addEventListener(){},getElementById(id){return controls[id]||(controls[id]=element());},querySelector(){return element();},querySelectorAll(){return [];},createElement(){return element();}},window:{},console,Option:function(text,value){this.text=text;this.value=value;}});
  const html=fs.readFileSync(path.join(calculator,'index.html'),'utf8');
  for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(m[1],context);
  for(const p of products)for(const karat of [9,14,18,22])for(const carat of pricing.DIAMOND_CARATS)for(const quality of ['select','luxe']){
   if(p.diamondPriceOptions&&!Object.hasOwn(p.diamondPriceOptions,Number(carat).toFixed(2)))continue;
+  // Online checkout always prices a fixed stone schedule (e.g. Celeste, d8c5123); the staff tool prices whatever stones are entered.
+  if(require(path.join(calculator,'order-configuration-rules.json'))[p.id]?.fixedDiamonds)continue;
   const input={...body(p),karat,diamonds:[{quality,carat,qty:1}]};
   for(const [key,value] of Object.entries({collection:'dailySparkle',typeFilter:'all',product:p.id,metal:'gold',karat,quantity:1,braceletMetalTier:input.braceletMetalTier,dc0:carat,dq0:quality,dqt0:1}))controls[key]={value:String(value)};
-  const front=vm.runInContext('computePricing()',context);
+  const front=vm.runInContext('computeSellingQuote()',context);
   if(front.hasUnpricedDiamond)assert.throws(()=>quoteDaily(input));else assert.equal(quoteDaily(input).total,front.finalTotal,`${p.name} ${karat} ${carat} ${quality}`);
  }
 });
@@ -62,9 +66,11 @@ test('tampered prices and internal discounts cannot change customer quote',()=>{
 test('invalid products, diamonds, quantities, and deposits fail closed',()=>{
  for(const patch of [{productId:'missing'},{productId:'silver_link_charm'},{metal:'invalid'},{karat:10},{quantity:-1},{quantity:1.5},{quantity:Infinity},{paymentPercentage:0},{paymentPercentage:49},{diamonds:[]},{diamonds:[{quality:'fake',carat:'1.00',qty:1}]},{diamonds:[{quality:'select',carat:'0.001',qty:1}]},{diamonds:[{quality:'select',carat:'1.00',qty:-2}]}])assert.throws(()=>quoteDaily({...body(products[0]),...patch}));
 });
-test('HTML inline and new scripts parse; both collection pages include checkout',()=>{
- for(const file of ['daily-sparkle.html','view-catalogue.html']){
-  const source=fs.readFileSync(path.join(site,file),'utf8');assert.match(source,/src="daily-checkout\.js(?:\?v=[^"]+)?"/);assert.match(source,/src="daily-products\.js(?:\?v=[^"]+)?"/);
+// Since the 8e51042 redesign, collection pages link to product.html, which alone mounts checkout.
+test('HTML inline and new scripts parse; product pages include checkout and collections include products',()=>{
+ assert.match(fs.readFileSync(path.join(site,'product.html'),'utf8'),/src="daily-checkout\.js(?:\?v=[^"]+)?"/);
+ for(const file of ['daily-sparkle.html','view-catalogue.html','product.html']){
+  const source=fs.readFileSync(path.join(site,file),'utf8');assert.match(source,/src="daily-products\.js(?:\?v=[^"]+)?"/);
   for(const m of source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
    if(/application\/ld\+json/i.test(m[1]))JSON.parse(m[2]);else new vm.Script(m[2]);
   }

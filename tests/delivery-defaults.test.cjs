@@ -1,10 +1,10 @@
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-for(const [file,selector] of [['daily-checkout.js','id="dailyDestination"'],['product-page.js','name="deliveryDestination"']]){
- const source=fs.readFileSync(new URL(file,'file:///'+__dirname.replaceAll('\\','/')+'/../'),'utf8');
- const start=source.indexOf('<select '+selector);
- const fragment=source.slice(start,source.indexOf('</select>',start)+9);
- for(const language of ['en','zh-HK'])test(`${file}: UK default and Hong Kong alternative in ${language}`,()=>{
-  const html=vm.runInNewContext('`'+fragment+'`',{t:(en,zh)=>language==='en'?en:zh});
-  assert.deepEqual([...html.matchAll(/<option value="([^"]+)"([^>]*)>/g)].map(([,value,attributes])=>[value,attributes.trim()]),[['GB','selected'],['HK','']]);
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+// Checkout delivers to the UK without a destination dropdown (32edfe5); a legacy HK value still maps to the international rate.
+for(const [file,attribute] of [['daily-checkout.js','id="dailyDestination"'],['product-page.js','name="deliveryDestination"']]){
+ const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+ test(`${file}: delivery destination is fixed to the UK`,()=>{
+  assert.match(source,new RegExp('<input type="hidden" '+attribute+' value="GB">'));
+  assert.doesNotMatch(source,new RegExp('<select [^>]*'+attribute));
+  assert.match(source,/==='HK'\?'international':/);
  });
 }

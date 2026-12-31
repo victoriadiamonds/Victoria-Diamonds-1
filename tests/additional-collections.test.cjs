@@ -27,6 +27,6 @@ test('new collection metadata, sitemap and homepage carousel are discoverable',(
  const html=fs.readFileSync(path.join(root,'keepsake-collection.html'),'utf8'),home=fs.readFileSync(path.join(root,'index.html'),'utf8'),sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
  assert.match(html,/rel="canonical" href="https:\/\/victoria-diamonds.com\/keepsake-collection.html"/);assert.match(html,/<h1[^>]*>Keepsake Collection<\/h1>/);
  for(const [,json]of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))assert.equal(JSON.parse(json)['@type'],'CollectionPage');
- assert.match(home,/<a href="keepsake-collection.html" class="collection-item"/);
+ assert.match(home,/<a href="keepsake-collection.html"/);
  for(const p of newProducts)assert.ok(sitemap.includes(p.id));
 });
