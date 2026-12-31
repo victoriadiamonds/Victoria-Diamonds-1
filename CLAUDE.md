@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Static, hand-written HTML/CSS/JS storefront for Victoria Diamonds (UK bespoke diamond jewellery), deployed on Netlify from the repo root (`publish = "."`). There is no framework, bundler or package.json at the root. Node 22 (`.nvmrc`) is used only for build scripts and tests.
+Static, hand-written HTML/CSS/JS storefront for Victoria Diamonds (UK bespoke diamond jewellery), deployed on Netlify. Netlify publishes `_site/`, which `scripts/build-site.cjs` assembles from an allowlist (root pages, scripts, stylesheets, PDFs, the EVER font, `images/`, `fonts/`, `assets/`, `documents/`), so notes, tests and scripts are never public. A new kind of public file must be added to that allowlist. There is no framework, bundler or package.json at the root. Node 22 (`.nvmrc`) is used only for build scripts and tests.
 
 ## Commands
 
@@ -33,7 +33,7 @@ node scripts/baseline.cjs compare         # after: must report no differences (n
 
 **Product pages.** One template, `product.html`, serves every product. `scripts/generate-product-html.cjs` pre-renders full HTML per product into `_generated/product-pages.mjs`, and the Netlify edge function `netlify/edge-functions/product-seo.js` serves it on `/product.html` so crawlers get the content without running JS. Unknown IDs get a real 404 + noindex. In the browser, `product-page.js` + `daily-checkout.js` mount the checkout on top.
 
-**Pricing and payments are server-owned.** `daily-checkout.js` posts to the external calculator API (`https://calculator-oofl.onrender.com`, overridable via `<meta name="checkout-api">`). The server decides prices, rejects stale totals and creates emailed payment links. Prices in this repo are display snapshots, not authoritative. See `PRODUCT-PAGES.md` for owner-confirmed rules (e.g. Celestia Broche, Éternelle Broche and Lunaria Tiara are appointment-only; never reconcile physical specs from price arithmetic; total carat weights in catalogue data are not per-stone sizes).
+**Pricing and payments are server-owned.** `daily-checkout.js` posts to the external calculator API (`https://calculator-oofl.onrender.com`, overridable via `<meta name="checkout-api">`). The server decides prices, rejects stale totals and creates emailed payment links. Prices in this repo are display snapshots, not authoritative. See `docs/PRODUCT-PAGES.md` for owner-confirmed rules (e.g. Celestia Broche, Éternelle Broche and Lunaria Tiara are appointment-only; never reconcile physical specs from price arithmetic; total carat weights in catalogue data are not per-stone sizes).
 
 **Pages and shared shell.** Each top-level `*.html` is a standalone page. The header and footer (including the cookie banner and WhatsApp button) are written inline between `<!-- vd:header:start/end -->` / `<!-- vd:footer:start/end -->` markers, but their single source is `partials/`: edit there, run `node scripts/sync-partials.cjs`, and the release gate fails if a page drifts. The homepage alone gets the EVER wordmark (`<!-- vd:slot:ever -->`). `shell.js` adds language switching, navigation, the mobile drawer and the cookie choice. Local script and stylesheet references carry `?v=<content hash>`: after changing an asset run `node scripts/stamp-assets.cjs` (the release gate fails on a stale hash). Never hand-edit `?v=`.
 
@@ -41,8 +41,8 @@ node scripts/baseline.cjs compare         # after: must report no differences (n
 
 **CSS.** `vd.css` is the consolidated stylesheet linked by almost every page. A few pages also link page-specific sheets (`daily-checkout.css`, `metal-preview.css`, `atelier-feedback.css`, `customisation-process.css`). **Most other `*.css` files at the root, and many root `*.js` files, aren't linked by any HTML page** and are left over from before consolidation. Before editing a file, check it's actually loaded (`grep -l "<file>" *.html`). Some unlinked JS is still loaded by tests, so check `tests/` too before deleting anything.
 
-**SEO.** Canonical URLs keep the `.html` extension (Netlify pretty URLs are disabled), and extensionless aliases 301 to them. Journal articles are static `journal-*.html` pages that the sitemap generator discovers automatically. See `SEARCH-SETUP.md`.
+**SEO.** Canonical URLs keep the `.html` extension (Netlify pretty URLs are disabled), and extensionless aliases 301 to them. Journal articles are static `journal-*.html` pages that the sitemap generator discovers automatically. See `docs/SEARCH-SETUP.md`.
 
 ## Project notes
 
-The root `*.md` files (`PRODUCT-PAGES.md`, `SEARCH-SETUP.md`, `RING-UPDATE-NOTES.md`, `MOBILE-UX-UPDATE-*.md`, `docs/ordering-audit-*.md`, etc.) record owner decisions and implementation history. Read the relevant one before changing that area.
+`docs/` (`PRODUCT-PAGES.md`, `SEARCH-SETUP.md`, `RING-UPDATE-NOTES.md`, `ordering-audit-*.md`, `improvement-plan.md`, etc.) records owner decisions and implementation history. Read the relevant note before changing that area.
