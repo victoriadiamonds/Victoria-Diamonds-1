@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
-const calc=process.env.CALCULATOR_ROOT||path.resolve(__dirname,'../../../calculator'),{quoteDaily}=require(calc+'/daily-checkout');
+const calc=require('./calculator-root.cjs').root,{quoteDaily}=require(calc+'/daily-checkout');
 const designs=require('../tennis-necklace-designs.json'),{estimateStoneCount}=require('../scripts/tennis-sizing-draft.cjs');
 test('all five necklaces quote Supreme metal and length-dependent stone prices',()=>{
  const rates={'0.05':12.5,'0.10':23,'0.15':35,'0.20':62.5};

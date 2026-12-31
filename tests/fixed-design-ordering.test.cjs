@@ -1,5 +1,6 @@
+if(require('./calculator-root.cjs').skipFile(__filename))return;
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),calc=path.resolve(root,'../../calculator'),{quoteDaily}=require(path.join(calc,'daily-checkout')),pricing=require(path.join(calc,'pricing'));
+const root=path.resolve(__dirname,'..'),calc=require('./calculator-root.cjs').root,{quoteDaily}=require(path.join(calc,'daily-checkout')),pricing=require(path.join(calc,'pricing'));
 const c={window:{},document:{documentElement:{lang:'en'}}};
 for(const f of ['catalogue-data.js','daily-products.js','high-note-products.js','remaining-products.js','mens-products.js','product-registry.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),c);
 const products=c.window.VDProducts.products;
@@ -21,7 +22,7 @@ test('all custom bracelets use four diamond budgets with fixed metal specificati
    const input={...body(p),metal,braceletMetalTier:'essential',diamonds:[{quality:'luxe',carat,qty:99}],quantity:2};
    const q=quoteDaily(input,p.preset.collection),r=pricing.computePricing(q.params);
    assert.equal(r.diamondPrice,amount);assert.equal(r.packageKey,p.preset.braceletMetalTier);
-   assert.equal(q.total,(r.jewelleryPrice+amount)*2);assert.equal(q.due,q.total/2);
+   assert.equal(q.total,require('./calculator-root.cjs').selling((r.jewelleryPrice+amount)*2));assert.equal(q.due,q.total/2);
    assert.equal(q.params.diamonds[0].qty,1);assert.equal(q.params.diamonds[0].quality,'select');
   }
   assert.throws(()=>quoteDaily({...body(p),diamonds:[{quality:'select',carat:'5.00',qty:1}]},p.preset.collection));

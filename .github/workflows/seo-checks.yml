@@ -1,4 +1,4 @@
-name: SEO release checks
+name: Release checks
 on: [push, pull_request]
 jobs:
   seo:
@@ -9,4 +9,6 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/prepare-release.cjs
+      # The calculator repository is not checked out here, so calculator-dependent tests are skipped.
+      - run: node --test "tests/*.test.cjs"
       - run: git diff --exit-code -- _redirects _headers sitemap.xml

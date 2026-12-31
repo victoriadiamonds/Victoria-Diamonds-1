@@ -32,7 +32,8 @@ test('halo public facts omit accent counts, sizes and calculated total',()=>{
 });
 test('browser and first-response product facts share the same disclosure policy',()=>{
  for(const f of ['product-page.js','scripts/generate-product-html.cjs'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/VDDesignRules.publicDetails\(p\)/);
- for(const f of ['daily-checkout.js','natural-shopping.js','product-cards.js'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/VDDesignRules.isAccent/);
+ for(const f of ['daily-checkout.js','foundation-product-cards.js'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/VDDesignRules.isAccent/);
+ assert.doesNotMatch(fs.readFileSync(path.join(root,'natural-shopping.js'),'utf8'),/Stone group/);
 });
 
 test('Hidden Halo checkout quotes the centre and accent groups without submitting unused slots', () => {
@@ -42,7 +43,7 @@ test('Hidden Halo checkout quotes the centre and accent groups without submittin
  assert.equal(halos.length, 5);
  for (const product of halos) {
   const selected = product.preset;
-  const values = { dailyMetal:'gold', dailyKarat:'18', dailyPurity:'925', dailyTier:'essential', dailyQuantity:'1', dailyPayment:'50' };
+  const values = { dailyMetal:'gold', dailyKarat:'18', dailyPurity:'925', dailyTier:'essential', dailyQuantity:'1', dailyPayment:'50', dailyDestination:'GB' };
   for (let i = 0; i < 4; i++) {
    values['dailyQuality'+i] = selected.diamonds[i]?.quality ?? 'select';
    values['dailyCarat'+i] = selected.diamonds[i]?.carat ?? '0';
